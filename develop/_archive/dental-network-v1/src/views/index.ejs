@@ -1,0 +1,206 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__main">
+        <p class="eyebrow">Сеть стоматологий · Москва</p>
+        <h1 class="hero__title">
+          Лечим так,<br />
+          чтобы не пришлось <em>переделывать</em>
+        </h1>
+        <p class="hero__lead">
+          Четыре клиники, цифровая диагностика и один врач, который ведёт ваш случай
+          от первого снимка до контрольного осмотра. Цену фиксируем до начала работ.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#zapis">Консультация — 0 ₽</a>
+          <a class="link-arrow" href="/uslugi">Услуги и цены</a>
+        </div>
+        <dl class="facts">
+          <div class="fact">
+            <dt>клиники</dt>
+            <dd><%= clinic.branches %></dd>
+          </div>
+          <div class="fact">
+            <dt>лет работы</dt>
+            <dd><%= clinic.years %></dd>
+          </div>
+          <div class="fact">
+            <dt>имплантатов</dt>
+            <dd><%= clinic.implants.toLocaleString('ru-RU') %></dd>
+          </div>
+          <div class="fact">
+            <dt>пациентов</dt>
+            <dd><%= clinic.patients.toLocaleString('ru-RU') %></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="symptom" aria-labelledby="symptom-title">
+        <h2 class="symptom__title" id="symptom-title">Что беспокоит?</h2>
+        <p class="symptom__lead">Выберите — покажем, что обычно делают в этом случае и сколько это стоит.</p>
+        <ul class="symptom__list">
+          <% symptoms.forEach(([label, href]) => { %>
+          <li><a href="<%= href %>"><span><%= label %></span><span class="symptom__arrow" aria-hidden="true">→</span></a></li>
+          <% }) %>
+        </ul>
+        <p class="symptom__note">Если не знаете, с чего начать — начните с консультации. Это бесплатно.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Услуги</p>
+        <h2 class="section__title" id="services-title">Всё в одном месте, без «сходите в другую клинику»</h2>
+        <a class="link-arrow" href="/uslugi">Полный список услуг</a>
+      </header>
+
+      <ul class="cards">
+        <% services.slice(0, 6).forEach((s, i) => { %>
+        <li class="card">
+          <p class="card__num"><%= String(i + 1).padStart(2, '0') %></p>
+          <h3 class="card__title"><%= s.title %></h3>
+          <p class="card__price"><%= s.price %><span>· <%= s.duration %></span></p>
+          <p class="card__lead"><%= s.lead %></p>
+          <a class="card__link" href="/uslugi#<%= s.slug %>">Подробнее</a>
+        </li>
+        <% }) %>
+      </ul>
+
+      <p class="section__foot">
+        Консультация с планом лечения — <strong>0 ₽</strong>. Итоговая смета фиксируется
+        в договоре и не растёт по ходу лечения.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="steps-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Как проходит приём</p>
+        <h2 class="section__title" id="steps-title">Четыре шага, которые не меняются</h2>
+      </header>
+
+      <ol class="steps">
+        <% steps.forEach((s) => { %>
+        <li class="step">
+          <p class="step__num"><%= s.n %></p>
+          <h3 class="step__title"><%= s.title %></h3>
+          <p class="step__text"><%= s.text %></p>
+        </li>
+        <% }) %>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="doctors-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Врачи</p>
+        <h2 class="section__title" id="doctors-title">Вас ведёт один врач, а не «кто освободился»</h2>
+        <a class="link-arrow" href="/vrachi">Все врачи сети</a>
+      </header>
+
+      <ul class="doctors">
+        <% doctors.forEach((d) => { %>
+        <li class="doctor">
+          <div class="portrait portrait--<%= d.photo %>" aria-hidden="true">
+            <span class="portrait__initials"><%= d.initials %></span>
+            <span class="portrait__years"><%= d.years %> лет</span>
+          </div>
+          <h3 class="doctor__name"><%= d.name %></h3>
+          <p class="doctor__role"><%= d.role %></p>
+          <p class="doctor__focus"><%= d.focus %></p>
+          <p class="doctor__line">«<%= d.line %>»</p>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark" aria-labelledby="tech-title">
+    <div class="wrap">
+      <header class="section__head section__head--light">
+        <p class="eyebrow eyebrow--light">Технологии</p>
+        <h2 class="section__title" id="tech-title">Оборудование, которое видно в результате</h2>
+        <p class="dark__side">Своя зуботехническая лаборатория — коронки делаем на месте, без ожидания месяц.</p>
+      </header>
+
+      <ul class="tech">
+        <% technology.forEach(([name, text], i) => { %>
+        <li class="tech__item">
+          <p class="tech__num"><%= String(i + 1).padStart(2, '0') %></p>
+          <h3 class="tech__name"><%= name %></h3>
+          <p class="tech__text"><%= text %></p>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Отзывы</p>
+        <h2 class="section__title" id="reviews-title">Что говорят пациенты</h2>
+        <p class="section__note">Отзывы демонстрационные — для витрины кейса.</p>
+      </header>
+
+      <ul class="quotes">
+        <% reviews.forEach((r) => { %>
+        <li class="quote">
+          <blockquote>«<%= r.text %>»</blockquote>
+          <p class="quote__author"><%= r.author %><span><%= r.branch %></span></p>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="faq-title">
+    <div class="wrap wrap--narrow">
+      <header class="section__head">
+        <p class="eyebrow">Вопросы</p>
+        <h2 class="section__title" id="faq-title">Спрашивают до записи</h2>
+      </header>
+
+      <div class="faq">
+        <% faq.forEach(([q, a], i) => { %>
+        <details class="faq__item" <%= i === 0 ? 'open' : '' %>>
+          <summary><%= q %></summary>
+          <p><%= a %></p>
+        </details>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="branches-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Адреса</p>
+        <h2 class="section__title" id="branches-title">Четыре клиники — выберите ближайшую</h2>
+      </header>
+
+      <ul class="branches">
+        <% branches.forEach((b) => { %>
+        <li class="branch">
+          <h3 class="branch__name"><%= b.name %></h3>
+          <p class="branch__address"><%= b.address %></p>
+          <p class="branch__metro"><%= b.metro %></p>
+          <p class="branch__hours"><%= b.hours %></p>
+          <a class="branch__phone" href="tel:<%= b.phone.replace(/[^+\d]/g, '') %>"><%= b.phone %></a>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+
+<%- include('partials/footer') %>

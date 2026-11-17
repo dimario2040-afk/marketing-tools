@@ -1,0 +1,46 @@
+  <section class="band" id="zapis" aria-labelledby="zapis-title">
+    <div class="wrap band__inner">
+      <div class="band__text">
+        <p class="eyebrow eyebrow--light">Консультация — 0 ₽</p>
+        <h2 id="zapis-title" class="band__title">Приходите с вопросом, а не с готовым решением</h2>
+        <p class="band__lead">
+          Осмотр, снимок и письменный план с фиксированной сметой. Дальше решаете вы — можно
+          взять план с собой и вернуться через месяц.
+        </p>
+        <ul class="band__points">
+          <li>30–40 минут на приём</li>
+          <li>Смета не меняется по ходу лечения</li>
+          <li>Рассрочка без процентов от 30 000 ₽</li>
+        </ul>
+      </div>
+
+      <form class="form" method="post" action="/zapis">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться" />
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" />
+        </div>
+        <div class="field">
+          <label for="branch">Клиника</label>
+          <select id="branch" name="branch" required>
+            <option value="">Выберите ближайшую</option>
+            <% branches.forEach((b) => { %>
+            <option value="<%= b.name %>"><%= b.name %> — <%= b.metro %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="comment">Что беспокоит <span class="field__hint">необязательно</span></label>
+          <textarea id="comment" name="comment" rows="2" placeholder="Например: ноет зуб справа снизу"></textarea>
+        </div>
+        <button class="btn btn--wide" type="submit">Записаться на консультацию</button>
+        <p class="form__note">
+          Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+          Это демо: заявка никуда не отправляется.
+        </p>
+      </form>
+    </div>
+  </section>

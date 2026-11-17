@@ -1,0 +1,38 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="section section--top">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Готово</p>
+      <h1 class="page-title"><%= form.name %>, заявка принята</h1>
+      <p class="page-lead">
+        Перезвоним на <%= form.phone %> в течение 15 минут в рабочее время
+        и подберём время в клинике «<%= form.branch %>».
+      </p>
+
+      <div class="summary">
+        <dl>
+          <div><dt>Клиника</dt><dd><%= form.branch %></dd></div>
+          <div><dt>Телефон</dt><dd><%= form.phone %></dd></div>
+          <% if (form.comment) { %>
+          <div><dt>Комментарий</dt><dd><%= form.comment %></dd></div>
+          <% } %>
+          <div><dt>Стоимость консультации</dt><dd>0 ₽</dd></div>
+        </dl>
+      </div>
+
+      <p class="prose">
+        Это демонстрационный проект: заявка не сохранена и никуда не отправлена.
+        В рабочей версии здесь была бы интеграция с CRM клиники.
+      </p>
+
+      <div class="page-actions">
+        <a class="btn" href="/">На главную</a>
+        <a class="link-arrow" href="/uslugi">Посмотреть услуги</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,85 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Услуги</p>
+      <h1 class="page-title">Что мы лечим и сколько это стоит</h1>
+      <p class="page-lead">
+        Цены указаны как «от» — итог зависит от клинической картины. После диагностики
+        вы получаете смету с фиксированной суммой, которая не меняется в процессе.
+      </p>
+      <div class="page-actions">
+        <a class="btn" href="/zapis">Консультация — 0 ₽</a>
+        <a class="link-arrow" href="/ceny">Полный прайс-лист</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <article class="service" id="konsultaciya">
+        <div class="service__side">
+          <p class="service__price">0 ₽</p>
+          <p class="service__meta">30–40 минут · любой врач</p>
+        </div>
+        <div class="service__body">
+          <h2>Консультация и план лечения</h2>
+          <p>
+            Это не формальный осмотр за пять минут. Сначала снимок и диагностика,
+            потом разговор: что происходит, какие есть варианты, чем они отличаются
+            по срокам и деньгам.
+          </p>
+          <ul class="ticks">
+            <li>Осмотр и снимок</li>
+            <li>Письменный план этапов</li>
+            <li>Смета с фиксированной суммой</li>
+            <li>Ответы на вопросы без «потом расскажу»</li>
+          </ul>
+          <a class="btn btn--ghost" href="/zapis">Записаться</a>
+        </div>
+      </article>
+
+      <% services.filter((s) => s.slug !== 'konsultaciya').forEach((s) => { %>
+      <article class="service" id="<%= s.slug %>">
+        <div class="service__side">
+          <p class="service__price"><%= s.price %></p>
+          <p class="service__meta"><%= s.duration %></p>
+        </div>
+        <div class="service__body">
+          <h2><%= s.title %></h2>
+          <p><%= s.lead %></p>
+          <ul class="ticks">
+            <% s.includes.forEach((i) => { %>
+            <li><%= i %></li>
+            <% }) %>
+          </ul>
+          <a class="btn btn--ghost" href="/zapis">Записаться</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title">Что входит в стоимость</h2>
+      <p class="prose">
+        В цену услуги входят работа врача, анестезия, расходные материалы и
+        контрольный осмотр. Отдельно оплачиваются только те позиции, которых не было
+        в плане: например, дополнительный имплантат или лечение соседнего зуба, если
+        его состояние изменилось. О любом таком шаге врач говорит до начала работы.
+      </p>
+      <p class="prose">
+        На лечение от 30 000 ₽ доступна рассрочка на 6 или 12 месяцев без процентов.
+        Гарантия: 2 года на пломбы, 3 года на коронки и виниры, 10 лет на имплантаты
+        при соблюдении графика осмотров.
+      </p>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+
+<%- include('partials/footer') %>
