@@ -1,0 +1,23 @@
+{
+  // Local verification config: assets come from disk, D1 talks to the real
+  // remote database. Not used for deploys (`wrangler.jsonc` is).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "admatic-pro-local",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "admatic-db",
+      "database_id": "00fe9e2a-8687-4724-99bb-fe60880368df",
+      "remote": true
+    }
+  ]
+}

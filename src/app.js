@@ -7,6 +7,7 @@ dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 const errorHandler = require('./middleware/error-handler');
 const i18n = require('./middleware/i18n');
+const localePath = require('./middleware/locale-path');
 const routes = require('./routes');
 
 const app = express();
@@ -23,7 +24,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// i18n — AFTER static so language switching doesn't affect static files
+// i18n — AFTER static so language switching doesn't affect static files.
+// localePath runs first: it turns "/en/foo" into "/foo" and pins the language.
+app.use(localePath);
 app.use(i18n);
 
 // Routes

@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "admatic-pro",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-11-01",
+
+  // The prerendered site. The Worker runs first so it can answer /api/* and
+  // short codes, then falls back to these assets for everything else.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    // Our canonicals use /utm-builder, not /utm-builder/ — keep URLs as written.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "admatic-db",
+      "database_id": "00fe9e2a-8687-4724-99bb-fe60880368df"
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

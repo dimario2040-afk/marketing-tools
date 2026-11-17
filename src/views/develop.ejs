@@ -1,0 +1,152 @@
+<%
+  /* Showcase slots — one entry per case. Fill `title` and `note` when a case
+     goes live, and swap the placeholder for a screenshot + link. */
+  var cases = [
+    { n: '01', title: 'Кейс 01', note: 'Место под проект' },
+    { n: '02', title: 'Кейс 02', note: 'Место под проект' },
+    { n: '03', title: 'Кейс 03', note: 'Место под проект' },
+    { n: '04', title: 'Кейс 04', note: 'Место под проект' },
+    { n: '05', title: 'Кейс 05', note: 'Место под проект' },
+    { n: '06', title: 'Кейс 06', note: 'Место под проект' },
+    { n: '07', title: 'Кейс 07', note: 'Место под проект' },
+    { n: '08', title: 'Кейс 08', note: 'Место под проект' },
+    { n: '09', title: 'Кейс 09', note: 'Место под проект' },
+    { n: '10', title: 'Кейс 10', note: 'Место под проект' }
+  ];
+%>
+<div class="develop">
+  <section class="dev-hero">
+    <span class="dev-kicker">Витрина</span>
+    <h1 class="dev-title">Разработки</h1>
+    <p class="dev-lead">
+      Десять проектов, которые я спроектировал и собрал: интерфейсы, лендинги
+      и инструменты. Раздел наполняется — кейсы появятся здесь по мере готовности.
+    </p>
+  </section>
+
+  <section class="dev-grid" aria-label="Список кейсов">
+    <% cases.forEach(function (item) { %>
+      <article class="dev-card">
+        <span class="dev-num"><%= item.n %></span>
+        <h2 class="dev-card-title"><%= item.title %></h2>
+        <p class="dev-card-note"><%= item.note %></p>
+        <span class="dev-badge">скоро</span>
+      </article>
+    <% }); %>
+  </section>
+
+  <div class="dev-foot">
+    <a href="/">← На главную</a>
+  </div>
+</div>
+
+<style>
+.develop {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 140px 24px 96px;
+}
+
+.dev-hero {
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+
+.dev-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-primary-muted);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-bottom: 20px;
+}
+
+.dev-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.dev-lead {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.dev-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+  padding: 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.dev-card:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-light);
+  transform: translateY(-2px);
+}
+
+.dev-num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.08em;
+  margin-bottom: auto;
+}
+
+.dev-card-title {
+  font-size: 1.1rem;
+  margin: 24px 0 6px;
+  color: var(--color-text);
+}
+
+.dev-card-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-tertiary);
+}
+
+.dev-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 100px;
+  padding: 4px 10px;
+}
+
+.dev-foot {
+  margin-top: 56px;
+  font-size: 0.9rem;
+}
+
+.dev-foot a {
+  color: var(--color-text-secondary);
+}
+
+.dev-foot a:hover {
+  color: var(--color-primary);
+}
+</style>

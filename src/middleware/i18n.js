@@ -39,8 +39,8 @@ function i18n(req, res, next) {
     if (parts.length === 2) cookies[parts[0].trim()] = decodeURIComponent(parts[1].trim());
   });
 
-  // 1. Detect language
-  let lang = req.query.lang || cookies.lang || '';
+  // 1. Detect language (a locale path prefix wins over everything else)
+  let lang = req.forceLang || req.query.lang || cookies.lang || '';
 
   if (!lang || !LOCALES[lang]) {
     const accept = req.headers['accept-language'] || '';

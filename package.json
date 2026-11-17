@@ -6,6 +6,9 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
+    "build": "node scripts/prerender.js",
+    "deploy": "npm run build && npx --yes wrangler@4 deploy",
+    "preview": "npx --yes wrangler@4 dev",
     "test": "jest --forceExit --detectOpenHandles"
   },
   "keywords": [

@@ -156,6 +156,14 @@ router.post('/api/redirect-check', async (req, res) => {
   }
 });
 
+// ─── Showcase (10 portfolio cases) ─────────────────────────
+// Kept out of search results until the cases are real. On Cloudflare the same
+// header is set at the edge via src/public/_headers.
+router.get('/develop', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.render('develop', { title: 'Разработки' });
+});
+
 // ─── Short code redirect (must be LAST route) ──────────────
 router.get('/:code', async (req, res) => {
   const code = req.params.code;

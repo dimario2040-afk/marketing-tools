@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title + ' — ' : '' %><%= t('nav.brand') %></title>
   <meta name="description" content="<%= t('meta.description') %>">
+  <%
+    var siteBase = 'https://admatic.pro';
+    var pathRu = currentPath === '/' ? '/' : currentPath;
+    var pathEn = currentPath === '/' ? '/en' : '/en' + currentPath;
+  %>
+  <link rel="canonical" href="<%= siteBase + (lang === 'en' ? pathEn : pathRu) %>">
+  <link rel="alternate" hreflang="ru" href="<%= siteBase + pathRu %>">
+  <link rel="alternate" hreflang="en" href="<%= siteBase + pathEn %>">
+  <link rel="alternate" hreflang="x-default" href="<%= siteBase + pathRu %>">
+  <script>
+    /* Legacy locale links: "/?lang=en" and "/?lang=ru" → "/en/..." and "/...". */
+    (function () {
+      var m = location.search.match(/[?&]lang=(en|ru)(&|$)/);
+      if (!m) return;
+      var wantEn = m[1] === 'en';
+      if (/^\/en(\/|$)/.test(location.pathname) === wantEn) return;
+      var rest = location.pathname.replace(/^\/en(\/|$)/, '/');
+      location.replace((wantEn ? '/en' : '') + rest + location.hash);
+    })();
+  </script>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/tools.css">

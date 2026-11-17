@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# /develop is hidden via the X-Robots-Tag header (see src/public/_headers),
+# not via Disallow: a disallowed path cannot be crawled, so the noindex
+# directive would never be seen. Keep it crawlable-but-noindex.

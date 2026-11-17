@@ -12,8 +12,8 @@
         <a href="/about"><%= t('nav.about') %></a>
       </nav>
       <div class="lang" role="tablist" aria-label="Language">
-        <a href="?lang=en" class="<%= lang === 'en' ? 'active' : '' %>" role="tab" aria-pressed="<%= lang === 'en' %>"><span class="fl">🇬🇧</span><span class="lb">EN</span></a>
-        <a href="?lang=ru" class="<%= lang === 'ru' ? 'active' : '' %>" role="tab" aria-pressed="<%= lang === 'ru' %>"><span class="fl">🇷🇺</span><span class="lb">RU</span></a>
+        <a href="<%= localePath('en') %>" class="<%= lang === 'en' ? 'active' : '' %>" role="tab" aria-pressed="<%= lang === 'en' %>"><span class="fl">🇬🇧</span><span class="lb">EN</span></a>
+        <a href="<%= localePath('ru') %>" class="<%= lang === 'ru' ? 'active' : '' %>" role="tab" aria-pressed="<%= lang === 'ru' %>"><span class="fl">🇷🇺</span><span class="lb">RU</span></a>
       </div>
       <button class="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>

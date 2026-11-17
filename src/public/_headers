@@ -1,0 +1,11 @@
+# Cloudflare Workers static assets: response headers.
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+
+# /develop — portfolio showcase. Kept out of the index while the case studies
+# are placeholders. Deleting these two blocks is all it takes to make the
+# section indexable again (no rebuild, no code change).
+/develop
+  X-Robots-Tag: noindex, nofollow
+
+/develop/*
+  X-Robots-Tag: noindex, nofollow
