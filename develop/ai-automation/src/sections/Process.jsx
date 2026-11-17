@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Reveal from '../fx/Reveal.jsx';
+import ScrollStack from '../fx/ScrollStack.jsx';
 import SpotlightCard from '../fx/SpotlightCard.jsx';
 
 const STEPS = [
@@ -94,44 +95,43 @@ export default function Process() {
           </ul>
         </div>
 
-        <div className="space-y-5">
-          {STEPS.map((s, i) => (
-            <Reveal key={s.n} delay={0.04 * i}>
-              <SpotlightCard
-                as="article"
-                id={`step-${s.n}`}
-                className={`card scroll-mt-28 p-6 transition-colors duration-500 sm:p-7 ${
-                  active === i ? 'border-lime/25 bg-panel/85' : ''
-                }`}
-                intensity={0.08}
+        <ScrollStack
+          items={STEPS.map((s, i) => (
+            <SpotlightCard
+              as="article"
+              id={`step-${s.n}`}
+              key={s.n}
+              className={`card scroll-mt-28 p-6 transition-colors duration-500 sm:p-7 ${
+                active === i ? 'border-lime/25 bg-panel/85' : ''
+              }`}
+              intensity={0.08}
+            >
+              <div
+                ref={(node) => {
+                  cardRefs.current[i] = node;
+                }}
+                data-index={i}
               >
-                <div
-                  ref={(node) => {
-                    cardRefs.current[i] = node;
-                  }}
-                  data-index={i}
-                >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className={`num text-[13px] ${active === i ? 'text-lime' : 'text-white/50'}`}>{s.n}</span>
-                    <span className="mono text-[10px] uppercase tracking-[0.18em] text-white/50">{s.week}</span>
-                  </div>
-                  <h3 className="mt-4 font-display text-[19px] leading-snug text-white sm:text-[21px]">{s.title}</h3>
-                  <p className="mt-3 max-w-[46rem] text-[13.5px] leading-relaxed text-white/55">{s.text}</p>
-                  <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {s.out.map((item) => (
-                      <li
-                        key={item}
-                        className="mono rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10.5px] text-white/50"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className={`num text-[13px] ${active === i ? 'text-lime' : 'text-white/50'}`}>{s.n}</span>
+                  <span className="mono text-[10px] uppercase tracking-[0.18em] text-white/50">{s.week}</span>
                 </div>
-              </SpotlightCard>
-            </Reveal>
+                <h3 className="mt-4 font-display text-[19px] leading-snug text-white sm:text-[21px]">{s.title}</h3>
+                <p className="mt-3 max-w-[46rem] text-[13.5px] leading-relaxed text-white/55">{s.text}</p>
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {s.out.map((item) => (
+                    <li
+                      key={item}
+                      className="mono rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10.5px] text-white/50"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SpotlightCard>
           ))}
-        </div>
+        />
       </div>
     </section>
   );

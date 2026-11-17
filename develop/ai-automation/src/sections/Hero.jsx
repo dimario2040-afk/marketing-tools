@@ -2,6 +2,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-moti
 import Aurora from '../fx/Aurora.jsx';
 import Magnet from '../fx/Magnet.jsx';
 import SplitReveal from '../fx/SplitReveal.jsx';
+import StarButton from '../fx/StarButton.jsx';
 
 const FACTS = [
   ['3 недели', 'от созвона до первого процесса в продакшене'],
@@ -17,6 +18,8 @@ const INBOX = [
 
 export default function Hero() {
   const reduced = useReducedMotion();
+  // The preloader curtain lifts at ~0.9 s; hero choreography starts after it.
+  const T = reduced ? 0 : 0.92;
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const x = useSpring(rawX, { stiffness: 110, damping: 18, mass: 0.4 });
@@ -49,7 +52,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, delay: T + 0.05, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center gap-3"
         >
           <span className="eyebrow">
@@ -67,14 +70,14 @@ export default function Hero() {
         <div className="mt-8 grid items-center gap-14 lg:mt-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
             <h1 className="display text-[clamp(2.35rem,5.6vw,4.55rem)] leading-[1.02]">
-              <SplitReveal lines={['Рутина', 'уходит.']} delay={0.1} />
-              <SplitReveal lines={['Остаётся', 'работа.']} delay={0.24} wordClassName="text-white/45" />
+              <SplitReveal lines={['Рутина', 'уходит.']} delay={T + 0.1} />
+              <SplitReveal lines={['Остаётся', 'работа.']} delay={T + 0.26} wordClassName="shiny-text" />
             </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.9, delay: T + 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lead mt-7 max-w-[34rem]"
             >
               Поток читает входящие письма, заявки и документы, вытаскивает из них поля, раскладывает по вашим
@@ -84,14 +87,14 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.9, delay: T + 0.68, ease: [0.16, 1, 0.3, 1] }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
               <Magnet strength={0.22} radius={44}>
-                <a href="#demo" className="btn-lime">
+                <StarButton href="#demo">
                   Попробовать на своей заявке
                   <span aria-hidden="true">→</span>
-                </a>
+                </StarButton>
               </Magnet>
               <a href="#numbers" className="btn-ghost">
                 Сначала цифры
@@ -101,7 +104,7 @@ export default function Hero() {
             <motion.dl
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.85 }}
+              transition={{ duration: 1, delay: T + 0.9 }}
               className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-white/[0.06] sm:grid-cols-3"
             >
               {FACTS.map(([big, small]) => (
@@ -119,7 +122,7 @@ export default function Hero() {
               style={{ x, y }}
               initial={{ opacity: 0, y: 40, rotate: -1.2 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
-              transition={{ duration: 1.1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.1, delay: T + 0.42, ease: [0.16, 1, 0.3, 1] }}
               className="card relative overflow-hidden"
             >
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
@@ -136,7 +139,7 @@ export default function Hero() {
                     key={subject}
                     initial={{ opacity: 0, x: 18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.7, delay: 0.7 + i * 0.13, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.7, delay: T + 0.78 + i * 0.13, ease: [0.16, 1, 0.3, 1] }}
                     className="group relative px-5 py-3.5"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -192,7 +195,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 1.3 }}
+              transition={{ duration: 0.8, delay: T + 1.35 }}
               className="mono absolute -right-2 -top-4 hidden rounded-full border border-white/[0.12] bg-ink/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/60 backdrop-blur sm:block lg:-right-6"
             >
               SLA 4 ч

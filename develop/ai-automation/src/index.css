@@ -311,6 +311,109 @@
       transparent 60%
     );
   }
+
+  /* ---------- star border (travelling light on button outline) ---------- */
+
+  .btn-star {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .star-beam {
+    position: absolute;
+    inset: -160%;
+    z-index: 0;
+    pointer-events: none;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 336deg,
+      rgba(255, 255, 255, 0.85) 352deg,
+      transparent 360deg
+    );
+    animation: star-spin 5.6s linear infinite;
+    will-change: transform;
+  }
+
+  .star-beam--b {
+    opacity: 0.5;
+    animation-delay: -2.8s;
+  }
+
+  /* ---------- glow cursor ---------- */
+
+  .glow-cursor {
+    background: radial-gradient(
+      circle at center,
+      rgba(200, 255, 61, 0.075) 0%,
+      rgba(139, 123, 255, 0.05) 38%,
+      transparent 68%
+    );
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  /* ---------- rolling nav label ---------- */
+
+  .roll {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+  }
+
+  .roll > span {
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .roll > span:nth-child(2) {
+    position: absolute;
+    inset: 0;
+    transform: translateY(105%);
+    color: var(--lime);
+  }
+
+  .roll:hover > span:first-child,
+  .roll:focus-visible > span:first-child {
+    transform: translateY(-105%);
+  }
+
+  .roll:hover > span:nth-child(2),
+  .roll:focus-visible > span:nth-child(2) {
+    transform: translateY(0);
+  }
+
+  /* ---------- shiny text (sheen sweeping through letters) ---------- */
+
+  .shiny-text {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0.4) 38%,
+      #eaffb0 50%,
+      rgba(255, 255, 255, 0.4) 62%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shiny-sweep 5s linear infinite;
+  }
+}
+
+@keyframes star-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -130% 0;
+  }
 }
 
 @keyframes marquee {

@@ -1,4 +1,4 @@
-import Marquee from '../fx/Marquee.jsx';
+import ScrollVelocity from '../fx/ScrollVelocity.jsx';
 import { TOOLS } from '../data/scenarios.js';
 
 const ROW_A = TOOLS.slice(0, 6);
@@ -12,22 +12,21 @@ export default function Stack() {
           Работает поверх того, что уже есть
         </h2>
         <p className="mono text-[10.5px] uppercase tracking-[0.18em] text-white/50">
-          11 коннекторов из коробки
+          12 коннекторов из коробки
         </p>
       </div>
 
-      <Marquee
+      <ScrollVelocity
         items={ROW_A}
-        duration={46}
+        baseVelocity={1}
         itemClassName="font-display text-[26px] text-white/60 sm:text-[32px]"
         separator="＋"
         ariaLabel="Интеграции: первая часть списка"
       />
       <div className="my-3 sm:my-4" />
-      <Marquee
+      <ScrollVelocity
         items={ROW_B}
-        duration={54}
-        reverse
+        baseVelocity={-1}
         itemClassName="font-display text-[26px] text-white/45 sm:text-[32px]"
         separator="＋"
         ariaLabel="Интеграции: вторая часть списка"

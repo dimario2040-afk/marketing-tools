@@ -1,6 +1,6 @@
 import SectionHead from '../fx/SectionHead.jsx';
 import Reveal from '../fx/Reveal.jsx';
-import Counter from '../fx/Counter.jsx';
+import Odometer from '../fx/Odometer.jsx';
 import { STATS } from '../data/scenarios.js';
 
 export default function Stats() {
@@ -19,7 +19,7 @@ export default function Stats() {
             <Reveal key={stat.label} delay={i * 0.08} className="h-full">
               <div className="group flex h-full flex-col border-t border-white/[0.12] pt-5 transition-colors duration-500 hover:border-lime/40">
                 <div className="num flex items-baseline text-[clamp(2.4rem,4.6vw,3.4rem)] leading-none text-white">
-                  <Counter to={stat.value} />
+                  <Odometer to={stat.value} />
                   <span className="ml-1 text-[0.5em] text-lime">{stat.suffix}</span>
                 </div>
                 <p className="mt-4 max-w-[16rem] flex-1 text-[13px] leading-[1.55] text-white/60">{stat.label}</p>

@@ -65,12 +65,9 @@ export default function Nav() {
 
           <nav aria-label="Основная навигация" className="hidden items-center gap-8 md:flex">
             {LINKS.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                className="link-u text-[13px] text-white/55 transition-colors hover:text-white"
-              >
-                {label}
+              <a key={href} href={href} className="roll text-[13px] text-white/55 transition-colors hover:text-white">
+                <span>{label}</span>
+                <span aria-hidden="true">{label}</span>
               </a>
             ))}
           </nav>

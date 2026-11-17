@@ -1,4 +1,6 @@
 import ScrollProgress from './fx/ScrollProgress.jsx';
+import Preloader from './fx/Preloader.jsx';
+import GlowCursor from './fx/GlowCursor.jsx';
 import Nav from './sections/Nav.jsx';
 import Hero from './sections/Hero.jsx';
 import Stack from './sections/Stack.jsx';
@@ -15,6 +17,8 @@ import Footer from './sections/Footer.jsx';
 export default function App() {
   return (
     <div className="grain relative min-h-screen overflow-x-clip">
+      <Preloader />
+      <GlowCursor />
       <ScrollProgress />
       <Nav />
       <main id="main">

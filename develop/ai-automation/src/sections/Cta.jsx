@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Aurora from '../fx/Aurora.jsx';
 import Magnet from '../fx/Magnet.jsx';
 import SplitReveal from '../fx/SplitReveal.jsx';
+import StarButton from '../fx/StarButton.jsx';
 
 export default function Cta() {
   const reduced = useReducedMotion();
@@ -41,10 +42,10 @@ export default function Cta() {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Magnet strength={0.3} radius={60}>
-            <a href="mailto:hi@potok.demo" className="btn-lime px-7 py-3.5 text-sm">
+            <StarButton href="mailto:hi@potok.demo" className="btn-lime px-7 py-3.5 text-sm">
               Записаться на разбор
               <span aria-hidden="true">→</span>
-            </a>
+            </StarButton>
           </Magnet>
           <a href="#demo" className="btn-ghost">
             Покрутить демо
