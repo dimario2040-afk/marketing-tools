@@ -1,0 +1,70 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Врачи</p>
+      <h1 class="page-title">Те, кто будет вас лечить</h1>
+      <p class="page-lead">
+        Четыре специалиста, которые ведут случай от диагностики до контрольного осмотра.
+        Если понадобится смежная специальность, врач передаст вас коллеге внутри клиники
+        и останется на связи.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <% doctors.forEach((d, i) => { %>
+      <article class="profile">
+        <div class="portrait portrait--<%= d.photo %> portrait--lg" aria-hidden="true">
+          <span class="portrait__initials"><%= d.initials %></span>
+          <span class="portrait__years"><%= d.years %> лет в профессии</span>
+        </div>
+        <div class="profile__body">
+          <p class="profile__index"><%= String(i + 1).padStart(2, '0') %> / <%= String(doctors.length).padStart(2, '0') %></p>
+          <h2 class="profile__name"><%= d.name %></h2>
+          <p class="profile__role"><%= d.role %></p>
+          <p class="profile__focus"><%= d.focus %></p>
+          <p class="profile__line">«<%= d.line %>»</p>
+          <dl class="profile__meta">
+            <div>
+              <dt>Образование</dt>
+              <dd><%= d.education %></dd>
+            </div>
+            <div>
+              <dt>Стаж</dt>
+              <dd><%= d.years %> лет</dd>
+            </div>
+            <div>
+              <dt>Принимает</dt>
+              <dd><%= branches[i % branches.length].name %></dd>
+            </div>
+          </dl>
+          <a class="btn btn--ghost" href="/zapis">Записаться к врачу</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title">Как мы выбираем врачей</h2>
+      <p class="prose">
+        Помимо диплома и стажа смотрим на две вещи: готовность объяснять и готовность
+        останавливаться. Первое — чтобы вы понимали, что происходит и зачем. Второе —
+        чтобы врач не «доделывал» то, что требует отдельного согласования.
+      </p>
+      <p class="prose">
+        Каждый врач раз в год проходит обучение по своей специализации, а сложные случаи
+        разбираются на внутреннем консилиуме — без обсуждения пациентов в общих чатах.
+      </p>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+
+<%- include('partials/footer') %>

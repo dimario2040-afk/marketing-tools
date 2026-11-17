@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Контакты</p>
+      <h1 class="page-title">Четыре клиники, ежедневно с 9 до 21</h1>
+      <p class="page-lead">
+        Запишитесь по телефону <a href="tel:<%= clinic.phoneHref %>"><%= clinic.phone %></a>
+        или оставьте заявку — перезвоним в течение 15 минут и подберём удобное время.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <ul class="branches branches--wide">
+        <% branches.forEach((b) => { %>
+        <li class="branch" id="<%= b.name.toLowerCase() %>">
+          <p class="branch__tag"><%= b.hours %></p>
+          <h2 class="branch__name"><%= b.name %></h2>
+          <p class="branch__address"><%= b.address %></p>
+          <p class="branch__metro"><%= b.metro %></p>
+          <a class="branch__phone" href="tel:<%= b.phone.replace(/[^+\d]/g, '') %>"><%= b.phone %></a>
+          <a class="branch__route" href="https://yandex.ru/maps/?text=<%= encodeURIComponent('Москва, ' + b.address) %>" target="_blank" rel="noopener">Построить маршрут →</a>
+        </li>
+        <% }) %>
+      </ul>
+
+      <div class="contacts-note">
+        <div>
+          <h2 class="contacts-note__title">Как добраться и что взять</h2>
+          <p>
+            Возьмите с собой паспорт и, если есть, снимки или заключения из других клиник.
+            Приходите за 10 минут до приёма — нужно время на оформление.
+          </p>
+        </div>
+        <div>
+          <h2 class="contacts-note__title">Если болит прямо сейчас</h2>
+          <p>
+            Позвоните — в каждой клинике есть окно для экстренного приёма в тот же день.
+            Не ждите, пока боль станет невыносимой: так лечение обычно дешевле.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+
+<%- include('partials/footer') %>

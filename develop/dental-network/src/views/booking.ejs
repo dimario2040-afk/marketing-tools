@@ -1,0 +1,67 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="page-head page-head--slim">
+    <div class="wrap">
+      <p class="eyebrow">Запись</p>
+      <h1 class="page-title">Консультация с планом лечения — 0 ₽</h1>
+      <p class="page-lead">
+        Осмотр, снимок и письменный план на 30–40 минут. Оставьте заявку — перезвоним
+        в течение 15 минут в рабочее время и подберём удобный слот.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--form">
+      <% if (error) { %>
+      <p class="alert" role="alert"><%= error %></p>
+      <% } %>
+
+      <form class="form form--page" method="post" action="/zapis">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" autocomplete="name" required value="<%= form.name %>" placeholder="Как к вам обращаться" />
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required value="<%= form.phone %>" placeholder="+7 (___) ___-__-__" />
+        </div>
+        <div class="field">
+          <label for="branch">Клиника</label>
+          <select id="branch" name="branch" required>
+            <option value="">Выберите ближайшую</option>
+            <% branches.forEach((b) => { %>
+            <option value="<%= b.name %>" <%= form.branch === b.name ? 'selected' : '' %>><%= b.name %> — <%= b.metro %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="comment">Что беспокоит <span class="field__hint">необязательно</span></label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Например: ноет зуб справа снизу, боюсь стоматологов"><%= form.comment %></textarea>
+        </div>
+        <button class="btn btn--wide" type="submit">Отправить заявку</button>
+        <p class="form__note">
+          Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+          Это демонстрационный проект: заявка никуда не отправляется и не сохраняется.
+        </p>
+      </form>
+
+      <aside class="form-aside">
+        <h2 class="form-aside__title">Что будет дальше</h2>
+        <ol class="form-aside__list">
+          <li>Перезвоним и уточним, что беспокоит.</li>
+          <li>Подберём врача по вашей задаче, а не «первого свободного».</li>
+          <li>На приёме сделаем снимок и покажем план с ценой.</li>
+        </ol>
+        <p class="form-aside__phone">
+          Или сразу позвоните:<br />
+          <a href="tel:<%= clinic.phoneHref %>"><%= clinic.phone %></a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

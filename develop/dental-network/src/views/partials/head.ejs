@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %></title>
+    <meta name="description" content="<%= description %>" />
+    <link rel="canonical" href="https://white-line.demo<%= currentPath === '/' ? '/' : currentPath %>" />
+    <meta name="theme-color" content="#0f3a2e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="<%= title %>" />
+    <meta property="og:description" content="<%= description %>" />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/main.css?v=<%= assetVersion %>" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        "name": "<%= clinic.name %> — <%= clinic.tagline %>",
+        "description": "<%= description %>",
+        "telephone": "<%= clinic.phone %>",
+        "email": "<%= clinic.email %>",
+        "priceRange": "<%= clinic.priceRange %>",
+        "openingHours": "Mo-Su 09:00-21:00",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Москва",
+          "addressCountry": "RU",
+          "streetAddress": "<%= branches[0].address %>"
+        },
+        "areaServed": "Москва",
+        "medicalSpecialty": "Dentistry"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>

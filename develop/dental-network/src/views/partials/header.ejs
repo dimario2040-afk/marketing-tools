@@ -1,0 +1,33 @@
+<header class="site-head">
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <p class="topbar__note"><%= branches.length %> клиники в Москве · <%= clinic.hours %></p>
+      <a class="topbar__phone" href="tel:<%= clinic.phoneHref %>"><%= clinic.phone %></a>
+    </div>
+  </div>
+
+  <div class="wrap masthead">
+    <a class="logo" href="/">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">белая&nbsp;линия</span>
+    </a>
+
+    <nav class="nav" aria-label="Основное меню">
+      <% nav.forEach(([label, href]) => { %>
+      <a class="nav__link<%= currentPath === href ? ' is-active' : '' %>" href="<%= href %>"><%= label %></a>
+      <% }) %>
+    </nav>
+
+    <a class="btn btn--sm masthead__cta" href="/zapis">Записаться</a>
+
+    <details class="mobile-nav">
+      <summary aria-label="Меню"><span></span><span></span></summary>
+      <nav>
+        <% nav.forEach(([label, href]) => { %>
+        <a href="<%= href %>"><%= label %></a>
+        <% }) %>
+        <a href="/zapis">Записаться на консультацию</a>
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,124 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">О клинике</p>
+      <h1 class="page-title">Стоматология, устроенная вокруг плана лечения</h1>
+      <p class="page-lead">
+        Мы начинали с одного кабинета на Алексеевской в 2014 году. Сейчас четыре клиники,
+        своя лаборатория и правило, которое не менялось с первого года: пациент уходит
+        с письменным планом, а не с устными обещаниями.
+      </p>
+      <dl class="facts facts--wide">
+        <div class="fact">
+          <dt>с</dt>
+          <dd>2014</dd>
+        </div>
+        <div class="fact">
+          <dt>клиники</dt>
+          <dd><%= clinic.branches %></dd>
+        </div>
+        <div class="fact">
+          <dt>врачи</dt>
+          <dd>18</dd>
+        </div>
+        <div class="fact">
+          <dt>имплантатов</dt>
+          <dd><%= clinic.implants.toLocaleString('ru-RU') %></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap wrap--narrow">
+      <div class="prose-stack">
+        <div>
+          <h2>Почему сначала диагностика</h2>
+          <p>
+            Большинство конфликтов в стоматологии начинается не с плохой работы, а с
+            неясного плана. Пациент не понимает, за что платит; врач работает по картине,
+            которую видит только он. Поэтому первый визит — всегда диагностика, и он
+            бесплатный.
+          </p>
+        </div>
+        <div>
+          <h2>Почему своя лаборатория</h2>
+          <p>
+            Коронка, которую делает сторонняя лаборатория, возвращается через две-три
+            недели и часто требует доработки по цвету. Своя лаборатория — это примерка
+            и правка в тот же день и возможность сделать цвет «как соседний зуб», а не
+            «как в каталоге».
+          </p>
+        </div>
+        <div>
+          <h2>Почему один врач</h2>
+          <p>
+            Когда пациент попадает к тому, кто освободился, история болезни каждый раз
+            начинается заново. У нас случай ведёт один врач: он знает, что уже сделано,
+            что отложено и почему.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" aria-labelledby="tech-title">
+    <div class="wrap">
+      <header class="section__head section__head--light">
+        <p class="eyebrow eyebrow--light">Технологии</p>
+        <h2 class="section__title" id="tech-title">Что стоит в кабинетах</h2>
+      </header>
+      <ul class="tech">
+        <% technology.forEach(([name, text], i) => { %>
+        <li class="tech__item">
+          <p class="tech__num"><%= String(i + 1).padStart(2, '0') %></p>
+          <h3 class="tech__name"><%= name %></h3>
+          <p class="tech__text"><%= text %></p>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Путь пациента</p>
+        <h2 class="section__title">Как проходит лечение</h2>
+      </header>
+      <ol class="steps">
+        <% steps.forEach((s) => { %>
+        <li class="step">
+          <p class="step__num"><%= s.n %></p>
+          <h3 class="step__title"><%= s.title %></h3>
+          <p class="step__text"><%= s.text %></p>
+        </li>
+        <% }) %>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Отзывы</p>
+        <h2 class="section__title">Что говорят пациенты</h2>
+      </header>
+      <ul class="quotes">
+        <% reviews.forEach((r) => { %>
+        <li class="quote">
+          <blockquote>«<%= r.text %>»</blockquote>
+          <p class="quote__author"><%= r.author %><span><%= r.branch %></span></p>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+
+<%- include('partials/footer') %>
