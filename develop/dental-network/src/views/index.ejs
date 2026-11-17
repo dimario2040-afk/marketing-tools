@@ -15,7 +15,7 @@
           и не растёт по ходу лечения.
         </p>
         <div class="hero__actions">
-          <a class="link-arrow" href="/uslugi">Услуги и цены</a>
+          <a class="link-arrow" href="uslugi">Услуги и цены</a>
         </div>
 
         <aside class="slot-card" aria-labelledby="slot-title">
@@ -24,7 +24,7 @@
           <p class="slot-card__date"><%= slotLabel %></p>
         </div>
 
-        <form method="get" action="/zapis">
+        <form method="get" action="zapis">
           <fieldset>
             <legend class="slot-card__label">Клиника</legend>
             <div class="chips chips--grid">
@@ -69,7 +69,7 @@
 
       <div class="hero__side">
         <figure class="hero__photo">
-          <img src="/img/hero-clinic.jpg" alt="Лечебный кабинет: кресло, КТ-томограф, стерильный свет" width="1000" height="1180" fetchpriority="high" />
+          <img src="img/hero-clinic.jpg" alt="Лечебный кабинет: кресло, КТ-томограф, стерильный свет" width="1000" height="1180" fetchpriority="high" />
           <figcaption class="hero__badge">Своя лаборатория и КТ — в каждой клинике</figcaption>
         </figure>
 
@@ -156,7 +156,7 @@
       <header class="section__head">
         <p class="eyebrow">Услуги</p>
         <h2 class="section__title" id="services-title">Всё в одном месте, без «сходите в другую клинику»</h2>
-        <a class="link-arrow" href="/uslugi">Полный список услуг</a>
+        <a class="link-arrow" href="uslugi">Полный список услуг</a>
       </header>
 
       <ul class="cards">
@@ -166,7 +166,7 @@
           <h3 class="card__title"><%= s.title %></h3>
           <p class="card__price"><%= s.price %><span>· <%= s.duration %></span></p>
           <p class="card__lead"><%= s.lead %></p>
-          <a class="card__link" href="/uslugi#<%= s.slug %>">Подробнее</a>
+          <a class="card__link" href="uslugi#<%= s.slug %>">Подробнее</a>
         </li>
         <% }) %>
       </ul>
@@ -228,7 +228,7 @@
       <header class="section__head">
         <p class="eyebrow">Врачи</p>
         <h2 class="section__title" id="doctors-title">Вас ведёт один врач, а не «кто освободился»</h2>
-        <a class="link-arrow" href="/vrachi">Все врачи сети</a>
+        <a class="link-arrow" href="vrachi">Все врачи сети</a>
       </header>
 
       <ul class="doctors">
@@ -325,7 +325,7 @@
         <p class="section__note">Сумма считается по минимальным ценам прайса. Точную смету фиксируем после диагностики.</p>
       </header>
 
-      <form class="estimator" method="get" action="/zapis">
+      <form class="estimator" method="get" action="zapis">
         <div class="estimator__list">
           <% estimateItems.forEach((s) => { %>
           <div class="estimator__item">
@@ -380,7 +380,7 @@
       <header class="section__head">
         <p class="eyebrow">Адреса</p>
         <h2 class="section__title" id="branches-title">Четыре клиники — выберите ближайшую</h2>
-        <a class="link-arrow" href="/kontakty">Как добраться</a>
+        <a class="link-arrow" href="kontakty">Как добраться</a>
       </header>
 
       <ul class="branches">

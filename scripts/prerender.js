@@ -122,6 +122,10 @@ async function main() {
 
   copyDir(PUBLIC, DIST);
 
+  // Demos under /develop/ build into the same dist — always after the rimraf
+  // above and the asset copy, so `npm run build` ships everything in one pass.
+  await require('./prerender-develop')();
+
   const failed = report.filter((r) => r.error);
   const total = report.reduce((sum, r) => sum + r.bytes, 0);
 

@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Every internal URL in the views is path-relative and resolves against
+         this base: '/' locally, '/develop/dental-network/' on static hosting. -->
+    <base href="<%= baseHref %>" />
     <title><%= title %></title>
     <meta name="description" content="<%= description %>" />
     <link rel="canonical" href="https://white-line.demo<%= currentPath === '/' ? '/' : currentPath %>" />
@@ -13,12 +16,12 @@
     <meta property="og:description" content="<%= description %>" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="<%= clinic.name %>" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
     <!-- The subset that paints first: the body+headline face. -->
-    <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
-    <link rel="stylesheet" href="/css/main.css?v=<%= assetVersion %>" />
+    <link rel="preload" href="fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="css/main.css?v=<%= assetVersion %>" />
 
     <!-- Reveal animations only run when JS is on, so the CSS hides .reveal
          elements under html.js. The class is set before first paint. -->
@@ -46,4 +49,6 @@
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <!-- Fragment-only hrefs would resolve against <base>, so the skip link
+         carries the current path: it must stay on this page, not the home one. -->
+    <a class="skip-link" href="<%= currentPath === '/' ? '' : currentPath.replace(/^\//, '') %>#main">Перейти к содержанию</a>

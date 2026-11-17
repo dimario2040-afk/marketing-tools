@@ -308,4 +308,132 @@
 
     update();
   }
+
+  /* ---------- booking replay (static hosting) ----------
+     On static hosting there is no server to receive the booking: the forms
+     submit with GET and this file replays what the Express routes did —
+     prefilling the fields from the query and confirming client-side.
+     Locally the server still handles POST, so this block stays idle unless
+     someone opens /zapis with query parameters by hand. */
+
+  var bookingForm = document.querySelector('.form--page');
+
+  if (bookingForm && 'URLSearchParams' in window) {
+    var bookingParams = new URLSearchParams(window.location.search);
+    var qName = (bookingParams.get('name') || '').trim();
+    var qPhone = (bookingParams.get('phone') || '').trim();
+    var qBranch = (bookingParams.get('branch') || '').trim();
+    var qTime = (bookingParams.get('time') || '').trim().slice(0, 40);
+    var estimateSlugs = bookingParams.getAll('estimate').slice(0, 8);
+
+    /* The server builds the comment from the estimator slugs and ignores the
+       raw comment param — replay exactly that. */
+    var pickedTitles = (function () {
+      var titles = window.ESTIMATE_TITLES || {};
+      return estimateSlugs
+        .map(function (slug) { return titles[slug] || String(slug).slice(0, 60); })
+        .filter(Boolean);
+    })();
+
+    var prefillBooking = function () {
+      var nameInput = bookingForm.querySelector('#name');
+      var phoneInput = bookingForm.querySelector('#phone');
+      var branchSelect = bookingForm.querySelector('#branch');
+      var commentField = bookingForm.querySelector('#comment');
+
+      if (qName && nameInput && !nameInput.value) nameInput.value = qName;
+      if (qPhone && phoneInput && !phoneInput.value) phoneInput.value = qPhone;
+      if (qBranch && branchSelect) branchSelect.value = qBranch;
+      if (pickedTitles.length && commentField && !commentField.value) {
+        commentField.value = 'Интересует: ' + pickedTitles.join(', ') + '.';
+      }
+      if (qTime) {
+        bookingForm.querySelectorAll('input[name="time"]').forEach(function (radio) {
+          radio.checked = radio.value === qTime;
+        });
+      }
+    };
+
+    if (qName || qPhone) {
+      var validName = qName.length >= 2;
+      var validPhone = qPhone.replace(/\D/g, '').length >= 10;
+
+      if (validName && validPhone && qBranch) {
+        /* Confirmation panel — the client-side twin of booking-ok.ejs.
+           Built with DOM APIs and textContent: the query is untrusted. */
+        var panel = document.createElement('div');
+
+        var panelEyebrow = document.createElement('p');
+        panelEyebrow.className = 'eyebrow';
+        panelEyebrow.textContent = 'Готово';
+
+        var panelHeading = document.createElement('h2');
+        panelHeading.className = 'page-title';
+        panelHeading.tabIndex = -1;
+        panelHeading.textContent = qName + ', заявка принята';
+
+        var panelLead = document.createElement('p');
+        panelLead.className = 'page-lead';
+        panelLead.textContent =
+          'Перезвоним на ' + qPhone + ' в течение 15 минут в рабочее время ' +
+          (qTime ? 'и подтвердим время ' + qTime : 'и подберём время') +
+          ' в клинике «' + qBranch + '».';
+
+        var panelSummary = document.createElement('div');
+        panelSummary.className = 'summary';
+        var rows = [['Клиника', qBranch]];
+        if (qTime) rows.push(['Время', qTime]);
+        rows.push(['Телефон', qPhone]);
+        if (pickedTitles.length) rows.push(['Комментарий', 'Интересует: ' + pickedTitles.join(', ') + '.']);
+        rows.push(['Стоимость консультации', '0 ₽']);
+        rows.forEach(function (row) {
+          var cell = document.createElement('div');
+          var dt = document.createElement('dt');
+          var dd = document.createElement('dd');
+          dt.textContent = row[0];
+          dd.textContent = row[1];
+          cell.appendChild(dt);
+          cell.appendChild(dd);
+          panelSummary.appendChild(cell);
+        });
+
+        var panelNote = document.createElement('p');
+        panelNote.className = 'prose';
+        panelNote.textContent = 'Это демонстрационный проект: заявка не сохранена и никуда не отправлена.';
+
+        var panelActions = document.createElement('div');
+        panelActions.className = 'page-actions';
+        var homeLink = document.createElement('a');
+        homeLink.className = 'btn';
+        homeLink.href = './';
+        homeLink.textContent = 'На главную';
+        var servicesLink = document.createElement('a');
+        servicesLink.className = 'link-arrow';
+        servicesLink.href = 'uslugi';
+        servicesLink.textContent = 'Посмотреть услуги';
+        panelActions.appendChild(homeLink);
+        panelActions.appendChild(servicesLink);
+
+        panel.appendChild(panelEyebrow);
+        panel.appendChild(panelHeading);
+        panel.appendChild(panelLead);
+        panel.appendChild(panelSummary);
+        panel.appendChild(panelNote);
+        panel.appendChild(panelActions);
+
+        bookingForm.replaceWith(panel);
+        panelHeading.focus();
+      } else {
+        var alertBox = document.createElement('p');
+        alertBox.className = 'alert';
+        alertBox.setAttribute('role', 'alert');
+        alertBox.textContent =
+          'Проверьте заявку: имя — от двух букв, телефон — полный, клинику выберите из списка.';
+        bookingForm.parentNode.insertBefore(alertBox, bookingForm);
+        prefillBooking();
+      }
+    } else {
+      prefillBooking();
+    }
+  }
 })();

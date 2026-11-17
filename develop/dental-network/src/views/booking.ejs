@@ -19,7 +19,7 @@
       <p class="alert" role="alert"><%= error %></p>
       <% } %>
 
-      <form class="form form--page" method="post" action="/zapis">
+      <form class="form form--page" method="post" action="zapis">
         <% if (form.branch || form.time) { %>
         <p class="prefill">
           Вы выбрали<% if (form.branch) { %> клинику «<%= form.branch %>»<% } %><% if (form.time) { %>, время <%= form.time %><% } %>.
@@ -85,5 +85,11 @@
     </div>
   </section>
 </main>
+
+<script>
+  /* Slug → title for the estimator query (used by site.js when the demo runs
+     from static hosting — there is no server to resolve the slugs there). */
+  window.ESTIMATE_TITLES = <%- JSON.stringify(estimateTitles) %>;
+</script>
 
 <%- include('partials/footer') %>

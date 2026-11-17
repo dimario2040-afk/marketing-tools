@@ -1,4 +1,4 @@
-# Демо-кейсы для витрины `/develop`
+﻿# Демо-кейсы для витрины `/develop`
 
 Здесь лежат рабочие демо для двух из десяти позиций витрины. Каждый проект
 самостоятельный: свой `package.json`, свой стек, свой запуск. Из корня репозитория
@@ -52,7 +52,7 @@ npm run dev           # то же, с перезапуском при измен
   атрибуции), 12 файлов суммарно ~790 КБ, грузятся лениво; hero-кадр —
   с высоким приоритетом. Lighthouse на главной: desktop
   100/100/100/100 (LCP < 1 c, CLS = 0). Люди и интерьеры на фото —
-  стоковые, с пометками на странице; это слот, куда встаёт реальная
+  стоковые, с пометками на странице; это слот, где встаёт реальная
   фотосъёмка.
 
 ## Что вымышлено
@@ -82,6 +82,47 @@ Awwwards, Land-book, Godly и Lapa Ninja. Эффекты в стиле React Bit
 копировался и не вендорился. В кейсе 6 аналогичные идеи (reveal-on-scroll,
 счётчики, marquee) реализованы на vanilla JS в `public/js/site.js`.
 
+## Развёртывание (Deployment)
+
+Сборка и деплой обеих демо покрывает команда **`npm run build`** (из корня проекта):
+
+```bash
+npm run build          # => node scripts/prerender.js
+# (scripts/prerender.js) делает:
+#   1. rimraf dist, boot Express, рендерит каждую страницу → dist/ (корень сайта)
+#   2. Вызывает scripts/prerender-develop.js, который делает:
+#        • demo-1 (ai-automation): npx vite build --base=/develop/potok/
+#          → dist/develop/potok/  (HTML + assets, robots.txt исключён)
+#        • demo-6 (dental-network): boot Express на порту 4399,
+#          рендерит 7 маршрутов → dist/develop/dental-network/<route>/index.html
+#          (booking+e404 исключённые, 404.html root покрывает)
+#        • копирует public/ assets в обеих папках
+#   3. assets copyDir src/public → dist/ (кроме robots.txt на根级е)
+# npm run deploy => npx wrangler@4 deploy (артефакты уже есть в dist)
+```
+
+**Ссылки под главным доменом:**
+- https://admatic-pro.admatic.workers.dev/develop/potok       — React‑виджет («Поток»)
+- https://admatic-pro.admatic.workers.dev/develop/dental-network — Express‑SSR («Белая линия»)
+
+**Важные нюансы:**
+- `X-Robots-Tag: noindex, nofollow` прописывается в `src/public/_headers` и
+  отрабатывает Edge-level, на уровне вложенных подпутей `/develop/*` правило
+  тоже сработало (об этом `_headers`).
+- Демо-6 (Express) работает в live‑режиме Locally (`:4300`), но в статическом
+  режиме формы перешли GET + client-side replay (см. `public/js/site.js` блок
+  **«booking replay»). POST‑эндпоинт остаётся рабочим локально, в static‑snapshot
+  данные никак не уходят.
+- Dental‑фигуры (логотипы, картинки) имеют относительные пути (без ведущего `/`),
+  поэтому HTML‑страницы корректно отображаются и с корня домена, и с
+  `/develop/dental-network/`.
+- `robots.txt` в демо‑1 (`Disallow: /`) лежит в `dist/develop/potok/` — это
+  файл именно для сканера, ссылка бессмысленна на поддомене, но файл
+  остался включённым намеренно (пререндер скриптом его скопировал, его можно
+  убрать, если захочется сделать индексируемым).
+- Корневой `robots.txt` (`Allow: /`) покрывает sitemap `/sitemap.xml` для
+  обеих версий. <https://admatic-pro.admatic.workers.dev/sitemap.xml>
+
 ## Что заменить перед публикацией
 
 **Кейс 1:** тексты и цифры в `src/App.jsx` (`DEMO_SAMPLE`, массивы тарифов,
@@ -105,5 +146,5 @@ FAQ, метрики) на реальные из брифа клиента.
 свой `robots.txt` с `Disallow: /`; в кейсе 6 `robots.txt` — `Allow: /`
 (нужен для `Sitemap:`), неиндексация обеспечивается только edge-заголовком.
 Когда кейсы понадобится индексировать, достаточно снять заголовок в
-`_headers` (и заменить `robots.txt` в кейсе 1) — сами страницы уже свёрстаны
+_headers_ (и заменить `robots.txt` в кейсе 1) — сами страницы уже свёрстаны
 и наполнены.

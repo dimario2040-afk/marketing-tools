@@ -1,7 +1,7 @@
   <footer class="site-foot">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a class="logo" href="/">
+        <a class="logo" href="./">
           <span class="logo__mark" aria-hidden="true"></span>
           <span class="logo__text">белая&nbsp;линия</span>
         </a>
@@ -17,7 +17,7 @@
         <h2 class="foot-title">Услуги</h2>
         <ul>
           <% services.slice(0, 5).forEach((s) => { %>
-          <li><a href="/uslugi#<%= s.slug %>"><%= s.title %></a></li>
+          <li><a href="uslugi#<%= s.slug %>"><%= s.title %></a></li>
           <% }) %>
         </ul>
       </div>
@@ -27,7 +27,7 @@
         <ul>
           <% branches.forEach((b) => { %>
           <li>
-            <a href="/kontakty#<%= b.name.toLowerCase() %>"><%= b.name %></a>
+            <a href="kontakty#<%= b.name.toLowerCase() %>"><%= b.name %></a>
             <span class="foot-muted"><%= b.address %></span>
           </li>
           <% }) %>
@@ -37,11 +37,11 @@
       <div class="foot-col">
         <h2 class="foot-title">Клиника</h2>
         <ul>
-          <li><a href="/vrachi">Врачи</a></li>
-          <li><a href="/ceny">Цены</a></li>
-          <li><a href="/o-klinike">О клинике</a></li>
-          <li><a href="/kontakty">Контакты</a></li>
-          <li><a href="/zapis">Запись на консультацию</a></li>
+          <li><a href="vrachi">Врачи</a></li>
+          <li><a href="ceny">Цены</a></li>
+          <li><a href="o-klinike">О клинике</a></li>
+          <li><a href="kontakty">Контакты</a></li>
+          <li><a href="zapis">Запись на консультацию</a></li>
         </ul>
       </div>
     </div>
@@ -53,7 +53,7 @@
 
     <p class="foot-word" aria-hidden="true">белая линия</p>
 
-    <script src="/js/site.js" defer></script>
+    <script src="js/site.js" defer></script>
   </footer>
 </body>
 </html>

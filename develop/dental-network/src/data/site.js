@@ -161,7 +161,7 @@ const doctors = [
     focus: 'Коронки, виниры, цифровое протезирование',
     education: 'МГМСУ им. Евдокимова, ординатура по ортопедии',
     line: 'Считает, что хорошая коронка не ощущается как коронка.',
-    img: '/img/doc-kovaleva.jpg',
+    img: 'img/doc-kovaleva.jpg',
   },
   {
     name: 'Артём Беляев',
@@ -170,7 +170,7 @@ const doctors = [
     focus: 'Имплантация, костная пластика, «все на 4»',
     education: 'Первый МГМУ, специализация по хирургии',
     line: 'Ставит имплантаты по шаблону, а не «по опыту и на глаз».',
-    img: '/img/doc-belyaev.jpg',
+    img: 'img/doc-belyaev.jpg',
   },
   {
     name: 'Мария Лунина',
@@ -179,7 +179,7 @@ const doctors = [
     focus: 'Лечение кариеса и каналов под микроскопом',
     education: 'РНИМУ им. Пирогова, эндодонтия',
     line: 'Работает под увеличением — так видно то, что не видно так.',
-    img: '/img/doc-lunina.jpg',
+    img: 'img/doc-lunina.jpg',
   },
   {
     name: 'Сергей Данилов',
@@ -188,7 +188,7 @@ const doctors = [
     focus: 'Брекеты, элайнеры, планирование прикуса',
     education: 'МГМСУ, ординатура по ортодонтии',
     line: 'Показывает результат в 3D до того, как надеты каппы.',
-    img: '/img/doc-danilov.jpg',
+    img: 'img/doc-danilov.jpg',
   },
 ];
 
@@ -257,21 +257,21 @@ const assurances = [
    price list above, so nothing here needs a leap of faith. */
 const cases = [
   {
-    img: '/img/case-panorama.jpg',
+    img: 'img/case-panorama.jpg',
     tag: 'Диагностика',
     title: 'Сначала снимок, потом решения',
     text: 'КТ и панорама — в день обращения. Врач разбирает снимок с вами на экране: видно и то, что болит сейчас, и то, что попросит внимания через год.',
     metric: 'КТ — от 1 500 ₽ · 15 минут',
   },
   {
-    img: '/img/case-xray.jpg',
+    img: 'img/case-xray.jpg',
     tag: 'Имплантация',
     title: 'Операция по шаблону, а не «на глаз»',
     text: 'План имплантации строится по 3D-снимку, хирургический шаблон печатается заранее. Osstem — от 27 500 ₽, Straumann — от 50 000 ₽.',
     metric: 'Гарантия на имплантаты — 10 лет',
   },
   {
-    img: '/img/case-smile.jpg',
+    img: 'img/case-smile.jpg',
     tag: 'Результат',
     title: 'Зубы, о которых не думаешь',
     text: 'Гигиена раз в полгода, лечение по плану, контроль по графику. Цель — чтобы визит занимал час и заканчивался кофе в ресепшене.',
@@ -311,19 +311,19 @@ const reviews = [
     text: 'Пришла с острой болью, приняли в тот же день. Врач показала снимок, объяснила, что происходит, и предложила два варианта — с ценой сразу. Выбрала лечение, а не удаление.',
     author: 'Анна, 34',
     branch: 'Тульская',
-    photo: '/img/review-anna.jpg',
+    photo: 'img/review-anna.jpg',
   },
   {
     text: 'Ставил два имплантата. Сделали КТ, показали шаблон, операция заняла меньше часа. На следующий день позвонили узнать, как я. Такое отношение дорогого стоит.',
     author: 'Дмитрий, 41',
     branch: 'Сокол',
-    photo: '/img/review-dmitry.jpg',
+    photo: 'img/review-dmitry.jpg',
   },
   {
     text: 'Дочь боялась стоматологов до слёз. Здесь ей сначала просто показали кабинет и дали потрогать инструменты. В итоге вылечили два зуба и она спрашивает, когда ещё пойдём.',
     author: 'Елена, 38',
     branch: 'Алексеевская',
-    photo: '/img/review-elena.jpg',
+    photo: 'img/review-elena.jpg',
   },
 ];
 
@@ -351,11 +351,11 @@ const faq = [
 ];
 
 const symptoms = [
-  ['Ноет зуб', '/uslugi#karies', 'кариес, пульпит · от 9 500 ₽'],
-  ['Кровят дёсны', '/uslugi#gigiena', 'налёт и камень · от 9 500 ₽'],
-  ['Не хватает зуба', '/uslugi#implantaciya', 'имплантация · от 27 500 ₽'],
-  ['Неровный прикус', '/uslugi#ortodontiya', 'брекеты, элайнеры · от 22 300 ₽'],
-  ['Хочу провериться', '/uslugi#konsultaciya', 'диагностика и план · 0 ₽'],
+  ['Ноет зуб', 'uslugi#karies', 'кариес, пульпит · от 9 500 ₽'],
+  ['Кровят дёсны', 'uslugi#gigiena', 'налёт и камень · от 9 500 ₽'],
+  ['Не хватает зуба', 'uslugi#implantaciya', 'имплантация · от 27 500 ₽'],
+  ['Неровный прикус', 'uslugi#ortodontiya', 'брекеты, элайнеры · от 22 300 ₽'],
+  ['Хочу провериться', 'uslugi#konsultaciya', 'диагностика и план · 0 ₽'],
 ];
 
 /* Exact times offered by the hero card and the booking page. A real clinic
@@ -372,12 +372,15 @@ const ticker = [
   'Приём ежедневно, 09:00–21:00',
 ];
 
+/* Nav links are path-relative (resolved against <base href>): the demo is
+   served both from its own root locally and from /develop/dental-network/
+   on static hosting. header.ejs compares currentPath against '/'+href. */
 const nav = [
-  ['Услуги', '/uslugi'],
-  ['Цены', '/ceny'],
-  ['Врачи', '/vrachi'],
-  ['О клинике', '/o-klinike'],
-  ['Контакты', '/kontakty'],
+  ['Услуги', 'uslugi'],
+  ['Цены', 'ceny'],
+  ['Врачи', 'vrachi'],
+  ['О клинике', 'o-klinike'],
+  ['Контакты', 'kontakty'],
 ];
 
 module.exports = { clinic, branches, services, doctors, steps, technology, assurances, cases, roadmap, reviews, faq, symptoms, slots, ticker, nav };

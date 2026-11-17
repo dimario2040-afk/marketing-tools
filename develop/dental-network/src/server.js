@@ -44,6 +44,9 @@ app.use((req, res, next) => {
   res.locals.slots = site.slots;
   res.locals.ticker = site.ticker;
   res.locals.currentPath = req.path;
+  /* Base for every relative URL in the views: '/' locally, '/develop/dental-network/'
+     when prerendered for static hosting (scripts/prerender-develop.js). */
+  res.locals.baseHref = process.env.BASE_PATH || '/';
   res.locals.cssKb = (cssBytes / 1024).toFixed(1);
   res.locals.assetVersion = cssVersion;
   res.locals.year = new Date().getFullYear();
@@ -74,6 +77,13 @@ function estimateLabels(value) {
     .map((slug) => site.services.find((s) => s.slug === String(slug))?.title || String(slug).slice(0, 60))
     .filter(Boolean);
 }
+
+/** Slug → title, handed to the client so the static build can replay the
+    estimate→comment mapping in the browser (site.js). */
+const estimateTitles = site.services.reduce((map, s) => {
+  map[s.slug] = s.title;
+  return map;
+}, {});
 
 app.get('/', (req, res) => {
   res.render('index', {
@@ -163,6 +173,7 @@ app.post('/zapis', (req, res) => {
       ...page('Запись на консультацию', 'Запись на консультацию в сети «Белая линия».'),
       form: { name, phone, branch, time, comment },
       error: errors.join('. '),
+      estimateTitles,
     });
   }
 
@@ -182,6 +193,7 @@ app.get('/zapis', (req, res) => {
     ...page('Запись на консультацию', 'Запись на консультацию в сети «Белая линия».'),
     form: { name: '', phone: '', branch: branch || '', time, comment },
     error: null,
+    estimateTitles,
   });
 });
 
@@ -201,6 +213,12 @@ app.use((req, res) => {
   res.status(404).render('404', page('Страница не найдена — «Белая линия»', 'Страница не найдена.'));
 });
 
-app.listen(PORT, () => {
-  console.log(`dental demo → http://localhost:${PORT}`);
-});
+/* Exported for scripts/prerender-develop.js: it boots the app on a scratch
+   port to render the static snapshot. `npm start` runs this file directly. */
+module.exports = app;
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`dental demo → http://localhost:${PORT}`);
+  });
+}

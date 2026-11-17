@@ -9,7 +9,7 @@
   </div>
 
   <div class="wrap masthead">
-    <a class="logo" href="/">
+    <a class="logo" href="./">
       <span class="logo__mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <path d="M12 4.5c-2-1.4-4.6-1.4-6.1.2-1.4 1.5-1.2 3.8-.6 6.1.4 1.7.8 3.4 1.1 5.1.3 1.5.6 3.1 1.4 3.1.9 0 1-1.8 1.3-3.3.3-1.4.7-2.6 1.9-2.6s1.6 1.2 1.9 2.6c.3 1.5.4 3.3 1.3 3.3.8 0 1.1-1.6 1.4-3.1.3-1.7.7-3.4 1.1-5.1.6-2.3.8-4.6-.6-6.1-1.5-1.6-4.1-1.6-6.1-.2z" />
@@ -20,11 +20,11 @@
 
     <nav class="nav" aria-label="Основное меню">
       <% nav.forEach(([label, href]) => { %>
-      <a class="nav__link<%= currentPath === href ? ' is-active' : '' %>" href="<%= href %>"<%= currentPath === href ? ' aria-current="page"' : '' %>><%= label %></a>
+      <a class="nav__link<%= currentPath === '/' + href ? ' is-active' : '' %>" href="<%= href %>"<%= currentPath === '/' + href ? ' aria-current="page"' : '' %>><%= label %></a>
       <% }) %>
     </nav>
 
-    <a class="btn btn--sm masthead__cta" href="/zapis">Записаться</a>
+    <a class="btn btn--sm masthead__cta" href="zapis">Записаться</a>
 
     <details class="mobile-nav">
       <summary aria-label="Меню"><span></span><span></span></summary>
@@ -32,7 +32,7 @@
         <% nav.forEach(([label, href]) => { %>
         <a href="<%= href %>"><%= label %></a>
         <% }) %>
-        <a href="/zapis">Записаться на консультацию</a>
+        <a href="zapis">Записаться на консультацию</a>
       </nav>
     </details>
   </div>

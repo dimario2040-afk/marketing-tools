@@ -1,13 +1,13 @@
 <%
-  /* Showcase slots — one entry per case. Fill `title` and `note` when a case
-     goes live, and swap the placeholder for a screenshot + link. */
+  /* Showcase slots — one entry per case. Fill `title`, `note` and `href`
+     when a case goes live; cards without `href` keep the «скоро» badge. */
   var cases = [
-    { n: '01', title: 'Кейс 01', note: 'Место под проект' },
+    { n: '01', title: 'Поток', note: 'Входящие заявки: AI-классификатор направляет их по нужным людям (React)', href: '/develop/potok' },
     { n: '02', title: 'Кейс 02', note: 'Место под проект' },
     { n: '03', title: 'Кейс 03', note: 'Место под проект' },
     { n: '04', title: 'Кейс 04', note: 'Место под проект' },
     { n: '05', title: 'Кейс 05', note: 'Место под проект' },
-    { n: '06', title: 'Кейс 06', note: 'Место под проект' },
+    { n: '06', title: 'Белая линия', note: 'Сайт сети стоматологий: Express-пререндер, ванильный JS, Lighthouse 100/100/100/100', href: '/develop/dental-network' },
     { n: '07', title: 'Кейс 07', note: 'Место под проект' },
     { n: '08', title: 'Кейс 08', note: 'Место под проект' },
     { n: '09', title: 'Кейс 09', note: 'Место под проект' },
@@ -26,12 +26,21 @@
 
   <section class="dev-grid" aria-label="Список кейсов">
     <% cases.forEach(function (item) { %>
-      <article class="dev-card">
+      <% if (item.href) { %>
+      <a class="dev-card dev-card--live" href="<%= item.href %>">
         <span class="dev-num"><%= item.n %></span>
+        <span class="dev-badge">демо</span>
         <h2 class="dev-card-title"><%= item.title %></h2>
         <p class="dev-card-note"><%= item.note %></p>
+      </a>
+      <% } else { %>
+      <article class="dev-card">
+        <span class="dev-num"><%= item.n %></span>
         <span class="dev-badge">скоро</span>
+        <h2 class="dev-card-title"><%= item.title %></h2>
+        <p class="dev-card-note"><%= item.note %></p>
       </article>
+      <% } %>
     <% }); %>
   </section>
 
@@ -135,6 +144,17 @@
   border: 1px solid var(--color-border);
   border-radius: 100px;
   padding: 4px 10px;
+}
+
+/* Live cases: the whole card is the link, the badge switches to the accent. */
+.dev-card--live {
+  border-color: var(--color-primary-muted);
+}
+
+.dev-card--live .dev-badge {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-muted);
 }
 
 .dev-foot {
