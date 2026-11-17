@@ -7,38 +7,17 @@
       <div class="hero__main">
         <p class="eyebrow">Сеть стоматологий · Москва</p>
         <h1 class="hero__title">
-          Лечим так,<br />
-          чтобы не пришлось <em>переделывать</em>
+          Отличные зубы&nbsp;— норма. Мы её <em>поддерживаем</em>
         </h1>
         <p class="hero__lead">
-          Четыре клиники, цифровая диагностика и один врач, который ведёт ваш случай
-          от первого снимка до контрольного осмотра. Цену фиксируем до начала работ.
+          Хорошие зубы — это режим обслуживания, а не подвиг: вовремя посмотреть,
+          вылечить по плану и не запускать. Смета фиксируется до начала работ
+          и не растёт по ходу лечения.
         </p>
         <div class="hero__actions">
-          <a class="btn magnet" href="#zapis">Консультация — 0 ₽</a>
           <a class="link-arrow" href="/uslugi">Услуги и цены</a>
         </div>
-        <dl class="facts">
-          <div class="fact">
-            <dt>клиники</dt>
-            <dd data-count="<%= clinic.branches %>"><%= clinic.branches %></dd>
-          </div>
-          <div class="fact">
-            <dt>лет работы</dt>
-            <dd data-count="<%= clinic.years %>"><%= clinic.years %></dd>
-          </div>
-          <div class="fact">
-            <dt>имплантатов</dt>
-            <dd data-count="<%= clinic.implants %>"><%= clinic.implants.toLocaleString('ru-RU') %></dd>
-          </div>
-          <div class="fact">
-            <dt>пациентов</dt>
-            <dd data-count="<%= clinic.patients %>"><%= clinic.patients.toLocaleString('ru-RU') %></dd>
-          </div>
-        </dl>
-      </div>
 
-      <div class="hero__side">
         <aside class="slot-card" aria-labelledby="slot-title">
         <div class="slot-card__head">
           <h2 class="slot-card__title" id="slot-title">Ближайшее окно</h2>
@@ -72,7 +51,7 @@
 
           <div class="slot-card__foot">
             <p class="slot-card__meta"><strong>Консультация с планом</strong>30–40 минут · 0 ₽</p>
-            <button class="btn" type="submit">Записаться</button>
+            <button class="btn magnet" type="submit">Записаться</button>
           </div>
           <p class="slot-card__note">
             Окна показываем на ближайший день. Время не резервируется автоматически —
@@ -87,6 +66,32 @@
           держим окно для экстренного приёма на сегодня.
         </p>
       </div>
+
+      <div class="hero__side">
+        <figure class="hero__photo">
+          <img src="/img/hero-clinic.jpg" alt="Лечебный кабинет: кресло, КТ-томограф, стерильный свет" width="1000" height="1180" fetchpriority="high" />
+          <figcaption class="hero__badge">Своя лаборатория и КТ — в каждой клинике</figcaption>
+        </figure>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>клиники</dt>
+            <dd data-count="<%= clinic.branches %>"><%= clinic.branches %></dd>
+          </div>
+          <div class="fact">
+            <dt>лет работы</dt>
+            <dd data-count="<%= clinic.years %>"><%= clinic.years %></dd>
+          </div>
+          <div class="fact">
+            <dt>имплантатов</dt>
+            <dd data-count="<%= clinic.implants %>"><%= clinic.implants.toLocaleString('ru-RU') %></dd>
+          </div>
+          <div class="fact">
+            <dt>пациентов</dt>
+            <dd data-count="<%= clinic.patients %>"><%= clinic.patients.toLocaleString('ru-RU') %></dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -99,6 +104,25 @@
       <% } %>
     </div>
   </div>
+
+  <section class="section" aria-labelledby="assure-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Почему спокойно</p>
+        <h2 class="section__title" id="assure-title">Обещания, которые проверяются документами</h2>
+        <p class="section__note">Из договора, прайса и регламента — не из рекламы.</p>
+      </header>
+
+      <ul class="assure">
+        <% assurances.forEach((a, i) => { %>
+        <li class="assure__item reveal" data-delay="<%= i * 60 %>">
+          <h3 class="assure__title"><%= a.title %></h3>
+          <p class="assure__text"><%= a.text %></p>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="start-title">
     <div class="wrap">
@@ -154,6 +178,32 @@
     </div>
   </section>
 
+  <section class="section section--rule" aria-labelledby="cases-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Наглядно</p>
+        <h2 class="section__title" id="cases-title">Как это выглядит в клинике</h2>
+        <p class="section__note">Фото — демонстрационные (Unsplash), цифры — из прайса.</p>
+      </header>
+
+      <ul class="cases">
+        <% cases.forEach((c, i) => { %>
+        <li class="case reveal" data-delay="<%= i * 80 %>">
+          <div class="case__media">
+            <img src="<%= c.img %>" alt="" width="880" height="620" loading="lazy" />
+            <span class="case__tag"><%= c.tag %></span>
+          </div>
+          <div class="case__body">
+            <h3 class="case__title"><%= c.title %></h3>
+            <p class="case__text"><%= c.text %></p>
+            <p class="case__metric num"><%= c.metric %></p>
+          </div>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
   <section class="section section--rule" aria-labelledby="steps-title">
     <div class="wrap">
       <header class="section__head">
@@ -184,8 +234,8 @@
       <ul class="doctors">
         <% doctors.forEach((d, i) => { %>
         <li class="doctor reveal" data-delay="<%= i * 80 %>">
-          <div class="portrait portrait--<%= d.photo %>" aria-hidden="true">
-            <span class="portrait__initials"><%= d.initials %></span>
+          <div class="portrait" aria-hidden="true">
+            <img src="<%= d.img %>" alt="" width="640" height="800" loading="lazy" />
             <span class="portrait__years"><%= d.years %> лет</span>
           </div>
           <h3 class="doctor__name"><%= d.name %></h3>
@@ -215,6 +265,24 @@
         </li>
         <% }) %>
       </ul>
+
+      <div class="roadmap__head">
+        <h2 class="roadmap__title">Что дальше</h2>
+        <p class="roadmap__side">
+          Планы, а не достижения: всё, чего у нас пока нет. Последний пункт
+          не инженерим — но обсуждаем.
+        </p>
+      </div>
+
+      <ul class="roadmap">
+        <% roadmap.forEach((r, i) => { %>
+        <li class="roadmap__item<%= r.dream ? ' roadmap__item--dream' : '' %> reveal" data-delay="<%= i * 60 %>">
+          <span class="roadmap__when num"><%= r.when %></span>
+          <h3><%= r.title %></h3>
+          <p class="roadmap__text"><%= r.text %></p>
+        </li>
+        <% }) %>
+      </ul>
     </div>
   </section>
 
@@ -231,7 +299,10 @@
           <% reviews.forEach((r, i) => { %>
           <li class="quote reveal" data-delay="<%= i * 90 %>">
             <blockquote>«<%= r.text %>»</blockquote>
-            <p class="quote__author"><%= r.author %><span><%= r.branch %></span></p>
+            <p class="quote__author">
+              <img src="<%= r.photo %>" alt="" width="160" height="160" loading="lazy" />
+              <span class="quote__who"><%= r.author %><span><%= r.branch %></span></span>
+            </p>
           </li>
           <% }) %>
         </ul>

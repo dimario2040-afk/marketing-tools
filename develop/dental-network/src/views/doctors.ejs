@@ -9,7 +9,7 @@
       <p class="page-lead">
         Четыре специалиста, которые ведут случай от диагностики до контрольного осмотра.
         Если понадобится смежная специальность, врач передаст вас коллеге внутри клиники
-        и останется на связи.
+        и останется на связи. Это демо-витрина: имена вымышлены, фотографии — стоковые (Unsplash).
       </p>
     </div>
   </section>
@@ -18,8 +18,8 @@
     <div class="wrap">
       <% doctors.forEach((d, i) => { %>
       <article class="profile">
-        <div class="portrait portrait--<%= d.photo %> portrait--lg" aria-hidden="true">
-          <span class="portrait__initials"><%= d.initials %></span>
+        <div class="portrait portrait--lg" aria-hidden="true">
+          <img src="<%= d.img %>" alt="" width="640" height="800" loading="lazy" />
           <span class="portrait__years"><%= d.years %> лет в профессии</span>
         </div>
         <div class="profile__body">

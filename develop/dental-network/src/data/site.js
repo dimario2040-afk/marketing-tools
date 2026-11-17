@@ -4,6 +4,8 @@
  * Prices and service names are modelled on the public price lists of Moscow
  * dental networks (2026) — see README. The clinic, doctors, reviews and
  * addresses are invented for the demo and must not be read as real offers.
+ * Photos are free Unsplash images used as illustration only — no patient
+ * records, no real staff.
  */
 
 const clinic = {
@@ -150,46 +152,43 @@ const services = [
   },
 ];
 
+/* Doctors are demo characters; portraits are stock photos (Unsplash). */
 const doctors = [
   {
     name: 'Ирина Ковалёва',
-    initials: 'ИК',
     role: 'Стоматолог-ортопед',
     years: 14,
     focus: 'Коронки, виниры, цифровое протезирование',
     education: 'МГМСУ им. Евдокимова, ординатура по ортопедии',
     line: 'Считает, что хорошая коронка не ощущается как коронка.',
-    photo: 'portrait-a',
+    img: '/img/doc-kovaleva.jpg',
   },
   {
     name: 'Артём Беляев',
-    initials: 'АБ',
     role: 'Хирург-имплантолог',
     years: 11,
     focus: 'Имплантация, костная пластика, «все на 4»',
     education: 'Первый МГМУ, специализация по хирургии',
     line: 'Ставит имплантаты по шаблону, а не «по опыту и на глаз».',
-    photo: 'portrait-b',
+    img: '/img/doc-belyaev.jpg',
   },
   {
     name: 'Мария Лунина',
-    initials: 'МЛ',
     role: 'Стоматолог-терапевт',
     years: 9,
     focus: 'Лечение кариеса и каналов под микроскопом',
     education: 'РНИМУ им. Пирогова, эндодонтия',
     line: 'Работает под увеличением — так видно то, что не видно так.',
-    photo: 'portrait-c',
+    img: '/img/doc-lunina.jpg',
   },
   {
     name: 'Сергей Данилов',
-    initials: 'СД',
     role: 'Ортодонт',
     years: 12,
     focus: 'Брекеты, элайнеры, планирование прикуса',
     education: 'МГМСУ, ординатура по ортодонтии',
     line: 'Показывает результат в 3D до того, как надеты каппы.',
-    photo: 'portrait-d',
+    img: '/img/doc-danilov.jpg',
   },
 ];
 
@@ -223,21 +222,108 @@ const technology = [
   ['Своя лаборатория', 'Коронки и виниры делаем на месте, без ожидания месяц.'],
 ];
 
+/* Proof strip: operational facts only. Every line is backed by the demo
+   clinic's own contract, price list or rules stated elsewhere on the site —
+   no invented ratings, awards or certificates. */
+const assurances = [
+  {
+    title: 'Смета — в договоре',
+    text: 'Сумма фиксируется до начала лечения. То, чего не было видно на снимке, врач согласует отдельно — молча добавить в счёт нельзя.',
+  },
+  {
+    title: 'Гарантия — до 10 лет',
+    text: 'Имплантаты — 10 лет, коронки и виниры — 3, пломбы — 2. Сроки прописаны в договоре, а не «пожизненно» на словах.',
+  },
+  {
+    title: 'Рассрочка — 0 %',
+    text: 'От 30 000 ₽ на 6 или 12 месяцев, без процентов и переплат. Оформляется в клинике за 10 минут.',
+  },
+  {
+    title: 'Своя лаборатория',
+    text: 'Коронки и виниры из циркония делаем на месте: примерка и правка — в тот же день, без двух недель ожидания.',
+  },
+  {
+    title: 'Снимки — с собой',
+    text: 'КТ и панорама уходят на почту файлами. Ваши снимки — ваши: забирайте их в любую клинику.',
+  },
+  {
+    title: 'Osstem, Straumann, 3M',
+    text: 'Имплантаты и материалы — сертифицированные системы с десятками лет клинической истории. Не «аналоги под заказ».',
+  },
+];
+
+/* Photo cases. The shots are illustrative Unsplash images, not patients of
+   the clinic — the section on the landing says so. Numbers come from the
+   price list above, so nothing here needs a leap of faith. */
+const cases = [
+  {
+    img: '/img/case-panorama.jpg',
+    tag: 'Диагностика',
+    title: 'Сначала снимок, потом решения',
+    text: 'КТ и панорама — в день обращения. Врач разбирает снимок с вами на экране: видно и то, что болит сейчас, и то, что попросит внимания через год.',
+    metric: 'КТ — от 1 500 ₽ · 15 минут',
+  },
+  {
+    img: '/img/case-xray.jpg',
+    tag: 'Имплантация',
+    title: 'Операция по шаблону, а не «на глаз»',
+    text: 'План имплантации строится по 3D-снимку, хирургический шаблон печатается заранее. Osstem — от 27 500 ₽, Straumann — от 50 000 ₽.',
+    metric: 'Гарантия на имплантаты — 10 лет',
+  },
+  {
+    img: '/img/case-smile.jpg',
+    tag: 'Результат',
+    title: 'Зубы, о которых не думаешь',
+    text: 'Гигиена раз в полгода, лечение по плану, контроль по графику. Цель — чтобы визит занимал час и заканчивался кофе в ресепшене.',
+    metric: 'Гигиена — от 9 500 ₽ · 60 минут',
+  },
+];
+
+/* Plans, not achievements. The last card is a wink and is rendered with a
+   dashed border so nobody mistakes it for a promise. */
+const roadmap = [
+  {
+    when: '2026',
+    title: 'Единая карта пациента',
+    text: 'Сканы, снимки и планы лечения в одном файле: врач видит историю целиком, а вы пересказываете её один раз.',
+  },
+  {
+    when: '2027',
+    title: 'Онлайн-наблюдение',
+    text: 'Контроль между приёмами по фото и видеосвязи — вместо «заезжайте, просто посмотрим».',
+  },
+  {
+    when: '2028',
+    title: 'Фрезеровка на месте',
+    text: 'Циркониевые коронки печатаем и фрезеруем в своей лаборатории — за один визит, а не за неделю.',
+  },
+  {
+    when: '2030+',
+    title: 'Супердроны',
+    text: 'Летают, полируют, шутят. Ну, условно. А пока — гигиена в кресле у человека, кофе в ресепшене.',
+    dream: true,
+  },
+];
+
+/* Reviews are demo copy; the faces are stock photos (Unsplash). */
 const reviews = [
   {
     text: 'Пришла с острой болью, приняли в тот же день. Врач показала снимок, объяснила, что происходит, и предложила два варианта — с ценой сразу. Выбрала лечение, а не удаление.',
     author: 'Анна, 34',
     branch: 'Тульская',
+    photo: '/img/review-anna.jpg',
   },
   {
     text: 'Ставил два имплантата. Сделали КТ, показали шаблон, операция заняла меньше часа. На следующий день позвонили узнать, как я. Такое отношение дорогого стоит.',
     author: 'Дмитрий, 41',
     branch: 'Сокол',
+    photo: '/img/review-dmitry.jpg',
   },
   {
     text: 'Дочь боялась стоматологов до слёз. Здесь ей сначала просто показали кабинет и дали потрогать инструменты. В итоге вылечили два зуба и она спрашивает, когда ещё пойдём.',
     author: 'Елена, 38',
     branch: 'Алексеевская',
+    photo: '/img/review-elena.jpg',
   },
 ];
 
@@ -294,4 +380,4 @@ const nav = [
   ['Контакты', '/kontakty'],
 ];
 
-module.exports = { clinic, branches, services, doctors, steps, technology, reviews, faq, symptoms, slots, ticker, nav };
+module.exports = { clinic, branches, services, doctors, steps, technology, assurances, cases, roadmap, reviews, faq, symptoms, slots, ticker, nav };
