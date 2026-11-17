@@ -304,6 +304,7 @@ function LiveDemo() {
               </button>
             </div>
             <textarea
+              aria-label="Текст входящей заявки"
               value={text}
               onChange={(e) => {
                 setText(e.target.value);
@@ -668,7 +669,11 @@ function Pricing() {
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-[15px] font-semibold">{p.name}</h3>
-                {p.accent && <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold text-ink">выбор 8 из 10</span>}
+                {p.accent && (
+                  <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold text-ink">
+                    чаще всего выбирают
+                  </span>
+                )}
               </div>
               <div className="mt-5 font-display text-3xl tracking-tight">{p.price}</div>
               <div className="mt-1 text-[11.5px] text-white/35">{p.note}</div>
@@ -793,15 +798,17 @@ export default function App() {
   return (
     <div className="noise relative min-h-screen overflow-x-hidden">
       <Nav />
-      <Hero />
-      <LiveDemo />
-      <Numbers />
-      <Gap />
-      <How />
-      <Integrations />
-      <Pricing />
-      <Faq />
-      <Cta />
+      <main>
+        <Hero />
+        <LiveDemo />
+        <Numbers />
+        <Gap />
+        <How />
+        <Integrations />
+        <Pricing />
+        <Faq />
+        <Cta />
+      </main>
       <Footer />
     </div>
   );
