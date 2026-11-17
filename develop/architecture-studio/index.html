@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ФОРМА — архитектурное бюро. Здания, интерьеры, город</title>
+  <meta name="description" content="Демо-кейс: архитектурное бюро «ФОРМА». Проекты, услуги, процесс работы, бриф. Смелый дизайн, глитч, стекло.">
+  <meta name="theme-color" content="#17191c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' fill='%2317191c'/%3E%3Crect x='14' y='14' width='24' height='24' fill='%23d9ff3d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="public/fonts/fonts.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- кастомный курсор -->
+  <div class="cursor cursor--dot" data-cursor-dot aria-hidden="true"></div>
+  <div class="cursor cursor--ring" data-cursor-ring aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="header__logo" href="#top">Форма</a>
+    <nav class="header__nav" aria-label="Разделы">
+      <a href="#projects">Проекты</a>
+      <a href="#studio">Студия</a>
+      <a href="#services">Услуги</a>
+      <a href="#process">Процесс</a>
+    </nav>
+    <a class="header__cta" href="#brief">Бриф</a>
+  </header>
+
+  <main id="top">
+
+    <!-- Герой с глитч-титулом -->
+    <section class="hero">
+      <div class="hero__inner wrap">
+        <p class="hero__label tag tag--acid">Архитектурное бюро · основано в 2014</p>
+        <h1 class="hero__title" data-text="ФОРМА" data-glitch>ФОРМА</h1>
+        <div class="hero__sub">
+          <p class="hero__desc">// здания, интерьеры и городские объекты — от первого эскиза до авторского надзора. Любим бетон, свет сверху и честные материалы.</p>
+          <p class="hero__desc" style="max-width:24ch">// подсказка: наведите курсор на заголовок</p>
+        </div>
+        <div class="hero__facts">
+          <div class="hero__fact" data-reveal>
+            <span class="hero__fact-num">12<sup>лет</sup></span>
+            <span class="hero__fact-cap tag">практики</span>
+          </div>
+          <div class="hero__fact" data-reveal style="--d:.08s">
+            <span class="hero__fact-num">48<sup>+</sup></span>
+            <span class="hero__fact-cap tag">реализованных проектов</span>
+          </div>
+          <div class="hero__fact" data-reveal style="--d:.16s">
+            <span class="hero__fact-num">9<sup>городов</sup></span>
+            <span class="hero__fact-cap tag">от Калининграда до Владивостока</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кислотная бегущая строка -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__text">Форма решает<span class="sep">/</span>свет решает<span class="sep">/</span>материал решает<span class="sep">/</span>мы решаем вместе с вами<span class="sep">/</span></span>
+        <span class="marquee__text">Форма решает<span class="sep">/</span>свет решает<span class="sep">/</span>материал решает<span class="sep">/</span>мы решаем вместе с вами<span class="sep">/</span></span>
+      </div>
+    </div>
+
+    <!-- Проекты: стеклянные карточки с 3D-наклоном -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section__title" data-reveal>Проекты <span class="acid">/</span> выбранное</h2>
+          <p class="section__note" data-reveal style="--d:.1s">// 48 проектов за 12 лет. Здесь — шесть, которые нам самим приятно перечитывать.</p>
+        </div>
+
+        <div class="projects__grid">
+          <article class="card" data-tilt data-reveal>
+            <div class="card__pic"><img src="public/img/proj-tower.jpg" alt="Культурный центр «Дельта» — угловатый белый объём" loading="lazy"></div>
+            <div class="card__glare" aria-hidden="true"></div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">01</span><span class="tag">Санкт-Петербург · 2025</span></div>
+              <h3 class="card__name">Культурный центр «Дельта»</h3>
+              <p class="card__desc">Белые плоскости над набережной: выставки, лектории, городская терраса.</p>
+              <div class="card__meta" style="margin-top:1rem;margin-bottom:0"><span class="tag">8 400 м²</span><span class="tag">конкурс → реализация</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-reveal style="--d:.06s">
+            <div class="card__pic"><img src="public/img/proj-concrete.jpg" alt="Театр «Оранж» — оранжевые гофрированные фасады" loading="lazy"></div>
+            <div class="card__glare" aria-hidden="true"></div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">02</span><span class="tag">Казань · 2024</span></div>
+              <h3 class="card__name">Театр «Оранж»</h3>
+              <p class="card__desc">Гофрированные фасады цвета обожжённой глины — здание видно с другого берега.</p>
+              <div class="card__meta" style="margin-top:1rem;margin-bottom:0"><span class="tag">5 100 м²</span><span class="tag">камерная сцена</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-reveal style="--d:.12s">
+            <div class="card__pic"><img src="public/img/proj-wavy.jpg" alt="Выставочный павильон «Ритм» — волнистая решётка фасада" loading="lazy"></div>
+            <div class="card__glare" aria-hidden="true"></div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">03</span><span class="tag">Сочи · 2024</span></div>
+              <h3 class="card__name">Павильон «Ритм»</h3>
+              <p class="card__desc">Волнистая оболочка-решётка: тень и морской бриз вместо кондиционера.</p>
+              <div class="card__meta" style="margin-top:1rem;margin-bottom:0"><span class="tag">3 200 м²</span><span class="tag">летняя программа</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-reveal>
+            <div class="card__pic"><img src="public/img/proj-glass.jpg" alt="Бизнес-квартал «Призма» — стеклянные башни" loading="lazy"></div>
+            <div class="card__glare" aria-hidden="true"></div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">04</span><span class="tag">Москва · 2023</span></div>
+              <h3 class="card__name">Бизнес-квартал «Призма»</h3>
+              <p class="card__desc">Три стеклянные башни и площадь-камин между ними. Работается тише, чем обычно.</p>
+              <div class="card__meta" style="margin-top:1rem;margin-bottom:0"><span class="tag">46 000 м²</span><span class="tag">рабочие места</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-reveal style="--d:.06s">
+            <div class="card__pic"><img src="public/img/proj-house.jpg" alt="Дом у сосен — тёмный дом с деревянной отделкой" loading="lazy"></div>
+            <div class="card__glare" aria-hidden="true"></div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">05</span><span class="tag">Ленинградская обл. · 2023</span></div>
+              <h3 class="card__name">Дом у сосен</h3>
+              <p class="card__desc">Тёмный каркас, тёплое дерево внутри. Дерево на участке сохранили все — и оно спасло тень.</p>
+              <div class="card__meta" style="margin-top:1rem;margin-bottom:0"><span class="tag">240 м²</span><span class="tag">семейный дом</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-reveal style="--d:.12s">
+            <div class="card__pic"><img src="public/img/proj-villa.jpg" alt="Белая вилла с бассейном" loading="lazy"></div>
+            <div class="card__glare" aria-hidden="true"></div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">06</span><span class="tag">Геленджик · 2022</span></div>
+              <h3 class="card__name">Белая вилла</h3>
+              <p class="card__desc">Белая плита, деревянный потолок, бассейн как продолжение неба.</p>
+              <div class="card__meta" style="margin-top:1rem;margin-bottom:0"><span class="tag">680 м²</span><span class="tag">гостевая резиденция</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Референс-полоса -->
+    <div class="wrap" data-reveal>
+      <figure>
+        <div style="border-radius:14px;overflow:hidden;border:1px solid var(--line)">
+          <img src="public/img/atrium.jpg" alt="Спиральный атриум музея со светом сверху" loading="lazy">
+        </div>
+        <figcaption class="tag" style="margin-top:0.8rem">// референс, который мы объясняем всем заказчикам: свет сверху сам рисует пространство. Атриум музея, кадр в командировке.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Студия -->
+    <section class="section studio" id="studio" style="margin-top:clamp(4rem, 10vh, 8rem)">
+      <div class="wrap studio__panel">
+        <div class="studio__sticky">
+          <span class="tag tag--acid">Студия</span>
+          <h2 class="section__title" style="margin:1rem 0 1.4rem">Бюро — это <span class="acid">двадцать человек</span> и одна общая сетка</h2>
+          <div class="studio__text">
+            <p>Мы начинали с частных домов и реновации дворов, выросли до культурных центров и кварталов. <b>Сетка, свет и материал — три вещи, которые мы не отдаём на компромисс.</b></p>
+            <p>Каждый проект ведёт партнёр бюро: от первой встречи до подписанного акта. Если в процессе меняется задача — меняем и проект, без «это не входило в ТЗ».</p>
+            <p>Работаем по всей стране: 9 городов от Калининграда до Владивостока. Где невозможно приехать — приезжаем всё равно.</p>
+          </div>
+        </div>
+        <div>
+          <figure>
+            <div class="studio__pic"><img src="public/img/int-3.jpg" alt="Офис бюро — коридор со стеклянными перегородками" loading="lazy"></div>
+            <figcaption class="studio__cap">// офис бюро: стекло, бетонный пол, макеты на стеллажах</figcaption>
+          </figure>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem">
+            <figure>
+              <div class="studio__pic"><img src="public/img/int-1.jpg" alt="Гостиная из жилого проекта бюро" loading="lazy"></div>
+              <figcaption class="studio__cap">// интерьер, «Дом у сосен»</figcaption>
+            </figure>
+            <figure>
+              <div class="studio__pic"><img src="public/img/int-2.jpg" alt="Гостиная с деревянной лестницей из жилого проекта" loading="lazy"></div>
+              <figcaption class="studio__cap">// интерьер, «Дом у сосен»</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section__title" data-reveal>Услуги <span class="acid">/</span> что делаем</h2>
+          <p class="section__note" data-reveal style="--d:.1s">// берём проект любой стадии: от «есть поле и мечта» до «нужен авторский надзор».</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="card service" data-tilt data-reveal>
+            <span class="service__num">01</span>
+            <h3 class="service__name">Архитектура</h3>
+            <ul class="service__list">
+              <li>концепция и эскизный проект</li>
+              <li>рабочая документация</li>
+              <li>авторский надзор</li>
+              <li>конкурсные предложения</li>
+            </ul>
+          </article>
+
+          <article class="card service" data-tilt data-reveal style="--d:.08s">
+            <span class="service__num">02</span>
+            <h3 class="service__name">Интерьеры</h3>
+            <ul class="service__list">
+              <li>планировки и обмеры</li>
+              <li>свет и электрика</li>
+              <li>мебель по нашим эскизам</li>
+              <li>комплектация под ключ</li>
+            </ul>
+          </article>
+
+          <article class="card service" data-tilt data-reveal style="--d:.16s">
+            <span class="service__num">03</span>
+            <h3 class="service__name">Город и объекты</h3>
+            <ul class="service__list">
+              <li>благоустройство дворов и набережных</li>
+              <li>навигация и айдентика</li>
+              <li>малые архитектурные формы</li>
+              <li>соучаствующее проектирование</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Процесс -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section__title" data-reveal>Как работаем <span class="acid">/</span> по шагам</h2>
+          <p class="section__note" data-reveal style="--d:.1s">// честные сроки без «архитектурных» неопределённостей.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step" data-reveal>
+            <span class="step__num">01</span>
+            <div>
+              <h3 class="step__name">Знакомство</h3>
+              <p class="step__desc">Встречаемся, смотрим участок или помещение, слушаем задачу. По итогам — письмо с пониманием задачи и рамкой бюджета.</p>
+            </div>
+            <span class="step__time">1-я неделя</span>
+          </div>
+          <div class="step" data-reveal style="--d:.06s">
+            <span class="step__num">02</span>
+            <div>
+              <h3 class="step__name">Исследование</h3>
+              <p class="step__desc">Обмеры, регламенты, солнце, ветра, соседи. Ищем то, что участок подсказывает сам, — и то, что он запретит.</p>
+            </div>
+            <span class="step__time">2–3 недели</span>
+          </div>
+          <div class="step" data-reveal style="--d:.12s">
+            <span class="step__num">03</span>
+            <div>
+              <h3 class="step__name">Концепция</h3>
+              <p class="step__desc">Два-три варианта на выбор, честные виды и макет. Закрепляем главный план и смету-прогноз.</p>
+            </div>
+            <span class="step__time">4–8 недель</span>
+          </div>
+          <div class="step" data-reveal style="--d:.18s">
+            <span class="step__num">04</span>
+            <div>
+              <h3 class="step__name">Проект и стройка</h3>
+              <p class="step__desc">Рабочая документация, тендер подрядчиков, авторский надзор до последней розетки.</p>
+            </div>
+            <span class="step__time">от 3 месяцев</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бриф -->
+    <section class="section brief" id="brief">
+      <div class="wrap brief__panel">
+        <div>
+          <span class="tag tag--acid">Бриф</span>
+          <h2 class="section__title" style="margin-top:1rem">Расскажите <span class="acid">о задаче</span></h2>
+          <p class="brief__lead">// ответим в течение рабочего дня. Если задача нам не подходит — скажем прямо и подскажем, к кому идти.</p>
+        </div>
+
+        <div>
+          <form class="form" data-brief-form novalidate>
+            <div class="field">
+              <label class="field__label" for="bf-name">Имя</label>
+              <input id="bf-name" name="name" type="text" autocomplete="name" placeholder="Мария" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bf-contact">Телефон или e-mail</label>
+              <input id="bf-contact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="bf-type">Что нужно</label>
+              <select id="bf-type" name="type">
+                <option>Архитектура — здание</option>
+                <option>Интерьер</option>
+                <option>Городской объект / благоустройство</option>
+                <option>Пока не решили</option>
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="bf-about">Пара слов о задаче</label>
+              <textarea id="bf-about" name="about" placeholder="Участок 12 соток под Псковом, хотим дом 180 м² и мастерскую…" required></textarea>
+            </div>
+            <div class="form__foot">
+              <button class="btn" type="submit">Отправить бриф</button>
+              <span class="form__note">// демо: форма никуда не отправляется.</span>
+            </div>
+          </form>
+
+          <div class="ok-panel" data-ok-panel aria-live="polite">
+            <h3 class="ok-panel__title">Бриф составлен. <span class="acid">Вживую он бы упал нам на почту</span></h3>
+            <dl class="ok-panel__rows" data-ok-rows></dl>
+            <p class="ok-panel__note">// «ФОРМА» — вымышленное бюро из демо-кейса: данные остались в вашем браузере, ничего не отправлялось.</p>
+            <button class="ok-panel__again" type="button" data-ok-again>← Заполнить ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__row">
+        <span class="footer__brand">Форма</span>
+        <span class="tag">архитектурное бюро · вымышленный кейс · 2014—2026</span>
+      </div>
+      <p class="footer__legal">
+        Демо-кейс №03 для витрины студии Admatic: бюро, проекты, цифры и заявки — вымышлены,
+        форма работает только на стороне браузера. Фотографии — свободные кадры
+        <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (лицензия Unsplash),
+        использованы как иллюстрации и не связаны с реальными объектами бюро.
+      </p>
+    </div>
+  </footer>
+
+  <script src="public/js/main.js" defer></script>
+</body>
+</html>

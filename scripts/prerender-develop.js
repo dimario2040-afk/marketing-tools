@@ -4,8 +4,10 @@
  * Runs after the root prerender (which wipes dist/) — hooked in from
  * scripts/prerender.js so `npm run build` always ships both demos:
  *
- *   dist/develop/potok/           → demo-1, a Vite build with the deploy base
- *   dist/develop/dental-network/  → demo-6, Express rendered route by route
+ *   dist/develop/potok/                 → demo-1, a Vite build with the deploy base
+ *   dist/develop/dental-network/        → demo-6, Express rendered route by route
+ *   dist/develop/arctic-hotel/          → demo-2, plain static copy
+ *   dist/develop/architecture-studio/   → demo-3, plain static copy
  *
  * demo-6 keeps its Express server for local development; for the static
  * snapshot its booking forms are flipped from POST to GET (static hosting has
@@ -30,6 +32,14 @@ const DENTAL_DIR = path.join(ROOT, 'develop', 'dental-network');
 const DENTAL_BASE = '/develop/dental-network/';
 const DENTAL_PORT = 4399;
 const DENTAL_BASE_URL = 'http://127.0.0.1:' + DENTAL_PORT;
+
+/* demo-2 and demo-3 are zero-dependency one-pagers (HTML/CSS/vanilla JS).
+   No build step: a plain directory copy ships them. server.js is the local
+   dev server only — static hosting serves index.html directly. */
+const STATIC_DEMOS = [
+  { dir: path.join(ROOT, 'develop', 'arctic-hotel'), target: path.join(DIST, 'develop', 'arctic-hotel'), label: 'demo-2 «69°»' },
+  { dir: path.join(ROOT, 'develop', 'architecture-studio'), target: path.join(DIST, 'develop', 'architecture-studio'), label: 'demo-3 «ФОРМА»' },
+];
 
 /* Pages in the static snapshot. booking-ok is POST-only, so it never appears
    here; a missing page falls through to the root 404.html. */
@@ -114,9 +124,18 @@ async function renderDental() {
   if (report.some((r) => r.status)) process.exitCode = 1;
 }
 
+/** demo-2 / demo-3: plain static copies, no build. */
+function copyStaticDemos() {
+  for (const demo of STATIC_DEMOS) {
+    copyDir(demo.dir, demo.target, [path.join(demo.dir, 'node_modules'), path.join(demo.dir, 'server.js')]);
+    console.log(demo.label + ' → ' + path.relative(DIST, demo.target));
+  }
+}
+
 async function main() {
   buildPotok();
   await renderDental();
+  copyStaticDemos();
 }
 
 if (require.main === module) {

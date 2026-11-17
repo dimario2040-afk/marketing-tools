@@ -1,0 +1,861 @@
+/* ============================================================
+   «69°» — бутик-отель в Териберке (демо-кейс 02)
+   Editorial: кремовая бумага, антиква, тонкие линейки.
+   Ноль зависимостей. Тема «полярная ночь» инвертирует палитру.
+   ============================================================ */
+
+:root {
+  --paper: #f4efe6;
+  --paper-deep: #ece5d6;
+  --ink: #211d17;
+  --ink-soft: rgba(33, 29, 23, 0.64);
+  --ink-faint: rgba(33, 29, 23, 0.4);
+  --line: rgba(33, 29, 23, 0.16);
+  --accent: #3e5c56;
+  --accent-ink: #f4efe6;
+
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-season='night'] {
+  --paper: #14161a;
+  --paper-deep: #1b1e24;
+  --ink: #e9e4d8;
+  --ink-soft: rgba(233, 228, 216, 0.64);
+  --ink-faint: rgba(233, 228, 216, 0.42);
+  --line: rgba(233, 228, 216, 0.18);
+  --accent: #9fc7bf;
+  --accent-ink: #14161a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- микро-лейблы (системный sans, только мелочь) ---------- */
+.label {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wrap {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  max-width: 100rem;
+  margin-inline: auto;
+}
+
+/* ============================================================
+   Шапка
+   ============================================================ */
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.6rem var(--gutter) 0;
+  color: #f4efe6;
+}
+
+.header__logo {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.header__nav {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.header__nav a {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.25s;
+}
+
+.header__nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 720px) {
+  .header__nav { display: none; }
+}
+
+/* ============================================================
+   Герой
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  color: #f4efe6;
+  isolation: isolate;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-zoom 8s var(--ease) both;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 16, 20, 0.42) 0%, rgba(15, 16, 20, 0) 32%),
+    linear-gradient(0deg, rgba(15, 16, 20, 0.66) 0%, rgba(15, 16, 20, 0) 55%);
+}
+
+.hero__inner {
+  width: 100%;
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+}
+
+.hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  color: rgba(244, 239, 230, 0.8);
+}
+
+.hero__kicker::before {
+  content: '';
+  width: 3rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+}
+
+.hero__title em {
+  font-style: italic;
+  font-weight: 500;
+  color: #dcd3be;
+}
+
+.hero__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-top: 2.2rem;
+  flex-wrap: wrap;
+}
+
+.hero__geo {
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: rgba(244, 239, 230, 0.78);
+  max-width: 34ch;
+}
+
+.hero__scroll {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.72);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__scroll::after {
+  content: '↓';
+  font-size: 1rem;
+  animation: nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ============================================================
+   Факты
+   ============================================================ */
+.facts {
+  border-bottom: 1px solid var(--line);
+}
+
+.facts__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.fact {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.fact:first-child { border-left: 0; padding-left: 0; }
+
+.fact__num {
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.fact__num sup { font-size: 0.45em; }
+
+.fact__cap { margin-top: 0.7rem; display: block; }
+
+@media (max-width: 720px) {
+  .facts__grid { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
+  .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+
+/* ============================================================
+   Бегущая строка
+   ============================================================ */
+.marquee {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 0;
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: inline-block;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee__text {
+  display: inline-block;
+  font-style: italic;
+  font-size: 1.375rem;
+  color: var(--ink-soft);
+}
+
+.marquee__text::after { content: '\00a0\00a0'; }
+
+.marquee__text .sep {
+  font-style: normal;
+  color: var(--accent);
+  margin: 0 1.6rem;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   Секции — общая типографика
+   ============================================================ */
+.section { padding: clamp(4rem, 9vh, 7.5rem) 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.2rem, 5vh, 4rem);
+  flex-wrap: wrap;
+}
+
+.section__title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.section__title em { font-style: italic; color: var(--accent); }
+
+.section__note {
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 36ch;
+  font-size: 1.0625rem;
+}
+
+/* ============================================================
+   Маршруты — список с фото за курсором
+   ============================================================ */
+.routes { position: relative; }
+
+.route {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto auto;
+  align-items: baseline;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1.9rem 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  position: relative;
+}
+
+.route:last-of-type { border-bottom: 1px solid var(--line); }
+
+.route__idx { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.14em; color: var(--ink-faint); }
+
+.route__name {
+  font-size: clamp(1.65rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  transition: transform 0.45s var(--ease), color 0.3s;
+}
+
+.route:hover .route__name { transform: translateX(0.9rem); color: var(--accent); }
+
+.route__name em { font-style: italic; }
+
+.route__meta { font-style: italic; color: var(--ink-soft); font-size: 1rem; white-space: nowrap; }
+
+.route__tag {
+  font-family: var(--sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+}
+
+/* мини-превью для тача: спрятано на десктопе */
+.route__thumb { display: none; }
+
+/* летающее фото */
+.routes__photo {
+  position: fixed;
+  z-index: 10;
+  width: clamp(220px, 24vw, 340px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.82) rotate(-2deg);
+  transition: opacity 0.28s var(--ease);
+  will-change: transform;
+}
+
+.routes__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.routes__photo.is-on { opacity: 1; }
+.routes__photo.is-on img { transform: scale(1); }
+
+@media (max-width: 860px) {
+  .route { grid-template-columns: 2.2rem 1fr auto; }
+  .route__tag { display: none; }
+  .route__thumb {
+    display: block;
+    grid-column: 2 / -1;
+    margin-top: 1rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .route__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .routes__photo { display: none; }
+}
+
+/* ============================================================
+   Номера
+   ============================================================ */
+.rooms__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.room { text-decoration: none; display: block; }
+
+.room__pic {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-deep);
+}
+
+.room__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.room:hover .room__pic img { transform: scale(1.045); }
+
+.room__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.room__name { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
+
+.room__price { font-style: italic; color: var(--ink-soft); white-space: nowrap; }
+.room__price b { font-weight: 600; color: var(--ink); }
+
+.room__desc { color: var(--ink-soft); font-size: 1rem; margin-top: 0.5rem; max-width: 30ch; }
+
+.room__feat {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  list-style: none;
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .rooms__grid { grid-template-columns: 1fr; max-width: 34rem; }
+}
+
+/* ============================================================
+   Сезоны — переключатель полярный день / ночь
+   ============================================================ */
+.seasons { background: var(--paper-deep); transition: background-color 0.6s var(--ease); }
+
+.seasons__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .seasons__panel { grid-template-columns: 1fr; }
+  .seasons__pic { order: -1; }
+}
+
+.seasons__pic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.seasons__pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+html[data-season='day'] .seasons__pic img.is-day,
+html[data-season='night'] .seasons__pic img.is-night { opacity: 1; }
+
+.seasons__title {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  margin: 1.1rem 0 1.2rem;
+}
+
+.seasons__title em { font-style: italic; color: var(--accent); }
+
+.seasons__text {
+  position: relative;
+  min-height: 5.2em;
+}
+
+.seasons__text p {
+  position: absolute;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+html[data-season='day'] .seasons__text p.is-day,
+html[data-season='night'] .seasons__text p.is-night { opacity: 1; }
+
+.seasons__switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.3rem;
+  background: var(--paper);
+  transition: background-color 0.6s var(--ease);
+}
+
+.seasons__btn {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 99px;
+  padding: 0.65rem 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.seasons__btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.seasons__hint { display: block; margin-top: 1rem; font-style: italic; font-size: 0.9375rem; color: var(--ink-faint); }
+
+/* ============================================================
+   Галерея — drag с инерцией
+   ============================================================ */
+.gallery { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+.gallery__viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  margin-right: calc(-1 * var(--gutter));
+}
+
+.gallery__viewport::-webkit-scrollbar { display: none; }
+
+.gallery__viewport.is-dragging { cursor: grabbing; }
+
+.gallery__track {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  width: max-content;
+  padding-right: var(--gutter);
+}
+
+.gallery__item {
+  flex: 0 0 auto;
+  width: clamp(240px, 34vw, 420px);
+  user-select: none;
+}
+
+.gallery__item--wide { width: clamp(300px, 44vw, 560px); }
+
+.gallery__item--text {
+  width: clamp(260px, 30vw, 380px);
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid var(--line);
+  padding: 2rem;
+}
+
+.gallery__item--text p {
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.gallery__item--text a {
+  display: inline-block;
+  margin-top: 1.2rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.gallery__pic {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.gallery__item--wide .gallery__pic { aspect-ratio: 4 / 3; }
+
+.gallery__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.gallery__cap {
+  margin-top: 0.7rem;
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   Как добраться
+   ============================================================ */
+.route-steps { border-top: 1px solid var(--line); max-width: 56rem; }
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding: 1.7rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.step__num {
+  font-size: 2rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent);
+  min-width: 3.2rem;
+}
+
+.step__body h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+
+.step__body p { color: var(--ink-soft); margin-top: 0.35rem; max-width: 52ch; }
+
+/* ============================================================
+   Бронирование
+   ============================================================ */
+.booking { background: var(--paper-deep); transition: background-color 0.6s var(--ease); }
+
+.booking__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+@media (max-width: 860px) {
+  .booking__panel { grid-template-columns: 1fr; }
+}
+
+.booking__lead { font-style: italic; font-size: 1.25rem; color: var(--ink-soft); max-width: 38ch; }
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.field--wide { grid-column: 1 / -1; }
+
+.field__label {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.1rem;
+  border-radius: 0;
+  transition: border-color 0.3s, background-color 0.6s var(--ease);
+}
+
+.field input:focus,
+.field select:focus { outline: none; border-bottom-color: var(--accent); }
+
+.form__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.btn {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  padding: 1.05rem 2.4rem;
+  cursor: pointer;
+  border-radius: 99px;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(20, 22, 26, 0.18); }
+.btn:active { transform: translateY(0); }
+
+.form__note { font-style: italic; font-size: 0.875rem; color: var(--ink-faint); max-width: 30ch; }
+
+/* панель подтверждения */
+.ok-panel { display: none; }
+
+.ok-panel.is-visible { display: block; animation: fade-up 0.5s var(--ease); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ok-panel__title { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 500; line-height: 1.1; }
+.ok-panel__title em { font-style: italic; color: var(--accent); }
+
+.ok-panel__rows {
+  margin: 1.6rem 0 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.ok-panel__rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ok-panel__rows dt {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  align-self: center;
+}
+
+.ok-panel__rows dd { font-style: italic; text-align: right; }
+
+.ok-panel__note { font-style: italic; color: var(--ink-soft); max-width: 44ch; }
+
+.ok-panel__again {
+  margin-top: 1.4rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-style: italic;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  padding: 0;
+}
+
+/* ============================================================
+   Футер
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 0 2rem;
+}
+
+.footer__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer__brand { font-weight: 700; font-size: 1.35rem; }
+
+.footer__legal {
+  margin-top: 1.4rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--ink-faint);
+  max-width: 64ch;
+}
+
+.footer__legal a { color: var(--ink-soft); }
+
+/* ============================================================
+   Reveal-анимации (включаются классом html.js)
+   ============================================================ */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+
+  html.js [data-reveal] { opacity: 1; transform: none; }
+}
