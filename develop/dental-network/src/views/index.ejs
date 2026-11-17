@@ -15,25 +15,25 @@
           от первого снимка до контрольного осмотра. Цену фиксируем до начала работ.
         </p>
         <div class="hero__actions">
-          <a class="btn" href="#zapis">Консультация — 0 ₽</a>
+          <a class="btn magnet" href="#zapis">Консультация — 0 ₽</a>
           <a class="link-arrow" href="/uslugi">Услуги и цены</a>
         </div>
         <dl class="facts">
           <div class="fact">
             <dt>клиники</dt>
-            <dd><%= clinic.branches %></dd>
+            <dd data-count="<%= clinic.branches %>"><%= clinic.branches %></dd>
           </div>
           <div class="fact">
             <dt>лет работы</dt>
-            <dd><%= clinic.years %></dd>
+            <dd data-count="<%= clinic.years %>"><%= clinic.years %></dd>
           </div>
           <div class="fact">
             <dt>имплантатов</dt>
-            <dd><%= clinic.implants.toLocaleString('ru-RU') %></dd>
+            <dd data-count="<%= clinic.implants %>"><%= clinic.implants.toLocaleString('ru-RU') %></dd>
           </div>
           <div class="fact">
             <dt>пациентов</dt>
-            <dd><%= clinic.patients.toLocaleString('ru-RU') %></dd>
+            <dd data-count="<%= clinic.patients %>"><%= clinic.patients.toLocaleString('ru-RU') %></dd>
           </div>
         </dl>
       </div>
@@ -226,14 +226,23 @@
         <p class="section__note">Отзывы демонстрационные — для витрины кейса.</p>
       </header>
 
-      <ul class="quotes">
-        <% reviews.forEach((r, i) => { %>
-        <li class="quote reveal" data-delay="<%= i * 90 %>">
-          <blockquote>«<%= r.text %>»</blockquote>
-          <p class="quote__author"><%= r.author %><span><%= r.branch %></span></p>
-        </li>
-        <% }) %>
-      </ul>
+      <div class="quotes-wrap" data-slider>
+        <ul class="quotes">
+          <% reviews.forEach((r, i) => { %>
+          <li class="quote reveal" data-delay="<%= i * 90 %>">
+            <blockquote>«<%= r.text %>»</blockquote>
+            <p class="quote__author"><%= r.author %><span><%= r.branch %></span></p>
+          </li>
+          <% }) %>
+        </ul>
+        <div class="quotes-nav">
+          <span class="quotes-progress" aria-hidden="true"><span data-slider-progress></span></span>
+          <div class="quotes-arrows">
+            <button type="button" class="quotes-arrow" data-slider-prev aria-label="Предыдущие отзывы">←</button>
+            <button type="button" class="quotes-arrow" data-slider-next aria-label="Следующие отзывы">→</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
