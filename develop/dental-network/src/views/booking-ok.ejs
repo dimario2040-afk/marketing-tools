@@ -8,12 +8,19 @@
       <h1 class="page-title"><%= form.name %>, заявка принята</h1>
       <p class="page-lead">
         Перезвоним на <%= form.phone %> в течение 15 минут в рабочее время
+        <% if (form.time) { %>
+        и подтвердим время <%= form.time %> в клинике «<%= form.branch %>».
+        <% } else { %>
         и подберём время в клинике «<%= form.branch %>».
+        <% } %>
       </p>
 
       <div class="summary">
         <dl>
           <div><dt>Клиника</dt><dd><%= form.branch %></dd></div>
+          <% if (form.time) { %>
+          <div><dt>Время</dt><dd><%= form.time %></dd></div>
+          <% } %>
           <div><dt>Телефон</dt><dd><%= form.phone %></dd></div>
           <% if (form.comment) { %>
           <div><dt>Комментарий</dt><dd><%= form.comment %></dd></div>

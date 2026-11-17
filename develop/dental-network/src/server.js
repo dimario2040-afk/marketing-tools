@@ -41,6 +41,8 @@ app.use((req, res, next) => {
   res.locals.branches = site.branches;
   res.locals.nav = site.nav;
   res.locals.services = site.services;
+  res.locals.slots = site.slots;
+  res.locals.ticker = site.ticker;
   res.locals.currentPath = req.path;
   res.locals.cssKb = (cssBytes / 1024).toFixed(1);
   res.locals.assetVersion = cssVersion;
@@ -49,6 +51,29 @@ app.use((req, res, next) => {
 });
 
 const page = (title, description) => ({ title, description });
+
+/* Slot date shown on the hero card. Built from arrays instead of Intl so the
+   output does not depend on the Node build's ICU data. */
+const WEEKDAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const MONTHS = [
+  'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+];
+
+function nextSlotLabel() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+}
+
+/** Labels for the GET /zapis?estimate=... links built by the price calculator. */
+function estimateLabels(value) {
+  const raw = Array.isArray(value) ? value : value ? [value] : [];
+  return raw
+    .slice(0, 8)
+    .map((slug) => site.services.find((s) => s.slug === String(slug))?.title || String(slug).slice(0, 60))
+    .filter(Boolean);
+}
 
 app.get('/', (req, res) => {
   res.render('index', {
@@ -62,6 +87,8 @@ app.get('/', (req, res) => {
     technology: site.technology,
     reviews: site.reviews,
     faq: site.faq,
+    estimateItems: site.services.filter((s) => s.from !== null),
+    slotLabel: nextSlotLabel(),
   });
 });
 
@@ -119,6 +146,7 @@ app.post('/zapis', (req, res) => {
   const name = String(req.body.name || '').trim();
   const phone = String(req.body.phone || '').trim();
   const branch = String(req.body.branch || '').trim();
+  const time = String(req.body.time || '').trim().slice(0, 40);
   const comment = String(req.body.comment || '').trim().slice(0, 500);
 
   const digits = phone.replace(/\D/g, '');
@@ -130,21 +158,26 @@ app.post('/zapis', (req, res) => {
   if (errors.length) {
     return res.status(422).render('booking', {
       ...page('Запись на консультацию', 'Запись на консультацию в сети «Белая линия».'),
-      form: { name, phone, branch, comment },
+      form: { name, phone, branch, time, comment },
       error: errors.join('. '),
     });
   }
 
   res.render('booking-ok', {
     ...page('Заявка принята — «Белая линия»', 'Заявка на консультацию принята.'),
-    form: { name, phone, branch, comment },
+    form: { name, phone, branch, time, comment },
   });
 });
 
 app.get('/zapis', (req, res) => {
+  const branch = String(req.query.branch || '').trim();
+  const time = String(req.query.time || '').trim().slice(0, 40);
+  const picked = estimateLabels(req.query.estimate);
+  const comment = picked.length ? `Интересует: ${picked.join(', ')}.` : '';
+
   res.render('booking', {
     ...page('Запись на консультацию', 'Запись на консультацию в сети «Белая линия».'),
-    form: { name: '', phone: '', branch: '', comment: '' },
+    form: { name: '', phone: '', branch: branch || '', time, comment },
     error: null,
   });
 });

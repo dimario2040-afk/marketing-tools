@@ -38,20 +38,96 @@
         </dl>
       </div>
 
-      <aside class="symptom" aria-labelledby="symptom-title">
-        <h2 class="symptom__title" id="symptom-title">Что беспокоит?</h2>
-        <p class="symptom__lead">Выберите — покажем, что обычно делают в этом случае и сколько это стоит.</p>
-        <ul class="symptom__list">
-          <% symptoms.forEach(([label, href]) => { %>
-          <li><a href="<%= href %>"><span><%= label %></span><span class="symptom__arrow" aria-hidden="true">→</span></a></li>
-          <% }) %>
-        </ul>
-        <p class="symptom__note">Если не знаете, с чего начать — начните с консультации. Это бесплатно.</p>
-      </aside>
+      <div class="hero__side">
+        <aside class="slot-card" aria-labelledby="slot-title">
+        <div class="slot-card__head">
+          <h2 class="slot-card__title" id="slot-title">Ближайшее окно</h2>
+          <p class="slot-card__date"><%= slotLabel %></p>
+        </div>
+
+        <form method="get" action="/zapis">
+          <fieldset>
+            <legend class="slot-card__label">Клиника</legend>
+            <div class="chips chips--grid">
+              <% branches.forEach((b, i) => { %>
+              <label class="chip chip--wide">
+                <input type="radio" name="branch" value="<%= b.name %>" <%= i === 0 ? 'checked' : '' %> />
+                <span><%= b.name %></span>
+              </label>
+              <% }) %>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="slot-card__label">Время</legend>
+            <div class="chips">
+              <% slots.forEach((t, i) => { %>
+              <label class="chip">
+                <input type="radio" name="time" value="<%= t %>" <%= i === 1 ? 'checked' : '' %> />
+                <span><%= t %></span>
+              </label>
+              <% }) %>
+            </div>
+          </fieldset>
+
+          <div class="slot-card__foot">
+            <p class="slot-card__meta"><strong>Консультация с планом</strong>30–40 минут · 0 ₽</p>
+            <button class="btn" type="submit">Записаться</button>
+          </div>
+          <p class="slot-card__note">
+            Окна показываем на ближайший день. Время не резервируется автоматически —
+            подтвердим звонком в течение 15 минут.
+          </p>
+        </form>
+        </aside>
+
+        <p class="hero__side-note">
+          Если болит прямо сейчас, позвоните
+          <a href="tel:<%= clinic.phoneHref %>"><%= clinic.phone %></a> — в каждой клинике
+          держим окно для экстренного приёма на сегодня.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="services-title">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <% for (let pass = 0; pass < 2; pass++) { %>
+        <% ticker.forEach((item) => { %>
+        <span class="ticker__item"><%= item %></span>
+        <% }) %>
+      <% } %>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="start-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">С чего начать</p>
+        <h2 class="section__title" id="start-title">Найдите свою ситуацию</h2>
+        <p class="section__note">
+          Покажем, что обычно делают в этом случае и с какой цены начинается лечение.
+        </p>
+      </header>
+
+      <ul class="index">
+        <% symptoms.forEach(([label, href, hint], i) => { %>
+        <li class="index__row reveal" data-delay="<%= i * 70 %>">
+          <a href="<%= href %>">
+            <span class="index__num"><%= String(i + 1).padStart(2, '0') %></span>
+            <span class="index__label"><%= label %></span>
+            <span class="index__end">
+              <span class="index__hint"><%= hint %></span>
+              <span class="index__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="services-title">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow">Услуги</p>
@@ -61,7 +137,7 @@
 
       <ul class="cards">
         <% services.slice(0, 6).forEach((s, i) => { %>
-        <li class="card">
+        <li class="card reveal" data-delay="<%= i * 60 %>">
           <p class="card__num"><%= String(i + 1).padStart(2, '0') %></p>
           <h3 class="card__title"><%= s.title %></h3>
           <p class="card__price"><%= s.price %><span>· <%= s.duration %></span></p>
@@ -87,7 +163,7 @@
 
       <ol class="steps">
         <% steps.forEach((s) => { %>
-        <li class="step">
+        <li class="step reveal">
           <p class="step__num"><%= s.n %></p>
           <h3 class="step__title"><%= s.title %></h3>
           <p class="step__text"><%= s.text %></p>
@@ -106,8 +182,8 @@
       </header>
 
       <ul class="doctors">
-        <% doctors.forEach((d) => { %>
-        <li class="doctor">
+        <% doctors.forEach((d, i) => { %>
+        <li class="doctor reveal" data-delay="<%= i * 80 %>">
           <div class="portrait portrait--<%= d.photo %>" aria-hidden="true">
             <span class="portrait__initials"><%= d.initials %></span>
             <span class="portrait__years"><%= d.years %> лет</span>
@@ -132,7 +208,7 @@
 
       <ul class="tech">
         <% technology.forEach(([name, text], i) => { %>
-        <li class="tech__item">
+        <li class="tech__item reveal" data-delay="<%= i * 60 %>">
           <p class="tech__num"><%= String(i + 1).padStart(2, '0') %></p>
           <h3 class="tech__name"><%= name %></h3>
           <p class="tech__text"><%= text %></p>
@@ -151,13 +227,53 @@
       </header>
 
       <ul class="quotes">
-        <% reviews.forEach((r) => { %>
-        <li class="quote">
+        <% reviews.forEach((r, i) => { %>
+        <li class="quote reveal" data-delay="<%= i * 90 %>">
           <blockquote>«<%= r.text %>»</blockquote>
           <p class="quote__author"><%= r.author %><span><%= r.branch %></span></p>
         </li>
         <% }) %>
       </ul>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="estimate-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Ориентир по цене</p>
+        <h2 class="section__title" id="estimate-title">Соберите план — увидите нижнюю границу стоимости</h2>
+        <p class="section__note">Сумма считается по минимальным ценам прайса. Точную смету фиксируем после диагностики.</p>
+      </header>
+
+      <form class="estimator" method="get" action="/zapis">
+        <div class="estimator__list">
+          <% estimateItems.forEach((s) => { %>
+          <div class="estimator__item">
+            <label>
+              <input type="checkbox" name="estimate" value="<%= s.slug %>" data-price="<%= s.from %>" />
+              <span class="estimator__name"><%= s.title %></span>
+              <span class="estimator__price"><%= s.from === 0 ? '0 ₽' : 'от ' + s.from.toLocaleString('ru-RU') + ' ₽' %></span>
+            </label>
+          </div>
+          <% }) %>
+        </div>
+
+        <aside class="estimator__total">
+          <p class="eyebrow">Предварительно</p>
+          <p class="estimator__sum">
+            <span data-estimate-sum>0</span><small>₽</small>
+          </p>
+          <p class="visually-hidden" role="status" data-estimate-status></p>
+          <p class="estimator__hint" data-estimate-hint>
+            Отметьте нужные услуги — покажем нижнюю границу стоимости и подставим их в заявку.
+          </p>
+          <button class="btn btn--wide" type="submit">Записаться с этим планом</button>
+          <p class="estimator__note">
+            Итог зависит от клиники, объёма работ и материалов. Позиции, которых не было
+            в плане, согласуются отдельно — молча добавить их в счёт нельзя.
+          </p>
+        </aside>
+      </form>
     </div>
   </section>
 
@@ -184,15 +300,16 @@
       <header class="section__head">
         <p class="eyebrow">Адреса</p>
         <h2 class="section__title" id="branches-title">Четыре клиники — выберите ближайшую</h2>
+        <a class="link-arrow" href="/kontakty">Как добраться</a>
       </header>
 
       <ul class="branches">
-        <% branches.forEach((b) => { %>
-        <li class="branch">
+        <% branches.forEach((b, i) => { %>
+        <li class="branch reveal" data-delay="<%= i * 70 %>">
+          <p class="branch__tag"><%= b.hours %></p>
           <h3 class="branch__name"><%= b.name %></h3>
           <p class="branch__address"><%= b.address %></p>
           <p class="branch__metro"><%= b.metro %></p>
-          <p class="branch__hours"><%= b.hours %></p>
           <a class="branch__phone" href="tel:<%= b.phone.replace(/[^+\d]/g, '') %>"><%= b.phone %></a>
         </li>
         <% }) %>

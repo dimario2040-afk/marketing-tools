@@ -6,13 +6,25 @@
     <title><%= title %></title>
     <meta name="description" content="<%= description %>" />
     <link rel="canonical" href="https://white-line.demo<%= currentPath === '/' ? '/' : currentPath %>" />
-    <meta name="theme-color" content="#0f3a2e" />
+    <meta name="theme-color" content="#0b2c21" />
+    <meta name="color-scheme" content="light" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<%= title %>" />
     <meta property="og:description" content="<%= description %>" />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="<%= clinic.name %>" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- The two subsets that paint first: the headline face and the body face. -->
+    <link rel="preload" href="/fonts/SourceSerif4-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
     <link rel="stylesheet" href="/css/main.css?v=<%= assetVersion %>" />
+
+    <!-- Reveal animations only run when JS is on, so the CSS hides .reveal
+         elements under html.js. The class is set before first paint. -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

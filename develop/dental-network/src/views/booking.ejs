@@ -20,6 +20,13 @@
       <% } %>
 
       <form class="form form--page" method="post" action="/zapis">
+        <% if (form.branch || form.time) { %>
+        <p class="prefill">
+          Вы выбрали<% if (form.branch) { %> клинику «<%= form.branch %>»<% } %><% if (form.time) { %>, время <%= form.time %><% } %>.
+          Можно изменить ниже.
+        </p>
+        <% } %>
+
         <div class="field">
           <label for="name">Имя</label>
           <input id="name" name="name" type="text" autocomplete="name" required value="<%= form.name %>" placeholder="Как к вам обращаться" />
@@ -36,6 +43,21 @@
             <option value="<%= b.name %>" <%= form.branch === b.name ? 'selected' : '' %>><%= b.name %> — <%= b.metro %></option>
             <% }) %>
           </select>
+        </div>
+        <div class="field">
+          <p class="field__label" id="time-label">Удобное время <span class="field__hint">необязательно</span></p>
+          <div class="chips" role="group" aria-labelledby="time-label">
+            <% slots.forEach((t) => { %>
+            <label class="chip">
+              <input type="radio" name="time" value="<%= t %>" <%= form.time === t ? 'checked' : '' %> />
+              <span><%= t %></span>
+            </label>
+            <% }) %>
+            <label class="chip">
+              <input type="radio" name="time" value="Любое время" <%= form.time === 'Любое время' ? 'checked' : '' %> />
+              <span>Любое</span>
+            </label>
+          </div>
         </div>
         <div class="field">
           <label for="comment">Что беспокоит <span class="field__hint">необязательно</span></label>
