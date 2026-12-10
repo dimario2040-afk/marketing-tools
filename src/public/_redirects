@@ -1,0 +1,13 @@
+/develop/arctic-hotel            /develop/arctic-hotel/            308
+/develop/architecture-studio    /develop/architecture-studio/    308
+/develop/lead-signal            /develop/lead-signal/            308
+/develop/cartridge              /develop/cartridge/              308
+/develop/animal-shelter         /develop/animal-shelter/         308
+/develop/healthy-living         /develop/healthy-living/         308
+/develop/mostostroy-19          /develop/mostostroy-19/          308
+/develop/obzhig                 /develop/obzhig/                 308
+/dev/cat01                      /dev/cat01/                      308
+/catcore/play                   /catcore/play/                   308
+/catcore/download               https://github.com/dimario2040-afk/catcore-legacy/releases/download/v0.45/KET_KOR_Portable.zip 302
+/pro/download                   https://github.com/dimario2040-afk/catcore-legacy/releases/download/v2levels/MeowOp_2Levels.zip 302
+/catcore/play/*                 https://dimario2040-afk.github.io/catcore-web/:splat 200

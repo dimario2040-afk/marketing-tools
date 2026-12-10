@@ -79,6 +79,31 @@
   status = 308
   force = true
 
+[[redirects]]
+  from = "/catcore/play/*"
+  to = "https://dimario2040-afk.github.io/catcore-web/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/catcore/download"
+  to = "https://github.com/dimario2040-afk/catcore-legacy/releases/download/v0.45/KET_KOR_Portable.zip"
+  status = 302
+
+[[redirects]]
+  from = "/pro/download"
+  to = "https://github.com/dimario2040-afk/catcore-legacy/releases/download/v2levels/MeowOp_2Levels.zip"
+  status = 302
+
+[[headers]]
+  for = "/pro/sha256"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/catcore/sha256"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
 # API functions
 [[redirects]]
   from = "/api/shorten"
