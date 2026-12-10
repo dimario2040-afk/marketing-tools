@@ -1,0 +1,124 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]
+  included_files = ["node_modules/sharp/**/*", "node_modules/@img/**/*"]
+
+[[edge_functions]]
+  path = "/*"
+  function = "v2-noindex"
+
+# Demo folders use relative asset paths, so the trailing slash is required.
+# Keep this list in sync with DEMO_ROUTES in src/worker/index.js.
+[[redirects]]
+  from = "/develop/arctic-hotel"
+  to = "/develop/arctic-hotel/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/architecture-studio"
+  to = "/develop/architecture-studio/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/lead-signal"
+  to = "/develop/lead-signal/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/cartridge"
+  to = "/develop/cartridge/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/animal-shelter"
+  to = "/develop/animal-shelter/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/healthy-living"
+  to = "/develop/healthy-living/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/mostostroy-19"
+  to = "/develop/mostostroy-19/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/develop/obzhig"
+  to = "/develop/obzhig/"
+  status = 308
+  force = true
+
+[[redirects]]
+  from = "/dev/cat01"
+  to = "/dev/cat01/"
+  status = 308
+  force = true
+
+# The CatCore wrapper lives in src/public/catcore/play/index.html.
+# Its heavy Unity assets stay on GitHub Pages.
+[[redirects]]
+  from = "/catcore/play"
+  to = "/catcore/play/"
+  status = 308
+  force = true
+
+# API functions
+[[redirects]]
+  from = "/api/shorten"
+  to = "/.netlify/functions/shorten"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/links"
+  to = "/.netlify/functions/links"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/redirect-check"
+  to = "/.netlify/functions/redirect-check"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/potok-classify"
+  to = "/.netlify/functions/potok-classify"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/cartridge-spec"
+  to = "/.netlify/functions/cartridge-spec"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/resize"
+  to = "/.netlify/functions/resize"
+  status = 200
+  force = true
+
+# Seven-character short links. Static files win when they exist; otherwise the
+# function resolves the code or returns 404.
+[[redirects]]
+  from = "/:code"
+  to = "/.netlify/functions/short?code=:code"
+  status = 200

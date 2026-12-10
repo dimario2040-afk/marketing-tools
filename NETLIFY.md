@@ -1,0 +1,53 @@
+# Netlify v2
+
+This branch (`netlify-v2`) is the Russia-accessible deployment of AdMatic. The
+apex domain stays on the old Cloudflare Worker until the v2 smoke test passes.
+
+## Site settings
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Functions directory: `netlify/functions`
+- Node: 24 (also set in `netlify.toml`)
+- Edge functions: `netlify/edge-functions` (non-production hosts are `noindex`)
+
+`netlify.toml` contains the redirects for APIs, short links, demo trailing
+slashes and `/catcore/play/`.
+
+## Environment variables
+
+Set these in **Project configuration → Environment variables**:
+
+```text
+SITE_URL=https://admatic.pro
+MODEL_API_KEY=...
+MODEL_BASE_URL=...
+MODEL_NAME=glm-4.6v-flash
+GROQ_API_KEY=...
+GROQ_BASE_URL=...
+GROQ_MODELS=...
+GEMINI_API_KEY=...
+GEMINI_BASE_URL=...
+```
+
+`SITE_URL` must stay on the apex domain: short links created on v2 still point
+to `https://admatic.pro/<code>`.
+
+## Storage
+
+- `admatic-links` — Netlify Blobs, short links.
+- `admatic-budget` — Netlify Blobs, daily LLM counters.
+
+Blobs are provisioned automatically by the Netlify runtime; no token is needed
+inside functions. Existing D1 links from the Cloudflare Worker are **not**
+automatically migrated yet.
+
+## Domains
+
+For the v2 test, add `v2.admatic.pro` in Netlify and create a **DNS-only**
+CNAME in Cloudflare (grey cloud). Do not proxy it through Cloudflare, otherwise
+Russian ISP throttling applies again.
+
+After the smoke test, move `admatic.pro` and `www` to Netlify with the Cloudflare
+proxy disabled. Keep the old Worker deployment untouched until the cutover is
+confirmed.
