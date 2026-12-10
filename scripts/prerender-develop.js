@@ -73,7 +73,7 @@ function copyDir(from, to, skip = []) {
 function ensureDemoDeps(dir, marker) {
   if (fs.existsSync(path.join(dir, 'node_modules', marker))) return;
   console.log('Installing demo dependencies:', path.relative(ROOT, dir));
-  execFileSync('npm', ['install'], { cwd: dir, stdio: 'inherit', shell: true });
+  execFileSync('npm', ['install', '--include=dev'], { cwd: dir, stdio: 'inherit', shell: true });
 }
 
 /** demo-1: a plain Vite build. The base comes from the CLI flag on purpose —
