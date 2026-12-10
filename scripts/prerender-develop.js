@@ -69,13 +69,18 @@ function copyDir(from, to, skip = []) {
   }
 }
 
+/** Install a demo's dependencies when Netlify checks out a repo without them. */
+function ensureDemoDeps(dir, marker) {
+  if (fs.existsSync(path.join(dir, 'node_modules', marker))) return;
+  console.log('Installing demo dependencies:', path.relative(ROOT, dir));
+  execFileSync('npm', ['install'], { cwd: dir, stdio: 'inherit', shell: true });
+}
+
 /** demo-1: a plain Vite build. The base comes from the CLI flag on purpose —
     vite.config.js stays untouched, so the local dev server (plain `vite`)
     keeps serving from the root at :5173. */
 function buildPotok() {
-  if (!fs.existsSync(path.join(DEMO1_DIR, 'node_modules', 'vite'))) {
-    execFileSync('npm', ['install'], { cwd: DEMO1_DIR, stdio: 'inherit', shell: true });
-  }
+  ensureDemoDeps(DEMO1_DIR, 'vite');
   // The root prerender loads the root .env into process.env; a stray
   // NODE_ENV=development would ship React's dev bundle (689 KB instead of
   // 443 KB). Pin the child to production regardless of the parent's env.
@@ -96,6 +101,7 @@ function buildPotok() {
 /** demo-6: boot the Express app on a scratch port and fetch every route. */
 async function renderDental() {
   const target = path.join(DIST, 'develop', 'dental-network');
+  ensureDemoDeps(DENTAL_DIR, 'compression');
   // Read per-request by the views middleware; must be set before the fetches.
   process.env.BASE_PATH = DENTAL_BASE;
 
