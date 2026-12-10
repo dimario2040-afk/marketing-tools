@@ -41,5 +41,5 @@ http.createServer((req, res) => {
     res.end(buf);
   });
 }).listen(PORT, () => {
-  console.log('69° demo → http://localhost:' + PORT);
+  console.log('БЕРЕГ demo → http://localhost:' + PORT);
 });

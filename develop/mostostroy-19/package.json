@@ -1,0 +1,10 @@
+{
+  "name": "mostostroy-19-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демо-кейс 08: «МОСТОСТРОЙ-19» — экспортная B2B-витрина мостов, метро и тоннелей. Статика: HTML + CSS + vanilla JS, без сборки.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

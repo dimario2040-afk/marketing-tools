@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КАРТРИДЖ — генератор 8-битных игр по текстовому описанию</title>
+  <meta name="description" content="Демо-кейс 05: опишите игру словами — конвейер обрежет запрос до одного экрана и соберёт играбельный 8-битный картридж прямо в браузере. Без установки, без ROM.">
+  <meta name="theme-color" content="#181310">
+  <meta property="og:title" content="КАРТРИДЖ — 8-битная игра из текста">
+  <meta property="og:description" content="Один экран, одна механика, один картридж. Демо-кейс: описание → спека → играбельный уровень в браузере.">
+  <meta property="og:type" content="website">
+  <!-- Относительные пути требуют адреса со слэшем на конце: /develop/cartridge/.
+       Его отдаёт воркер, см. DEMO_ROUTES в src/worker/index.js. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181310'/%3E%3Crect x='12' y='10' width='40' height='44' rx='3' fill='%23e9a93c'/%3E%3Crect x='18' y='16' width='28' height='20' fill='%23181310'/%3E%3Crect x='18' y='40' width='28' height='4' fill='%23c23a2b'/%3E%3Crect x='18' y='46' width='16' height='3' fill='%23181310'/%3E%3C/svg%3E">
+  <link rel="preload" href="public/fonts/PressStart-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="public/fonts/PressStart-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="public/fonts/fonts.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+<a class="skip" href="#generator">Перейти к генератору</a>
+
+<header class="top" id="top">
+  <div class="top__inner">
+    <a class="brand" href="#top" aria-label="КАРТРИДЖ — на главную">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__text">
+        <span class="brand__name">КАРТРИДЖ</span>
+        <span class="brand__sub">8 бит по описанию</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#generator">Генератор</a>
+      <a href="#pipeline">Конвейер</a>
+      <a href="#cut">Обрезка</a>
+      <a href="#shelf">Полка</a>
+      <a href="#limits">Честно</a>
+    </nav>
+
+    <a class="top__cta" href="#generator">СОБРАТЬ</a>
+
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="tagline"><span class="tagline__dot"></span> демо-кейс 05 · без установки</p>
+        <h1 id="heroTitle">
+          <span class="hero__line">ОПИШИ ИГРУ.</span>
+          <span class="hero__line hero__line--accent">ПОЛУЧИ КАРТРИДЖ.</span>
+        </h1>
+        <p class="hero__lead">
+          Пишете «кот прыгает по крышам и собирает рыбу» — получаете играбельный
+          уровень на 256×240. Конвейер сам обрезает большие затеи до одного экрана
+          и одной механики: никакой восьмой Зельды, только первый экран.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--red" href="#generator">СОБРАТЬ ИГРУ</a>
+          <a class="btn btn--ghost" href="#pipeline">КАК ЭТО РАБОТАЕТ</a>
+        </div>
+        <ul class="hero__facts">
+          <li><b>4</b> жанра</li>
+          <li><b>256×240</b> экран</li>
+          <li><b>0</b> установок</li>
+        </ul>
+      </div>
+
+      <div class="hero__tv">
+        <div class="tv">
+          <div class="tv__case">
+            <div class="tv__screen">
+              <canvas id="heroScreen" width="256" height="240" aria-label="Обложка демо-картриджа «Кот на крышах»"></canvas>
+              <div class="tv__glare" aria-hidden="true"></div>
+            </div>
+            <div class="tv__panel">
+              <span class="tv__led" aria-hidden="true"></span>
+              <span class="tv__label">POWER</span>
+              <span class="tv__knob" aria-hidden="true"></span>
+              <span class="tv__knob" aria-hidden="true"></span>
+              <span class="tv__brand">ЭЛЕКТРОН-8</span>
+            </div>
+          </div>
+          <div class="tv__slot" aria-hidden="true">
+            <span class="tv__cart"></span>
+          </div>
+          <p class="tv__caption">вставьте картридж в слот — игра начнётся в браузере</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>256×240</span><span>·</span><span>60 FPS</span><span>·</span><span>1 PLAYER</span><span>·</span>
+        <span>8 BIT</span><span>·</span><span>БЕЗ ROM</span><span>·</span><span>БЕЗ УСТАНОВКИ</span><span>·</span>
+        <span>ОДИН ЭКРАН</span><span>·</span><span>ОДНА МЕХАНИКА</span><span>·</span>
+        <span>256×240</span><span>·</span><span>60 FPS</span><span>·</span><span>1 PLAYER</span><span>·</span>
+        <span>8 BIT</span><span>·</span><span>БЕЗ ROM</span><span>·</span><span>БЕЗ УСТАНОВКИ</span><span>·</span>
+        <span>ОДИН ЭКРАН</span><span>·</span><span>ОДНА МЕХАНИКА</span><span>·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GENERATOR ================= -->
+  <section class="gen" id="generator" aria-labelledby="genTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>01</span> генератор</p>
+        <h2 id="genTitle">Расскажите игру словами</h2>
+        <p class="section-head__lead">
+          До 400 символов. Герой, враг, предмет и место — этого хватает.
+          Остальное додумает конвейер: жанр, палитру, расстановку и цель.
+        </p>
+      </div>
+
+      <div class="gen__grid">
+        <div class="gen__form">
+          <label class="field" for="prompt">
+            <span class="field__label">ОПИСАНИЕ ИГРЫ</span>
+            <textarea id="prompt" name="prompt" rows="5" maxlength="400" spellcheck="false"
+              placeholder="например: ёжик собирает грибы на поляне, а лисы и волки его догоняют"></textarea>
+          </label>
+
+          <div class="gen__meta">
+            <span id="counter" class="counter">0 / 400</span>
+            <span id="sourceBadge" class="badge badge--idle">ПРАВИЛА</span>
+          </div>
+
+          <p class="gen__presets-label">Или готовый запрос:</p>
+          <div class="presets" id="presets"></div>
+
+          <button class="btn btn--red btn--wide" id="buildBtn" type="button">
+            <span class="btn__glyph" aria-hidden="true">▶</span> СОБРАТЬ КАРТРИДЖ
+          </button>
+          <p class="gen__hint" id="genHint">
+            Модель недоступна? Спеку соберут локальные правила — игра всё равно будет.
+          </p>
+        </div>
+
+        <div class="gen__trace">
+          <div class="trace__head">
+            <span>КОНВЕЙЕР</span>
+            <span id="traceTime" class="trace__time">ожидание</span>
+          </div>
+          <ol class="stages" id="stages" aria-live="polite"></ol>
+          <p class="trace__note">
+            Модель отдаёт только спеку уровня — не код. Поэтому ответ нельзя
+            «сломать»: всё, что вне схемы, отбрасывается.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLAYER ================= -->
+  <section class="play" id="play" aria-labelledby="gameTitle" hidden>
+    <div class="wrap">
+      <div class="section-head section-head--tight">
+        <p class="eyebrow"><span>02</span> картридж</p>
+        <h2 id="gameTitle">—</h2>
+        <p class="section-head__lead" id="gameMeta">—</p>
+      </div>
+
+      <div class="play__grid">
+        <div class="cab">
+          <div class="cab__bezel">
+            <canvas id="game" width="256" height="240" aria-label="Игровое поле"></canvas>
+            <div class="cab__crt" aria-hidden="true"></div>
+          </div>
+
+          <div class="cab__bar">
+            <button class="key" id="startBtn" type="button">START</button>
+            <button class="key" id="muteBtn" type="button">ЗВУК ВЫКЛ</button>
+            <button class="key" id="restartBtn" type="button">ЗАНОВО</button>
+          </div>
+
+          <div class="pad" id="pad" aria-label="Экранное управление">
+            <button class="pad__btn pad__btn--up" type="button" data-key="up" aria-label="Вверх">▲</button>
+            <button class="pad__btn pad__btn--left" type="button" data-key="left" aria-label="Влево">◀</button>
+            <span class="pad__center" aria-hidden="true"></span>
+            <button class="pad__btn pad__btn--right" type="button" data-key="right" aria-label="Вправо">▶</button>
+            <button class="pad__btn pad__btn--down" type="button" data-key="down" aria-label="Вниз">▼</button>
+            <button class="pad__btn pad__btn--a" type="button" data-key="a" aria-label="Действие">A</button>
+          </div>
+
+          <p class="cab__hint">
+            Клавиатура: <b>← →</b> ходьба, <b>Z / ПРОБЕЛ</b> — действие, <b>P</b> — пауза.
+            На телефоне работает крестовина.
+          </p>
+        </div>
+
+        <aside class="play__side">
+          <div class="goal-card">
+            <span class="goal-card__label">ЦЕЛЬ УРОВНЯ</span>
+            <p id="goal">—</p>
+            <p class="goal-card__controls" id="controls">—</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec__head">
+              <span>СПЕКА УРОВНЯ</span>
+              <button class="mini" id="copyBtn" type="button">КОПИРОВАТЬ</button>
+            </div>
+            <pre id="specJson" tabindex="0">—</pre>
+          </div>
+
+          <div class="downloads">
+            <button class="btn btn--dark" id="labelBtn" type="button">ЛЕЙБЛ PNG</button>
+            <button class="btn btn--dark" id="jsonBtn" type="button">СПЕКА JSON</button>
+          </div>
+          <p class="cutnote" id="cutNote"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PIPELINE ================= -->
+  <section class="pipe" id="pipeline" aria-labelledby="pipeTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>03</span> конвейер</p>
+        <h2 id="pipeTitle">Водопад запросов</h2>
+        <p class="section-head__lead">
+          Схема взята из рабочего проекта: несколько OpenAI-совместимых провайдеров
+          подряд, короткий таймаут на попытку, общий дедлайн и жёсткая проверка
+          ответа. Не ответил первый — идём ко второму. Не ответил никто — работают правила.
+        </p>
+      </div>
+
+      <ol class="pipe__steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <h3>Приём</h3>
+          <p>Текст до 400 символов, обрезка по краю, счётчик на экране. Ничего не сохраняем.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <h3>Отсечение</h3>
+          <p>Франшизы, боссы, сюжет, инвентарь, открытый мир и «восемь уровней» вырезаются до одного экрана.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <h3>Контракт</h3>
+          <p>Модель возвращает JSON из закрытых списков: жанр, палитра, три вида спрайтов. Не код.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">4</span>
+          <h3>Сборка</h3>
+          <p>Браузер рисует тайлы, спрайты и уровень по сиду. Один и тот же запрос — один и тот же картридж.</p>
+        </li>
+      </ol>
+
+      <div class="pipe__waterfall">
+        <div class="waterfall">
+          <p class="waterfall__title">ПРОВАЙДЕРЫ ПО ОЧЕРЕДИ</p>
+          <ul class="waterfall__list">
+            <li><span class="waterfall__dot"></span> Zhipu GLM <em>первый</em></li>
+            <li><span class="waterfall__dot"></span> Groq <em>если первый занят</em></li>
+            <li><span class="waterfall__dot"></span> Gemini <em>если занят второй</em></li>
+            <li><span class="waterfall__dot"></span> Локальные правила <em>если нет ключей или все молчат</em></li>
+          </ul>
+          <p class="waterfall__foot">
+            12 с на попытку · 26 с общий дедлайн · ключи только в переменных окружения воркера.
+          </p>
+        </div>
+
+        <div class="waterfall waterfall--why">
+          <p class="waterfall__title">ПОЧЕМУ НЕ «ИГРА ЦЕЛИКОМ»</p>
+          <p>
+            Сгенерировать большую игру одной моделью нельзя: получится текст, а не игра.
+            Поэтому запрос сжимается до уровня, который честно помещается в один экран,
+            а код уровня собирает движок — предсказуемо и без сюрпризов.
+          </p>
+          <p>
+            Модель управляет только вкусом: жанр, палитра, кто герой и что он собирает.
+            Механика и физика — фиксированные, поэтому игра действительно играется.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CUT ================= -->
+  <section class="cut" id="cut" aria-labelledby="cutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>04</span> обрезка</p>
+        <h2 id="cutTitle">Большая затея → один экран</h2>
+        <p class="section-head__lead">
+          Просите хоть ремейк первой Зельды — конвейер оставит от неё одну понятную
+          механику. Это не баг, а условие демо: маленькая игра, которая работает.
+        </p>
+      </div>
+
+      <div class="cut__grid">
+        <article class="cut__col cut__col--before">
+          <h3>ЗАПРОС</h3>
+          <p class="cut__text">
+            «Зельда целиком: восемь подземелий, боссы, инвентарь, сюжет и открытый мир»
+          </p>
+          <ul class="cut__list">
+            <li>8 подземелий</li>
+            <li>боссы и предметы</li>
+            <li>сюжет и диалоги</li>
+            <li>открытый мир</li>
+          </ul>
+        </article>
+
+        <div class="cut__arrow" aria-hidden="true">→</div>
+
+        <article class="cut__col cut__col--after">
+          <h3>КАРТРИДЖ</h3>
+          <p class="cut__text">«ЛАБИРИНТ · найти 3 ключа и выход, не попасться призраку»</p>
+          <ul class="cut__list cut__list--ok">
+            <li>один экран 256×240</li>
+            <li>три ключа и дверь</li>
+            <li>один призрак-охотник</li>
+            <li>четыре жизни, счёт, финиш</li>
+          </ul>
+          <button class="btn btn--ghost" id="cutTry" type="button">ПОПРОБОВАТЬ САМОМУ</button>
+        </article>
+      </div>
+
+      <p class="cut__foot">
+        Чужие вселенные, марки и имена персонажей не переносятся: остаются только
+        механика и настроение. «Метроид» превращается в шутер про робота и дронов,
+        а не в игру про Самус.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SHELF ================= -->
+  <section class="shelf" id="shelf" aria-labelledby="shelfTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>05</span> полка</p>
+        <h2 id="shelfTitle">Четыре картриджа на пробу</h2>
+        <p class="section-head__lead">
+          Нажмите на картридж — описание попадёт в генератор. Дальше одна кнопка.
+        </p>
+      </div>
+
+      <div class="shelf__grid" id="shelfGrid">
+        <button class="cart cart--forest" type="button" data-preset="0">
+          <span class="cart__top" aria-hidden="true"></span>
+          <span class="cart__label">
+            <span class="cart__art" aria-hidden="true">▚</span>
+            <span class="cart__title">КОТ НА КРЫШАХ</span>
+            <span class="cart__meta">ПЛАТФОРМЕР · НОЧЬ</span>
+          </span>
+          <span class="cart__pins" aria-hidden="true"></span>
+          <span class="cart__hint">ВЗЯТЬ ЗАПРОС</span>
+        </button>
+
+        <button class="cart cart--space" type="button" data-preset="1">
+          <span class="cart__top" aria-hidden="true"></span>
+          <span class="cart__label">
+            <span class="cart__art" aria-hidden="true">✦</span>
+            <span class="cart__title">ЗВЁЗДНЫЙ РЕЙД</span>
+            <span class="cart__meta">ШУТЕР · КОСМОС</span>
+          </span>
+          <span class="cart__pins" aria-hidden="true"></span>
+          <span class="cart__hint">ВЗЯТЬ ЗАПРОС</span>
+        </button>
+
+        <button class="cart cart--cave" type="button" data-preset="2">
+          <span class="cart__top" aria-hidden="true"></span>
+          <span class="cart__label">
+            <span class="cart__art" aria-hidden="true">⌗</span>
+            <span class="cart__title">ПЕЩЕРА КЛЮЧЕЙ</span>
+            <span class="cart__meta">ЛАБИРИНТ · ПЕЩЕРА</span>
+          </span>
+          <span class="cart__pins" aria-hidden="true"></span>
+          <span class="cart__hint">ВЗЯТЬ ЗАПРОС</span>
+        </button>
+
+        <button class="cart cart--candy" type="button" data-preset="3">
+          <span class="cart__top" aria-hidden="true"></span>
+          <span class="cart__label">
+            <span class="cart__art" aria-hidden="true">✚</span>
+            <span class="cart__title">ЕЖИК И ГРИБЫ</span>
+            <span class="cart__meta">СОБИРАЛКА · ЛЕС</span>
+          </span>
+          <span class="cart__pins" aria-hidden="true"></span>
+          <span class="cart__hint">ВЗЯТЬ ЗАПРОС</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section class="limits" id="limits" aria-labelledby="limitsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>06</span> честно</p>
+        <h2 id="limitsTitle">Что это демо, а что нет</h2>
+        <p class="section-head__lead">
+          КАРТРИДЖ — вымышленный бренд для портфолио. Он не связан с Dendy,
+          Nintendo и правообладателями игр, которые здесь упоминаются как примеры.
+        </p>
+      </div>
+
+      <div class="limits__grid">
+        <article class="limit limit--yes">
+          <h3>Что работает</h3>
+          <ul>
+            <li>Описание → играбельный уровень в браузере</li>
+            <li>Четыре жанра: платформер, шутер, лабиринт, собиралка</li>
+            <li>Обрезка больших запросов до одного экрана</li>
+            <li>Водопад провайдеров и локальные правила</li>
+            <li>Скачивание лейбла PNG и спеки JSON</li>
+            <li>Клавиатура и экранная крестовина</li>
+          </ul>
+        </article>
+
+        <article class="limit limit--no">
+          <h3>Чего нет</h3>
+          <ul>
+            <li>Экспорта в ROM и запуска на приставке</li>
+            <li>Больших игр: уровней, боссов, сюжета, сохранений</li>
+            <li>Своей графики — спрайты рисуются кодом из палитры</li>
+            <li>Личного кабинета и хранения ваших запросов</li>
+            <li>Гарантии, что модель ответит: при отказе включаются правила</li>
+          </ul>
+        </article>
+
+        <article class="limit limit--note">
+          <h3>Про данные</h3>
+          <p>
+            Текст уходит на сервер только чтобы получить спеку. Он не пишется в базу:
+            хранится лишь суточный счётчик запросов. Если модель не настроена на сервере,
+            запрос вообще не покидает браузер — всё считают локальные правила.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>07</span> вопросы</p>
+        <h2 id="faqTitle">Коротко о главном</h2>
+      </div>
+
+      <div class="faq__list">
+        <details class="qa" open>
+          <summary>Это правда работающая игра или видео?</summary>
+          <p>Игра. Уровень собирается в браузере на canvas 256×240: физика, враги, предметы, счёт и финиш. Можно пройти, проиграть и начать заново.</p>
+        </details>
+        <details class="qa">
+          <summary>Почему моя идея стала такой простой?</summary>
+          <p>Демо генерирует один экран. Всё, что не помещается в одну механику — боссы, сюжет, инвентарь, открытый мир — отбрасывается сознательно. Так результат остаётся играбельным.</p>
+        </details>
+        <details class="qa">
+          <summary>Кто пишет игру — нейросеть?</summary>
+          <p>Нейросеть выбирает жанр, палитру и персонажей и возвращает только JSON-спеку. Код уровня собирает движок. Поэтому игра не ломается от странного ответа модели.</p>
+        </details>
+        <details class="qa">
+          <summary>Что если модель не ответит?</summary>
+          <p>Включаются локальные правила: словари героев, врагов и предметов плюс обрезка сложности. Бейдж над результатом честно показывает источник — «правила» или «модель · провайдер».</p>
+        </details>
+        <details class="qa">
+          <summary>Можно ли получить ROM для приставки?</summary>
+          <p>Нет. Это браузерная игра в эстетике 8 бит, а не сборка под NES/Dendy. Экспорт в ROM в демо не входит.</p>
+        </details>
+        <details class="qa">
+          <summary>Это официальный проект Dendy или Nintendo?</summary>
+          <p>Нет. КАРТРИДЖ — вымышленный бренд из портфолио. Названия игр упоминаются только как примеры запросов, никакой связи с правообладателями нет.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <p class="foot__name">КАРТРИДЖ</p>
+        <p class="foot__note">демо-кейс 05 · вымышленный бренд · 2026</p>
+      </div>
+    </div>
+    <nav class="foot__nav" aria-label="Другие демо">
+      <a href="/develop/arctic-hotel/">02 · Северный отель</a>
+      <a href="/develop/architecture-studio/">03 · NEON LAB</a>
+      <a href="/develop/lead-signal/">04 · СИГНАЛ</a>
+      <a href="/develop/dental-network/">06 · Стоматология</a>
+    </nav>
+    <p class="foot__legal">
+      Не связан с Dendy, Nintendo и правообладателями. Игры по мотивам не
+      воспроизводятся: остаются только простые механики.
+    </p>
+  </div>
+</footer>
+
+<script src="public/js/pipeline.js"></script>
+<script src="public/js/engine.js"></script>
+<script src="public/js/app.js"></script>
+</body>
+</html>

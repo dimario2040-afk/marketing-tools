@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — ОБЖИГ</title>
+  <meta name="description" content="Посуда ручной работы из мастерской ОБЖИГ в Суздале: кружки, пиалы, тарелки, кувшины, вазы и наборы. Малые партии, глазури без свинца, обжиг 1240 °C.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d5b55'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23c9c4ff' stroke-width='3'/%3E%3Cpath d='M24 38c0-8 3.4-14 8-14s8 6 8 14' fill='none' stroke='%23f7f6f2' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="public/fonts/fonts.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <script src="public/js/app.js" defer></script>
+</head>
+<body data-page="shop">
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a><span>/</span><span>Каталог</span>
+        </nav>
+        <div class="page-head__top">
+          <div>
+            <p class="kicker" style="margin-top:18px">В мастерской</p>
+            <h1 class="h1">Каталог</h1>
+          </div>
+          <div>
+            <p class="small">Ручная работа · малые партии</p>
+          </div>
+        </div>
+        <p class="lead">Всё, что сейчас есть в Суздале: посуда для кофе и стола, вазы и наборы. Каждый предмет лепится вручную — поэтому оттенок и размер могут чуть отличаться.</p>
+      </div>
+    </section>
+
+    <section class="shop">
+      <div class="wrap">
+        <div class="shop-toolbar">
+          <div class="chips" id="collectionChips" aria-label="Коллекции"></div>
+          <div class="shop-toolbar__row">
+            <div class="chips" id="glazeChips" aria-label="Глазури"></div>
+            <label class="sort">
+              <span>Сортировать</span>
+              <select id="sortSelect">
+                <option value="popular">По популярности</option>
+                <option value="price-asc">Цена — сначала меньше</option>
+                <option value="price-desc">Цена — сначала больше</option>
+                <option value="name">По названию</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="shop-count" id="shopCount">Загружаем каталог…</p>
+        <div class="product-grid shop-grid" id="shopGrid">
+          <p class="loading">Загружаем предметы…</p>
+        </div>
+
+        <div class="shop-empty" id="shopEmpty" hidden>
+          <h3>Ничего не нашлось</h3>
+          <p>Попробуйте другую глазурь или посмотрите всю коллекцию.</p>
+          <button class="btn btn--outline" type="button" id="shopReset">Сбросить фильтры</button>
+        </div>
+
+        <div class="shop-banner">
+          <div>
+            <p class="kicker">Наборы</p>
+            <h2 class="shop-banner__title">Соберите стол на четверых</h2>
+            <p class="shop-banner__text">Две тарелки и две пиалы в одной глазури — на 10% дешевле, чем по отдельности. Набор уже собран, осталось выбрать цвет.</p>
+          </div>
+          <a class="btn" href="product.html?id=set-sunday">Смотреть набор <span class="btn__arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <noscript><p class="noscript">Для фильтров и корзины нужен JavaScript. Список предметов доступен в разделе «Коллекции».</p></noscript>
+</body>
+</html>

@@ -6,3 +6,6 @@ tmp/
 dist/
 .wrangler/
 mtools_V3/
+
+# wrangler dev secrets
+.dev.vars

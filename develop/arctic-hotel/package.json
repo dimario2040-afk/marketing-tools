@@ -2,7 +2,7 @@
   "name": "arctic-hotel-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Демо-кейс 02: бутик-отель «69°» в Териберке. Статика: HTML + CSS + vanilla JS, ноль зависимостей.",
+  "description": "Демо-кейс 02: морской глампинг «БЕРЕГ» на Кольском. Статика: HTML + CSS + vanilla JS, ноль зависимостей.",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"

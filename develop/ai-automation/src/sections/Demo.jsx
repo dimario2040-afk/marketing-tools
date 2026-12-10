@@ -38,6 +38,8 @@ export default function Demo() {
   const [phase, setPhase] = useState('idle'); // idle | running | done
   const [step, setStep] = useState(-1);
   const [result, setResult] = useState(null);
+  const [source, setSource] = useState(null); // 'llm' | 'local' | null
+  const [offtopic, setOfftopic] = useState(null);
   const [typed, setTyped] = useState('');
   const runId = useRef(0);
   const reduced = useReducedMotion();
@@ -45,19 +47,62 @@ export default function Demo() {
   async function run() {
     if (!text.trim()) return;
     const id = ++runId.current;
-    const scenario = SCENARIOS.find((s) => s.test.test(text)) || SCENARIOS[SCENARIOS.length - 1];
+    const localScenario = SCENARIOS.find((s) => s.test.test(text)) || SCENARIOS[SCENARIOS.length - 1];
 
     setPhase('running');
     setResult(null);
+    setSource(null);
+    setOfftopic(null);
     setTyped('');
     setStep(0);
 
-    for (let i = 0; i < STEPS.length; i += 1) {
-      setStep(i);
-      await sleep(reduced ? 120 : 640);
-      if (runId.current !== id) return;
+    // real classifier first (server proxies an OpenAI-compatible LLM);
+    // any failure → local keyword emulation, honestly badged below
+    const llmPromise = fetch('/api/potok-classify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text: text.trim().slice(0, 600) }),
+      signal: AbortSignal.timeout(30000),
+    })
+      .then(async (r) => ({ status: r.status, data: await r.json().catch(() => null) }))
+      .catch(() => null);
+
+    const animate = async () => {
+      for (let i = 0; i < STEPS.length; i += 1) {
+        setStep(i);
+        await sleep(reduced ? 120 : 640);
+        if (runId.current !== id) return false;
+      }
+      return true;
+    };
+
+    const [alive, res] = await Promise.all([animate(), llmPromise]);
+    if (!alive || runId.current !== id) return;
+
+    // off-topic → the pipeline refuses to run, by design
+    if (res && res.status === 422) {
+      setOfftopic((res.data && res.data.message) || 'Это не входящая бизнес-заявка.');
+      setPhase('done');
+      setStep(STEPS.length);
+      return;
     }
 
+    let scenario = null;
+    let usedSource = 'local';
+    if (res && res.status === 200 && res.data && res.data.source === 'llm') {
+      const base = SCENARIOS.find((s) => s.id === res.data.topic);
+      if (base) {
+        scenario = {
+          ...base,
+          confidence: typeof res.data.confidence === 'number' ? res.data.confidence : base.confidence,
+          fields: res.data.fields && res.data.fields.length ? res.data.fields : base.fields,
+          reply: res.data.reply || base.reply,
+        };
+        usedSource = 'llm';
+      }
+    }
+    if (!scenario) scenario = localScenario;
+    setSource(usedSource);
     setResult(scenario);
     setPhase('done');
     setStep(STEPS.length);
@@ -80,6 +125,8 @@ export default function Demo() {
     setPhase('idle');
     setStep(-1);
     setResult(null);
+    setSource(null);
+    setOfftopic(null);
     setTyped('');
   }
 

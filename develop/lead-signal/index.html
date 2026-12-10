@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СИГНАЛ — AI-лидогенерация. Клиенты уже есть, их просто не видно</title>
+  <meta name="description" content="Демо-кейс: лендинг AI-платформы лидогенерации. Сбор компаний из карт и каталогов, AI-семантика, дедупликация, lead score, экспорт в CRM.">
+  <meta name="theme-color" content="#05060b">
+  <!-- Относительные пути требуют адреса со слэшем на конце: /develop/lead-signal/.
+       Его отдаёт воркер, см. DEMO_ROUTES в src/worker/index.js. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0b09'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23d7ff3f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23d7ff3f'/%3E%3Cpath d='M32 6v10M32 48v10M6 32h10M48 32h10' stroke='%23d7ff3f' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="public/fonts/Handjet-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="public/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="public/fonts/fonts.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="scrollbar" aria-hidden="true"><span data-progress></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="hdr" data-header>
+    <div class="hdr__in">
+      <a class="brand" href="#top" aria-label="СИГНАЛ — наверх">
+        <span class="brand__mark" aria-hidden="true"><i></i></span>
+        <span class="brand__name">СИГНАЛ</span>
+        <span class="brand__reg" aria-hidden="true">®</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Разделы">
+        <a href="#problem">Проблема</a>
+        <a href="#how">Механика</a>
+        <a href="#demo">Демо</a>
+        <a href="#data">Данные</a>
+        <a href="#faq">Вопросы</a>
+        <a class="nav__cta" href="#contact">Запросить демо</a>
+      </nav>
+
+      <div class="hdr__right">
+        <span class="hdr__clock mono" data-clock aria-hidden="true">MSK --:--:--</span>
+        <a class="btn btn--sm btn--line hdr__cta" href="#contact">Запросить демо <span aria-hidden="true">↗</span></a>
+        <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 00. Герой -->
+    <section class="hero" id="top">
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="tag" data-reveal><span class="tag__dot" aria-hidden="true"></span>AI-лидогенерация · РФ и СНГ</p>
+
+          <h1 class="hero__h1">
+            <span class="line"><span>Клиенты<br>уже есть.</span></span>
+            <span class="line line--acid"><span>Их просто<br>не видно.</span></span>
+          </h1>
+
+          <p class="hero__lead" data-reveal>
+            СИГНАЛ собирает компании, которым нужны ваши услуги: по картам,
+            каталогам и открытым источникам. Вы говорите, чем занимаетесь и где.
+            Остальное — не ваша работа.
+          </p>
+
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--fill" href="#demo">Собрать демо-базу <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="#how">Как это работает</a>
+          </div>
+
+          <dl class="stats" data-reveal>
+            <div class="stat">
+              <dt><span data-count="5">5</span></dt>
+              <dd>источников<br>в одном прогоне</dd>
+            </div>
+            <div class="stat">
+              <dt><span data-count="4">4</span></dt>
+              <dd>шага<br>до готовой базы</dd>
+            </div>
+            <div class="stat">
+              <dt><span data-count="100">100</span></dt>
+              <dd>баллов<br>максимальный score</dd>
+            </div>
+          </dl>
+
+          <p class="hero__note mono">Демо-макет · цифры и компании условные</p>
+        </div>
+
+        <div class="radar" aria-hidden="true">
+          <div class="radar__top">
+            <span class="mono">SCAN / DEMO</span>
+            <span class="mono" data-geo>54.9°N 37.6°E</span>
+          </div>
+
+          <div class="radar__stage">
+            <div class="radar__rings"></div>
+            <div class="radar__cross"></div>
+            <div class="radar__sweep"></div>
+            <span class="radar__glitch"></span>
+            <span class="radar__glitch"></span>
+
+            <span class="radar__dot" style="--x:27%;--y:33%;--d:.1s"></span>
+            <span class="radar__dot" style="--x:61%;--y:22%;--d:1.4s"></span>
+            <span class="radar__dot radar__dot--hot" style="--x:72%;--y:47%;--d:2.2s"></span>
+            <span class="radar__dot" style="--x:44%;--y:41%;--d:3.1s"></span>
+            <span class="radar__dot" style="--x:33%;--y:62%;--d:3.9s"></span>
+            <span class="radar__dot radar__dot--hot" style="--x:57%;--y:71%;--d:4.6s"></span>
+            <span class="radar__dot" style="--x:76%;--y:76%;--d:5.4s"></span>
+            <span class="radar__dot" style="--x:18%;--y:47%;--d:6.1s"></span>
+
+            <span class="radar__label" style="--x:27%;--y:33%">ОКНА · 24</span>
+            <span class="radar__label" style="--x:72%;--y:47%">ВЕНТИЛЯЦИЯ · 18</span>
+            <span class="radar__label" style="--x:57%;--y:71%">ВЕБ · 11</span>
+          </div>
+
+          <div class="radar__foot">
+            <span><b>1 284</b> сигнала</span>
+            <span><b>5</b> источников</span>
+            <span class="radar__live"><i></i>демо-поток</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка источников -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip__track">
+        <span>Яндекс Карты</span><i>✳</i>
+        <span>2ГИС</span><i>✳</i>
+        <span>Google Maps</span><i>✳</i>
+        <span>Поиск</span><i>✳</i>
+        <span>Отраслевые каталоги</span><i>✳</i>
+        <span>Сайты компаний</span><i>✳</i>
+        <span>Яндекс Карты</span><i>✳</i>
+        <span>2ГИС</span><i>✳</i>
+        <span>Google Maps</span><i>✳</i>
+        <span>Поиск</span><i>✳</i>
+        <span>Отраслевые каталоги</span><i>✳</i>
+        <span>Сайты компаний</span><i>✳</i>
+      </div>
+    </div>
+
+    <!-- 01. Проблема -->
+    <section class="sec" id="problem">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">01 // Проблема</span>
+          <span class="mono">signal // why</span>
+        </div>
+
+        <div class="problem">
+          <h2 class="sec__h2" data-reveal>Сбор клиентов до сих&nbsp;пор выглядит как копипаст из&nbsp;карт.</h2>
+          <p class="lead" data-reveal>
+            Менеджер открывает карты, ищет рубрику и вручную выписывает телефоны
+            в таблицу. Через неделю половина строк устарела, а часть — дубли.
+            Парсеры снимают часть боли, но требуют настройки под каждый источник
+            и всё равно отдают мусор.
+          </p>
+
+          <div class="compare">
+            <article class="compare__card" data-reveal style="--i:0">
+              <p class="mono compare__label">01 / Вручную</p>
+              <h3>Таблица, которая стареет</h3>
+              <p>Открыть карты, обойти рубрику, скопировать номера. Полдня работы — и половина строк уже неактуальна.</p>
+              <p class="mono compare__out">OUT — XLSX / надежда</p>
+            </article>
+
+            <article class="compare__card" data-reveal style="--i:1">
+              <p class="mono compare__label">02 / Обычный парсер</p>
+              <h3>Много строк, мало смысла</h3>
+              <p>Тысяча результатов, дубли, битые номера и отдельная настройка под каждый источник. Чистка съедает весь выигрыш.</p>
+              <p class="mono compare__out">OUT — CSV / ручная чистка</p>
+            </article>
+
+            <article class="compare__card compare__card--acid" data-reveal style="--i:2">
+              <p class="mono compare__label">03 / СИГНАЛ</p>
+              <h3>База, готовая к звонку</h3>
+              <p>Сайт, тематика и география на входе. На выходе — проверенные контакты, score, теги и выгрузка в CRM.</p>
+              <p class="mono compare__out">OUT — CRM / база</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Механика -->
+    <section class="sec sec--line" id="how">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">02 // Механика</span>
+          <span class="mono">4 steps // 0 regex</span>
+        </div>
+
+        <div class="how">
+          <aside class="how__aside">
+            <h2 class="sec__h2" data-reveal>Четыре шага. <em>Ноль ручной настройки.</em></h2>
+            <p class="how__text" data-reveal>
+              Никаких операторов, масок и таблиц соответствий. Система сама
+              достраивает поисковую стратегию и показывает её до запуска.
+            </p>
+            <div class="how__rail" aria-hidden="true"><span data-rail></span></div>
+            <p class="mono how__hint" data-reveal>SCROLL →</p>
+          </aside>
+
+          <ol class="steps">
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">01</span>
+              <div class="step__body">
+                <h3>Расскажите, чем занимаетесь</h3>
+                <p>Сайт — по желанию, тематика и география — обязательно. Без сайта AI возьмёт семантику из профиля кампании.</p>
+                <p class="mono step__spec">INPUT — URL / NICHE / GEO</p>
+              </div>
+            </li>
+
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">02</span>
+              <div class="step__body">
+                <h3>AI собирает семантику</h3>
+                <p>Разбирает сайт, расширяет ключевые слова, подбирает рубрики карт и стоп-слова. Вы видите, что именно будет искать система.</p>
+                <p class="mono step__spec">AI — KEYWORDS / TAGS / SOURCES</p>
+              </div>
+            </li>
+
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">03</span>
+              <div class="step__body">
+                <h3>Парсим открытые источники</h3>
+                <p>Яндекс Карты, 2ГИС, Google Maps, поиск и каталоги. Троттлинг, robots.txt и ротация User-Agent включены по умолчанию.</p>
+                <p class="mono step__spec">SOURCES — 5 / THROTTLE — ON</p>
+              </div>
+            </li>
+
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">04</span>
+              <div class="step__body">
+                <h3>Чистим, скорим, отдаём</h3>
+                <p>Телефоны приводятся к одному формату, дубли схлопываются, лид получает score 0–100 и теги. Дальше — CSV, XLSX или CRM.</p>
+                <p class="mono step__spec">OUT — CSV / XLSX / CRM</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Демо -->
+    <section class="sec sec--demo" id="demo">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">03 // Демо</span>
+          <span class="mono">client-side // no server</span>
+        </div>
+
+        <div class="demo__head">
+          <h2 class="sec__h2" data-reveal>Соберите кампанию.<br><em>Здесь и сейчас.</em></h2>
+          <div class="demo__aside" data-reveal>
+            <p>
+              Выберите нишу и город — макет отработает сценарий сбора на
+              демо-наборе: покажет семантику, теги, таблицу лидов и их score.
+            </p>
+            <p class="mono demo__warn">
+              <span aria-hidden="true">▲</span> Сервера нет: всё считается в браузере.
+              Компании и контакты сгенерированы.
+            </p>
+          </div>
+        </div>
+
+        <div class="console" data-console data-reveal>
+          <div class="console__bar">
+            <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">SMART CAMPAIGN / DEMO</span>
+            <span class="console__badge mono">без сервера</span>
+          </div>
+
+          <div class="console__body">
+            <form class="console__form" data-campaign-form>
+              <fieldset class="profiles">
+                <legend class="mono">Профиль кампании</legend>
+                <label class="chip">
+                  <input type="radio" name="niche" value="windows" checked>
+                  <span>Окна</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="niche" value="vent">
+                  <span>Вентиляция</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="niche" value="web">
+                  <span>Веб-студии</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="niche" value="outdoor">
+                  <span>Наружка</span>
+                </label>
+              </fieldset>
+
+              <div class="console__row">
+                <label class="field">
+                  <span class="mono">География</span>
+                  <span class="select">
+                    <select name="city" data-city>
+                      <option value="msk">Москва</option>
+                      <option value="spb">Санкт-Петербург</option>
+                      <option value="kzn">Казань</option>
+                      <option value="ekb">Екатеринбург</option>
+                    </select>
+                  </span>
+                </label>
+
+                <label class="field field--site">
+                  <span class="mono">Сайт <i>опционально</i></span>
+                  <input type="text" name="site" value="signal-demo.ru" spellcheck="false" autocomplete="off">
+                </label>
+              </div>
+
+              <div class="console__foot">
+                <button class="btn btn--fill" type="submit" data-run>
+                  <span data-run-label>Запустить демо-сбор</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <p class="mono console__hint">≈ 3 секунды · без запросов наружу</p>
+              </div>
+            </form>
+
+            <div class="log" aria-live="polite" aria-label="Журнал демо-сбора">
+              <div class="log__bar"><span data-log-bar></span></div>
+              <div class="log__head mono">
+                <span>ЖУРНАЛ</span>
+                <span data-log-state>ожидание</span>
+              </div>
+              <ol class="log__lines" data-log>
+                <li class="log__line log__line--idle">Выберите профиль и нажмите «Запустить демо-сбор».</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="out" data-out hidden>
+            <div class="out__head">
+              <div>
+                <p class="mono">РЕЗУЛЬТАТ / ДЕМО-СРЕЗ</p>
+                <h3 data-out-title>Кампания «Окна · Москва»</h3>
+              </div>
+              <div class="out__counts">
+                <span><b data-out-total>0</b> лидов</span>
+                <span><b data-out-hot>0</b> горячих</span>
+                <span><b data-out-dups>0</b> дублей отсечено</span>
+              </div>
+            </div>
+
+            <div class="out__block">
+              <p class="mono out__label">AI-семантика</p>
+              <ul class="keywords" data-keywords></ul>
+            </div>
+
+            <div class="out__block">
+              <div class="out__label-row">
+                <p class="mono out__label">Облако тегов</p>
+                <p class="mono out__filter" data-tag-filter hidden>фильтр: <b data-tag-name></b> <button type="button" data-tag-reset>сбросить</button></p>
+              </div>
+              <div class="cloud" data-cloud></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="leads">
+                <caption class="sr-only">Демонстрационный список лидов</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Компания</th>
+                    <th scope="col">Контакт</th>
+                    <th scope="col">Источник</th>
+                    <th scope="col">Теги</th>
+                    <th scope="col">Score</th>
+                  </tr>
+                </thead>
+                <tbody data-leads></tbody>
+              </table>
+            </div>
+
+            <div class="out__actions">
+              <button class="btn btn--sm btn--line" type="button" data-more>Показать все <span data-more-count></span></button>
+              <button class="btn btn--sm btn--line" type="button" data-csv>Скачать CSV <span aria-hidden="true">↓</span></button>
+              <button class="btn btn--sm btn--line" type="button" data-crm="amoCRM">В amoCRM</button>
+              <button class="btn btn--sm btn--line" type="button" data-crm="Bitrix24">В Bitrix24</button>
+              <p class="mono out__note">CSV собирается локально. Кнопки CRM только показывают уведомление.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Данные -->
+    <section class="sec sec--line" id="data">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">04 // Данные</span>
+          <span class="mono">quality layer</span>
+        </div>
+
+        <div class="data__head">
+          <h2 class="sec__h2" data-reveal>Между «нашли» и «можно звонить» — <em>четыре фильтра.</em></h2>
+          <p class="lead" data-reveal>
+            Сырой результат бесполезен. Ценность появляется, когда контакты
+            приведены к одному виду, дубли схлопнуты, а приоритет понятен
+            до первого звонка.
+          </p>
+        </div>
+
+        <div class="spec">
+          <article class="spec__row" data-reveal>
+            <span class="spec__num mono">01</span>
+            <h3>Нормализация</h3>
+            <p>Телефон приводится к&nbsp;+7&nbsp;XXX&nbsp;XXX-XX-XX, email проверяется по формату и MX-записи, адрес — на минимальную полноту.</p>
+            <span class="spec__code mono">phone → +7XXXXXXXXXX</span>
+          </article>
+
+          <article class="spec__row" data-reveal>
+            <span class="spec__num mono">02</span>
+            <h3>Дедупликация</h3>
+            <p>Сначала по телефону, затем по email и сайту. Остаточные совпадения — семантически, по названию и адресу.</p>
+            <span class="spec__code mono">dup threshold — 0.85</span>
+          </article>
+
+          <article class="spec__row" data-reveal>
+            <span class="spec__num mono">03</span>
+            <h3>Lead score</h3>
+            <p>Оценка 0–100 по полноте карточки: телефон, email, сайт, адрес, соцсети. Чем больше каналов — тем выше приоритет.</p>
+            <span class="spec__code mono">phone 40 · email 25 · site 15</span>
+          </article>
+
+          <article class="spec__row" data-reveal>
+            <span class="spec__num mono">04</span>
+            <h3>Теги</h3>
+            <p>AI-теги из сайта, рубрик и описаний плюс ручные. Клик по тегу фильтрует базу — в демо это работает по-настоящему.</p>
+            <span class="spec__code mono">auto + manual / filterable</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Источники -->
+    <section class="sec" id="sources">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">05 // Источники</span>
+          <span class="mono">open data only</span>
+        </div>
+
+        <div class="sources">
+          <div class="sources__intro">
+            <h2 class="sec__h2" data-reveal>Пять входов. <em>Один список.</em></h2>
+            <p class="lead" data-reveal>
+              Коннекторы собирают только публично доступные данные и работают
+              по правилам площадок. Если источник закрылся капчей — он честно
+              падает в лог, а не ломает кампанию.
+            </p>
+
+            <div class="limits" data-reveal>
+              <p class="mono">ОГРАНИЧЕНИЯ</p>
+              <ul>
+                <li>robots.txt и условия площадок</li>
+                <li>троттлинг и ротация User-Agent</li>
+                <li>без обхода капч</li>
+                <li>без личных кабинетов и закрытых баз</li>
+              </ul>
+            </div>
+          </div>
+
+          <ol class="src-list">
+            <li class="src" data-reveal>
+              <span class="mono src__i">01</span>
+              <div><h3>Яндекс Карты</h3><p>Организации по рубрикам и гео</p></div>
+              <span class="mono src__role src__role--main">основной</span>
+            </li>
+            <li class="src" data-reveal>
+              <span class="mono src__i">02</span>
+              <div><h3>2ГИС</h3><p>Справочник организаций и филиалов</p></div>
+              <span class="mono src__role">вторичный</span>
+            </li>
+            <li class="src" data-reveal>
+              <span class="mono src__i">03</span>
+              <div><h3>Google Maps</h3><p>Категории, адреса, координаты</p></div>
+              <span class="mono src__role">дополнительный</span>
+            </li>
+            <li class="src" data-reveal>
+              <span class="mono src__i">04</span>
+              <div><h3>Поиск</h3><p>Сайты компаний и упоминания</p></div>
+              <span class="mono src__role">дополнительный</span>
+            </li>
+            <li class="src" data-reveal>
+              <span class="mono src__i">05</span>
+              <div><h3>Отраслевые каталоги</h3><p>Настраиваемые URL-шаблоны</p></div>
+              <span class="mono src__role">по запросу</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="export" data-reveal>
+          <p class="mono">НА ВЫХОДЕ</p>
+          <div class="export__row">
+            <span>CSV</span><span>XLSX</span><span>amoCRM</span><span>Bitrix24</span>
+          </div>
+          <p>Маппинг полей настраивается один раз. Дальше выгрузка идёт по кнопке или по расписанию.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. 152-ФЗ -->
+    <section class="sec sec--line" id="law">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">06 // Compliance</span>
+          <span class="mono">152-ФЗ</span>
+        </div>
+
+        <div class="law">
+          <div class="law__head">
+            <h2 class="sec__h2" data-reveal>Юридическая гигиена — <em>не опция.</em></h2>
+            <p class="lead" data-reveal>
+              Платформа работает с открытыми данными организаций, но даже они
+              требуют режима обращения. В ТЗ заложены шифрование, аудит и
+              согласие на выгрузку.
+            </p>
+            <p class="mono law__note" data-reveal>В демо персональных данных нет: только вымышленные карточки.</p>
+          </div>
+
+          <ul class="law__list">
+            <li data-reveal><span class="mono">01</span><b>Шифрование ПД</b><p>Чувствительные поля — AES-256-GCM, передача только по HTTPS.</p></li>
+            <li data-reveal><span class="mono">02</span><b>Аудит действий</b><p>Кто создал кампанию, что выгрузил и когда — в журнале.</p></li>
+            <li data-reveal><span class="mono">03</span><b>Согласие при выгрузке</b><p>Чек-бокс подтверждает правовое основание перед экспортом.</p></li>
+            <li data-reveal><span class="mono">04</span><b>Право на удаление</b><p>Карточку лида можно удалить вместе с историей.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Внедрение -->
+    <section class="sec" id="rollout">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">07 // Внедрение</span>
+          <span class="mono">pilot first</span>
+        </div>
+
+        <h2 class="sec__h2 rollout__h2" data-reveal>Начинаем с одного профиля. <em>Не с большой миграции.</em></h2>
+
+        <div class="rollout">
+          <article class="roll" data-reveal>
+            <span class="mono">01</span>
+            <h3>Аудит источников</h3>
+            <p>Проверяем, где ваша аудитория реально оставляет контакты: рубрики карт, каталоги, профильные площадки.</p>
+          </article>
+          <article class="roll" data-reveal>
+            <span class="mono">02</span>
+            <h3>Пилот</h3>
+            <p>Один профиль, один город, ручная сверка первых лидов. Настраиваем score и правила дедупликации под вашу базу.</p>
+          </article>
+          <article class="roll" data-reveal>
+            <span class="mono">03</span>
+            <h3>Масштабирование</h3>
+            <p>Добавляем профили и гео, подключаем CRM и расписание. Сбор идёт без участия менеджера.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. FAQ -->
+    <section class="sec sec--line" id="faq">
+      <div class="wrap">
+        <div class="sec__meta" data-reveal>
+          <span class="mono">08 // Вопросы</span>
+          <span class="mono">честные ответы</span>
+        </div>
+
+        <div class="faq">
+          <h2 class="sec__h2" data-reveal>Что обычно спрашивают<br>перед демо.</h2>
+
+          <div class="faq__list">
+            <details class="qa" data-reveal>
+              <summary><span>Это работающая платформа?</span><i aria-hidden="true"></i></summary>
+              <p>Нет. Это демонстрационный лендинг концепта, собранный по внутреннему ТЗ. Рабочий прототип не публикуется и не поставляется вместе с сайтом.</p>
+            </details>
+
+            <details class="qa" data-reveal>
+              <summary><span>Данные в демо настоящие?</span><i aria-hidden="true"></i></summary>
+              <p>Нет. Компании, телефоны, адреса и цифры сгенерированы. Почта и сайты используют домен <code>.demo</code>, телефоны — нулевые. Совпадения с реальными организациями случайны.</p>
+            </details>
+
+            <details class="qa" data-reveal>
+              <summary><span>Вы парсите что-то прямо сейчас?</span><i aria-hidden="true"></i></summary>
+              <p>Нет. Ни один запрос не уходит на сервер: кнопка демо-сбора запускает локальный сценарий и собирает таблицу из набора в браузере. CSV тоже собирается на клиенте.</p>
+            </details>
+
+            <details class="qa" data-reveal>
+              <summary><span>Можно подключить нашу CRM?</span><i aria-hidden="true"></i></summary>
+              <p>В концепте — amoCRM и Bitrix24 через API с настраиваемым маппингом полей. В демо кнопки CRM только показывают уведомление, потому что подключения нет.</p>
+            </details>
+
+            <details class="qa" data-reveal>
+              <summary><span>А с 152-ФЗ это законно?</span><i aria-hidden="true"></i></summary>
+              <p>Сбор ограничен публично доступными данными организаций, с соблюдением robots.txt и условий площадок. В ТЗ заложены шифрование, аудит, согласие при выгрузке и удаление по запросу. Перед запуском нужна юридическая проверка под ваш процесс.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Контакт -->
+    <section class="cta" id="contact">
+      <div class="wrap cta__in">
+        <div class="cta__copy">
+          <p class="mono">09 // Демо</p>
+          <h2>Покажем, как это выглядит<br>на вашей нише.</h2>
+          <p class="cta__lead">
+            Оставьте контакт — в реальном проекте здесь была бы заявка.
+            В этом демо форма проверяет поля и честно никуда ничего не отправляет.
+          </p>
+          <p class="mono cta__note">СИГНАЛ · демо-концепт · 2026</p>
+        </div>
+
+        <form class="form" data-form novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span class="mono">Имя</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+            </label>
+            <label class="field">
+              <span class="mono">Компания</span>
+              <input type="text" name="company" autocomplete="organization" placeholder="Название">
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="mono">Телефон или email</span>
+            <input type="text" name="contact" inputmode="text" autocomplete="email" placeholder="+7 900 000-00-00 или name@company.ru">
+          </label>
+
+          <label class="field">
+            <span class="mono">Ниша</span>
+            <span class="select">
+              <select name="niche">
+                <option>Окна и остекление</option>
+                <option>Вентиляция и кондиционирование</option>
+                <option>Разработка и digital</option>
+                <option>Наружная реклама</option>
+                <option>Другое</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" name="consent">
+            <span>Согласен на обработку данных в рамках демо. <em>Форма ничего не отправляет.</em></span>
+          </label>
+
+          <div class="form__foot">
+            <button class="btn btn--dark" type="submit">Запросить демо <span aria-hidden="true">→</span></button>
+            <p class="mono form__hint">client-side only · без сети</p>
+          </div>
+
+          <p class="form__error" data-form-error role="alert" hidden></p>
+          <p class="form__ok" data-form-ok role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div class="foot__brand">
+          <p class="mono">AI-лидогенерация / демо-кейс 04</p>
+          <p class="foot__word">СИГНАЛ<span aria-hidden="true">.</span></p>
+        </div>
+        <nav class="foot__nav" aria-label="Подвал">
+          <a href="#problem">Проблема</a>
+          <a href="#how">Механика</a>
+          <a href="#demo">Демо</a>
+          <a href="#data">Данные</a>
+          <a href="#sources">Источники</a>
+          <a href="#contact">Контакт</a>
+        </nav>
+      </div>
+
+      <div class="foot__legal">
+        <p>«СИГНАЛ» — вымышленный бренд для демонстрационного кейса. Не коммерческое предложение и не работающий продукт.</p>
+        <p>Компании, контакты, адреса и показатели на странице сгенерированы. Формы не отправляют данные. Изображений и сторонних скриптов нет.</p>
+        <p class="mono">© 2026 · HTML / CSS / vanilla JS · 0 dependencies</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
+  <script src="public/js/main.js"></script>
+</body>
+</html>

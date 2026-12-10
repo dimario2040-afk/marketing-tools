@@ -1,8 +1,8 @@
 /* ============================================================
-   «69°» — логика демо-кейса. Ноль зависимостей.
-   Блоки: reveal, маршруты (фото за курсором), drag-галерея
-   с инерцией, сезоны (полярный день/ночь), форма (клиентский
-   «проигрыш» заявки).
+   «БЕРЕГ» — логика демо-кейса. Ноль зависимостей.
+   Блоки: бургер-меню, reveal, маршруты (фото за курсором),
+   drag-галерея с инерцией, сезоны (полярный день/ночь),
+   форма (клиентский «проигрыш» заявки).
    ============================================================ */
 (function () {
   'use strict';
@@ -12,6 +12,37 @@
 
   var finePointer = window.matchMedia('(pointer: fine)').matches;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----------------------------------------------------------
+     0. Мобильное меню: бургер + esc/клик вне + закрытие по ссылке
+     ---------------------------------------------------------- */
+  (function burger() {
+    var btn = $('[data-burger]');
+    var nav = $('#site-nav');
+    if (!btn || !nav) return;
+
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!nav.classList.contains('is-open'));
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
+  })();
 
   /* ----------------------------------------------------------
      1. Reveal on scroll
@@ -35,64 +66,73 @@
   })();
 
   /* ----------------------------------------------------------
-     2. Маршруты: фото, следующее за курсором
+     2. Маршруты: превью места в пустой середине строки
      ---------------------------------------------------------- */
-  (function routesFloater() {
+  (function routesPreview() {
     var wrap = $('.routes');
     var floater = $('.routes__photo');
     var img = floater ? floater.querySelector('img') : null;
     var list = $('.routes__list');
     if (!wrap || !floater || !img || !list || !finePointer) return;
 
-    var targetX = 0, targetY = 0, curX = 0, curY = 0;
-    var raf = null;
-    var active = false;
-    var started = false;
+    var rows = $$('.route', list);
 
     // прелоад картинок, чтобы не мигало при первом наведении
-    $$('.route', list).forEach(function (row) {
+    rows.forEach(function (row) {
       var src = row.getAttribute('data-photo');
       if (src) { var pre = new Image(); pre.src = src; }
     });
 
-    function tick() {
-      curX += (targetX - curX) * 0.14;
-      curY += (targetY - curY) * 0.14;
-      floater.style.left = curX + 'px';
-      floater.style.top = curY + 'px';
-      if (active || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        raf = null;
-      }
+    function hide() {
+      floater.classList.remove('is-on');
     }
 
-    list.addEventListener('mousemove', function (e) {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (!started) { curX = targetX; curY = targetY; started = true; }
-      if (!raf) raf = requestAnimationFrame(tick);
+    // Фото встаёт в промежуток между названием и подписью — там, где строка
+    // пустая. Так превью ничего не перекрывает и не «плавает» под курсором.
+    function show(row) {
+      var src = row.getAttribute('data-photo');
+      if (!src) { hide(); return; }
+
+      var nameBox = row.querySelector('.route__name').getBoundingClientRect();
+      var metaBox = row.querySelector('.route__meta').getBoundingClientRect();
+      var rowBox = row.getBoundingClientRect();
+
+      var gapStart = nameBox.right + 24;
+      var gapEnd = metaBox.left - 24;
+      var gap = gapEnd - gapStart;
+      // на узких экранах промежутка нет — превью не показываем (там есть миниатюры в строке)
+      if (gap < 150) { hide(); return; }
+
+      var w = Math.min(340, gap);
+      var h = w * 0.75;
+      var pad = 16;
+
+      var left = gapStart + gap / 2;
+      var top = rowBox.top + rowBox.height / 2;
+      top = Math.min(Math.max(top, h / 2 + pad), window.innerHeight - h / 2 - pad);
+      left = Math.min(Math.max(left, w / 2 + pad), window.innerWidth - w / 2 - pad);
+
+      floater.style.width = w + 'px';
+      floater.style.left = left + 'px';
+      floater.style.top = top + 'px';
+
+      if (img.getAttribute('src') !== src) {
+        img.setAttribute('src', src);
+        img.setAttribute('alt', '');
+      }
+      floater.classList.add('is-on');
+    }
+
+    rows.forEach(function (row) {
+      row.addEventListener('mouseenter', function () { show(row); });
     });
 
-    $$('.route', list).forEach(function (row) {
-      row.addEventListener('mouseenter', function () {
-        var src = row.getAttribute('data-photo');
-        if (!src) return;
-        if (img.getAttribute('src') !== src) {
-          img.setAttribute('src', src);
-          img.setAttribute('alt', '');
-        }
-        floater.style.transform = 'translate(-50%, -50%) scale(1) rotate(0deg)';
-        floater.classList.add('is-on');
-        active = true;
-      });
-    });
+    list.addEventListener('mouseleave', hide);
 
-    list.addEventListener('mouseleave', function () {
-      floater.classList.remove('is-on');
-      floater.style.transform = 'translate(-50%, -50%) scale(0.82) rotate(-2deg)';
-      active = false;
-    });
+    // при прокрутке колесом курсор стоит на месте, а строки уезжают —
+    // без этого превью оставалось висеть над списком
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('blur', hide);
   })();
 
   /* ----------------------------------------------------------
@@ -135,6 +175,9 @@
       stopMomentum();
       viewport.classList.add('is-dragging');
     });
+
+    // нативный drag картинки ломает «тяжёлую» ленту — глушим его
+    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     window.addEventListener('pointermove', function (e) {
       if (!dragging) return;
@@ -189,7 +232,53 @@
     var panel = $('[data-ok-panel]');
     var rows = $('[data-ok-rows]');
     var again = $('[data-ok-again]');
+    var errorBox = $('[data-date-error]');
     if (!form || !panel || !rows || !again) return;
+
+    var checkin = form.elements.checkin;
+    var checkout = form.elements.checkout;
+
+    /* ---- даты: заезд не в прошлом, выезд строго после заезда ---- */
+    function todayISO() {
+      var d = new Date();
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+
+    function clearError() {
+      if (!errorBox) return;
+      errorBox.hidden = true;
+      errorBox.textContent = '';
+      checkin.closest('.field').classList.remove('is-invalid');
+      checkout.closest('.field').classList.remove('is-invalid');
+    }
+
+    function showError(text, field) {
+      if (errorBox) {
+        errorBox.textContent = text;
+        errorBox.hidden = false;
+      }
+      if (field) {
+        field.closest('.field').classList.add('is-invalid');
+        field.setAttribute('aria-invalid', 'true');
+        field.focus();
+      }
+    }
+
+    function syncDateLimits() {
+      checkin.min = todayISO();
+      checkout.min = checkin.value || todayISO();
+      if (checkin.value && checkout.value && checkout.value <= checkin.value) {
+        checkout.value = '';
+      }
+    }
+
+    syncDateLimits();
+    checkin.addEventListener('change', function () {
+      clearError();
+      syncDateLimits();
+    });
+    checkout.addEventListener('change', clearError);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -199,10 +288,17 @@
         return;
       }
 
+      if (checkout.value <= checkin.value) {
+        showError('Выезд должен быть позже заезда — поправьте даты.', checkout);
+        return;
+      }
+
+      clearError();
+
       var data = {
         'Имя': form.elements.name.value.trim(),
         'Телефон': form.elements.phone.value.trim(),
-        'Даты': formatDate(form.elements.checkin.value) + ' — ' + formatDate(form.elements.checkout.value),
+        'Даты': formatDate(checkin.value) + ' — ' + formatDate(checkout.value),
         'Номер': form.elements.room.value
       };
 
@@ -227,6 +323,9 @@
       panel.classList.remove('is-visible');
       form.style.display = '';
       form.reset();
+      clearError();
+      syncDateLimits();
+      form.elements.name.focus();
     });
 
     function formatDate(value) {

@@ -1,18 +1,19 @@
 /* ============================================================
-   «69°» — бутик-отель в Териберке (демо-кейс 02)
+   «БЕРЕГ» — морской глампинг на Кольском (демо-кейс 02)
    Editorial: кремовая бумага, антиква, тонкие линейки.
    Ноль зависимостей. Тема «полярная ночь» инвертирует палитру.
    ============================================================ */
 
 :root {
-  --paper: #f4efe6;
-  --paper-deep: #ece5d6;
-  --ink: #211d17;
-  --ink-soft: rgba(33, 29, 23, 0.64);
-  --ink-faint: rgba(33, 29, 23, 0.4);
-  --line: rgba(33, 29, 23, 0.16);
-  --accent: #3e5c56;
-  --accent-ink: #f4efe6;
+  --paper: #fff8f0;
+  --paper-deep: #f5e9d7;
+  --ink: #1a1a1a;
+  --ink-soft: rgba(26, 26, 26, 0.7);
+  --ink-faint: rgba(26, 26, 26, 0.4);
+  --line: rgba(26, 26, 26, 0.18);
+  --accent: #d9643a;
+  --accent-ink: #fff8f0;
+  --accent-glow: rgba(217, 100, 58, 0.18);
 
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Helvetica Neue', Arial, system-ui, sans-serif;
@@ -22,14 +23,15 @@
 }
 
 html[data-season='night'] {
-  --paper: #14161a;
-  --paper-deep: #1b1e24;
-  --ink: #e9e4d8;
-  --ink-soft: rgba(233, 228, 216, 0.64);
-  --ink-faint: rgba(233, 228, 216, 0.42);
-  --line: rgba(233, 228, 216, 0.18);
-  --accent: #9fc7bf;
-  --accent-ink: #14161a;
+  --paper: #0e1116;
+  --paper-deep: #151a22;
+  --ink: #f0e6d8;
+  --ink-soft: rgba(240, 230, 216, 0.64);
+  --ink-faint: rgba(240, 230, 216, 0.42);
+  --line: rgba(240, 230, 216, 0.18);
+  --accent: #ff8a5b;
+  --accent-ink: #0e1116;
+  --accent-glow: rgba(255, 138, 91, 0.28);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -111,8 +113,61 @@ a { color: inherit; }
 
 .header__nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
 
-@media (max-width: 720px) {
-  .header__nav { display: none; }
+/* бургер — только узкие экраны */
+.header__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(244, 239, 230, 0.4);
+  border-radius: 99px;
+  background: rgba(20, 22, 26, 0.35);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.header__burger span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: #f4efe6;
+  transition: transform 0.3s var(--ease), opacity 0.2s;
+}
+
+.header__burger span:nth-child(1) { top: 17px; }
+.header__burger span:nth-child(2) { top: 22px; }
+.header__burger span:nth-child(3) { top: 27px; }
+
+.header__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.header__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+.header__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .header__burger { display: block; }
+
+  .header__nav {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: var(--gutter);
+    left: var(--gutter);
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.2rem 1.4rem;
+    background: rgba(20, 22, 26, 0.92);
+    border: 1px solid rgba(244, 239, 230, 0.18);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .header__nav.is-open { display: flex; }
+}
+
+@media (max-width: 860px) {
+  .header { align-items: center; }
 }
 
 /* ============================================================
@@ -138,12 +193,49 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: hero-zoom 8s var(--ease) both;
+  /* сначала короткий «вдох» при загрузке, потом бесконечное медленное дыхание */
+  animation:
+    hero-zoom 8s var(--ease) both,
+    hero-drift 48s ease-in-out 8s infinite alternate;
 }
 
 @keyframes hero-zoom {
   from { transform: scale(1.06); }
   to { transform: scale(1); }
+}
+
+@keyframes hero-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.06) translate3d(-1.6%, -1.2%, 0); }
+}
+
+/* Живое сияние: поверх фото плывут размытые полосы света — небо «движется»,
+   не превращаясь в гифку. Всё на GPU, ноль зависимостей. */
+.hero__aurora {
+  position: absolute;
+  inset: -12% -15%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(46% 24% at 30% 40%, rgba(62, 255, 170, 0.6), rgba(62, 255, 170, 0) 70%),
+    radial-gradient(38% 18% at 58% 32%, rgba(120, 255, 220, 0.45), rgba(120, 255, 220, 0) 72%),
+    radial-gradient(42% 22% at 80% 46%, rgba(168, 130, 255, 0.34), rgba(168, 130, 255, 0) 74%);
+  filter: blur(34px) saturate(1.15);
+  opacity: 0.5;
+  animation:
+    aurora-drift 27s ease-in-out infinite alternate,
+    aurora-pulse 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes aurora-drift {
+  from { transform: translate3d(-3%, 1%, 0) rotate(-2deg) scale(1); }
+  to { transform: translate3d(3%, -2%, 0) rotate(2deg) scale(1.08); }
+}
+
+@keyframes aurora-pulse {
+  from { opacity: 0.36; }
+  to { opacity: 0.62; }
 }
 
 .hero__bg::after {
@@ -353,6 +445,8 @@ a { color: inherit; }
   font-size: clamp(1.65rem, 3.4vw, 2.75rem);
   font-weight: 500;
   line-height: 1.1;
+  /* коробка по тексту, а не на всю колонку: превью встаёт в реальный зазор */
+  justify-self: start;
   transition: transform 0.45s var(--ease), color 0.3s;
 }
 
@@ -384,10 +478,17 @@ a { color: inherit; }
   width: clamp(220px, 24vw, 340px);
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 3px;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.82) rotate(-2deg);
-  transition: opacity 0.28s var(--ease);
+  transform: translate(-50%, -50%) scale(0.9) rotate(-1.5deg);
+  box-shadow: 0 24px 60px rgba(26, 26, 26, 0.26), 0 2px 10px rgba(26, 26, 26, 0.12);
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.45s var(--ease),
+    left 0.4s var(--ease),
+    top 0.4s var(--ease),
+    width 0.4s var(--ease);
   will-change: transform;
 }
 
@@ -395,23 +496,59 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease);
+  transform: scale(1.04);
+  transition: transform 0.6s var(--ease);
 }
 
-.routes__photo.is-on { opacity: 1; }
+.routes__photo.is-on {
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  opacity: 1;
+}
+
 .routes__photo.is-on img { transform: scale(1); }
 
+/* На узких экранах фото за курсором заменяется превью в строке.
+   Колонки жёстко две: иначе nowrap-подпись распирает грид и появляется
+   горизонтальный скролл на всей странице. */
 @media (max-width: 860px) {
-  .route { grid-template-columns: 2.2rem 1fr auto; }
+  .route {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.5rem 0.9rem;
+    align-items: start;
+  }
+
+  .route__idx { grid-row: 1; grid-column: 1; padding-top: 0.45rem; }
+
+  .route__name {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: stretch;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .route__meta {
+    grid-row: 2;
+    grid-column: 2;
+    min-width: 0;
+    font-size: 0.9375rem;
+    white-space: normal;
+  }
+
   .route__tag { display: none; }
+
   .route__thumb {
     display: block;
-    grid-column: 2 / -1;
-    margin-top: 1rem;
+    grid-row: 3;
+    grid-column: 2;
+    min-width: 0;
+    margin-top: 0.6rem;
     aspect-ratio: 16 / 9;
     overflow: hidden;
   }
+
   .route__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
   .routes__photo { display: none; }
 }
 
@@ -694,6 +831,20 @@ html[data-season='night'] .seasons__text p.is-night { opacity: 1; }
 
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem; }
 
+/* карточка-заявка, чтобы форма не читалась как шаблон «подпили линию» */
+.booking .form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  box-shadow: 0 24px 60px rgba(20, 22, 26, 0.12);
+  transition: background-color 0.6s var(--ease), border-color 0.6s var(--ease);
+}
+
+@media (max-width: 640px) {
+  .form { grid-template-columns: 1fr; }
+}
+
 .field { display: flex; flex-direction: column; gap: 0.45rem; }
 
 .field--wide { grid-column: 1 / -1; }
@@ -711,15 +862,35 @@ html[data-season='night'] .seasons__text p.is-night { opacity: 1; }
   font: inherit;
   color: var(--ink);
   background: var(--paper);
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.55rem 0.1rem;
-  border-radius: 0;
-  transition: border-color 0.3s, background-color 0.6s var(--ease);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.6s var(--ease);
 }
 
 .field input:focus,
-.field select:focus { outline: none; border-bottom-color: var(--accent); }
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ошибка по датам: подсветка границ + внятный текст, а не молчаливый отказ */
+.field.is-invalid input {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.16);
+}
+
+.form__error {
+  grid-column: 1 / -1;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: #c0392b;
+  margin-top: -0.4rem;
+}
+
+.form__error[hidden] { display: none; }
 
 .form__foot {
   grid-column: 1 / -1;

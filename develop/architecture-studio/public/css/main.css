@@ -1,19 +1,22 @@
 /* ============================================================
-   «ФОРМА» — архитектурное бюро (демо-кейс 03)
-   Графит + кислотный акцент, Oswald uppercase, моно-метки.
-   Фишки: глитч-вспышки на титуле, стеклянные карточки с 3D-наклоном,
-   кастомный курсор (только для мыши). Ноль зависимостей.
+   NEON LAB — архитектурная студия (демо-кейс 03)
+   Ретрофутуризм: космос, штрихованное неоновое солнце,
+   перспективная сетка-горизонт, CRT-развёртка, глитч.
+   Oswald uppercase, моно-метки, стекло с 3D-наклоном.
+   Ноль зависимостей.
    ============================================================ */
 
 :root {
-  --bg: #17191c;
-  --bg-raise: #1e2126;
-  --ink: #f0f1ee;
-  --ink-soft: rgba(240, 241, 238, 0.62);
-  --ink-faint: rgba(240, 241, 238, 0.38);
-  --line: rgba(240, 241, 238, 0.14);
-  --acid: #d9ff3d;
-  --acid-ink: #17191c;
+  /* ретрофутуризм: глубокий космос, восход magenta и неоновая cyan */
+  --bg: #0d0a1f;
+  --bg-raise: #17123a;
+  --ink: #f5f0ff;
+  --ink-soft: rgba(245, 240, 255, 0.64);
+  --ink-faint: rgba(245, 240, 255, 0.42);
+  --line: rgba(245, 240, 255, 0.18);
+  --acid: #ff2d95;
+  --cyan: #2af5e0;
+  --acid-ink: #0d0a1f;
 
   --display: 'Oswald', 'Arial Narrow', sans-serif;
   --mono: 'JetBrains Mono', 'Consolas', monospace;
@@ -39,6 +42,16 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
+
+/* CRT-виньетка: лёгкое затемнение по краям, как у старого монитора */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(0, 0, 0, 0.32) 100%);
+}
 
 ::selection { background: var(--acid); color: var(--acid-ink); }
 
@@ -96,7 +109,7 @@ html.js .cursor { display: block; }
 .cursor--ring {
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(240, 241, 238, 0.55);
+  border: 1px solid rgba(245, 240, 255, 0.55);
   margin: -17px 0 0 -17px;
   transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), border-color 0.25s;
 }
@@ -147,7 +160,7 @@ html.js .cursor { display: block; }
   transition: color 0.25s;
 }
 
-.header__nav a:hover { color: var(--acid); }
+.header__nav a:hover { color: var(--cyan); }
 
 .header__cta {
   font-family: var(--mono);
@@ -155,17 +168,72 @@ html.js .cursor { display: block; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  background: var(--acid);
+  background: linear-gradient(90deg, var(--acid), var(--cyan));
   color: var(--acid-ink);
   padding: 0.65rem 1.3rem;
   border-radius: 2px;
-  transition: transform 0.3s var(--ease);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-.header__cta:hover { transform: translateY(-2px); }
+.header__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255, 45, 149, 0.35), 0 0 20px rgba(42, 245, 224, 0.25);
+}
+
+/* бургер — только узкие экраны */
+.header__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(13, 10, 31, 0.7);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.header__burger span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1px;
+  background: var(--ink);
+  transition: transform 0.3s var(--ease), opacity 0.2s;
+}
+
+.header__burger span:nth-child(1) { top: 15px; }
+.header__burger span:nth-child(2) { top: 21px; }
+.header__burger span:nth-child(3) { top: 27px; }
+
+.header__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.header__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+.header__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 860px) {
-  .header__nav { display: none; }
+  .header__cta { display: none; }
+
+  .header__burger { display: block; }
+
+  .header__nav {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: var(--gutter);
+    left: var(--gutter);
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--bg-raise);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .header__nav.is-open { display: flex; }
 }
 
 /* ============================================================
@@ -180,22 +248,86 @@ html.js .cursor { display: block; }
   overflow: hidden;
 }
 
-/* фоновая сетка-чертёж */
+/* фоновая сетка-чертёж + мягкое свечение под солнцем */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(ellipse 60% 45% at 50% 62%, rgba(255, 45, 149, 0.28), rgba(255, 45, 149, 0) 70%),
+    radial-gradient(ellipse 50% 38% at 50% 62%, rgba(42, 245, 224, 0.18), rgba(42, 245, 224, 0) 72%),
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: clamp(60px, 8vw, 110px) clamp(60px, 8vw, 110px);
-  opacity: 0.35;
+  background-size: 100% 100%, 100% 100%, clamp(60px, 8vw, 110px) clamp(60px, 8vw, 110px), clamp(60px, 8vw, 110px) clamp(60px, 8vw, 110px);
+  opacity: 0.5;
   mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%);
 }
 
+/* CRT-развёртка + затемнение под текстом, чтобы титул читался поверх солнца */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(13, 10, 31, 0.95) 0%, rgba(13, 10, 31, 0.66) 30%, rgba(13, 10, 31, 0) 64%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 3px, rgba(0, 0, 0, 0.11) 3px 4px);
+  z-index: 1;
+}
+
+/* ретро-солнце: диск в градиенте, «порезанный» горизонтальными штрихами */
+.hero__sun {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: clamp(240px, 42vw, 560px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd36e 0%, #ff8a3d 34%, #ff2d95 66%, #7a2bff 100%);
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 58%, transparent 58% 63%);
+  mask-image: repeating-linear-gradient(180deg, #000 0 58%, transparent 58% 63%);
+  filter: blur(0.4px) drop-shadow(0 0 70px rgba(255, 45, 149, 0.45));
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* перспективная сетка-горизонт — классика synthwave */
+.hero__horizon {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  height: 34%;
+  background:
+    linear-gradient(90deg, rgba(42, 245, 224, 0.42) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(42, 245, 224, 0.38) 1px, transparent 1px);
+  background-size: 68px 44px;
+  transform: perspective(300px) rotateX(64deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(0deg, #000 8%, rgba(0, 0, 0, 0.55) 46%, transparent 92%);
+  mask-image: linear-gradient(0deg, #000 8%, rgba(0, 0, 0, 0.55) 46%, transparent 92%);
+  opacity: 0.75;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* на узких экранах солнце поднимаем выше, чтобы не спорить с титулом */
+@media (max-width: 640px) {
+  .hero__sun {
+    top: 16%;
+    bottom: auto;
+    width: 210px;
+  }
+
+  .hero__horizon { height: 26%; }
+}
+
 .hero__inner {
   position: relative;
+  z-index: 2;
   padding-top: 9rem;
   padding-bottom: clamp(2rem, 5vh, 4rem);
 }
@@ -218,9 +350,14 @@ html.js .cursor { display: block; }
   text-transform: uppercase;
   position: relative;
   user-select: none;
+  text-shadow:
+    0 0 28px rgba(255, 45, 149, 0.32),
+    0 0 80px rgba(122, 43, 255, 0.34);
 }
 
-/* глитч: два цветных двойника + разрыв по клипу, видны только во время вспышки */
+/* глитч: два цветных двойника + разрыв по клипу, видны только во время вспышки.
+   Анимация висит на .is-glitching — иначе после первого проигрывания CSS
+   не перезапустит её, и повторные вспышки были бы пустыми. */
 .hero__title::before,
 .hero__title::after {
   content: attr(data-text);
@@ -230,21 +367,21 @@ html.js .cursor { display: block; }
   pointer-events: none;
 }
 
-.hero__title::before {
+.hero__title.is-glitching::before {
   color: transparent;
   background: transparent;
-  text-shadow: -6px 0 rgba(255, 59, 72, 0.9);
+  text-shadow: -6px 0 rgba(255, 45, 149, 0.95);
   animation: glitch-a 0.32s steps(2, jump-none);
 }
 
-.hero__title::after {
+.hero__title.is-glitching::after {
   color: transparent;
   background: transparent;
-  text-shadow: 6px 0 rgba(60, 220, 255, 0.9);
+  text-shadow: 6px 0 rgba(42, 245, 224, 0.95);
   animation: glitch-b 0.32s steps(2, jump-none);
 }
 
-.hero__title.is-glitching { text-shadow: 0 0 0 currentColor; }
+.hero__title.is-glitching { text-shadow: 0 0 24px rgba(42, 245, 224, 0.55); }
 
 .hero__title.is-glitching::before,
 .hero__title.is-glitching::after { opacity: 1; }
@@ -299,15 +436,24 @@ html.js .cursor { display: block; }
 .hero__fact-cap { display: block; margin-top: 0.4rem; }
 
 /* ============================================================
-   Кислотная бегущая строка
+   Градиентная бегущая строка
    ============================================================ */
+/* обрезаем наклон по краям: повёрнутый блок иначе растягивает страницу
+   по горизонтали и рождает скролл. Паддинги гасят наклон по вертикали. */
+.marquee-band {
+  overflow: hidden;
+  padding-block: 18px;
+  margin-block: -18px;
+}
+
 .marquee {
-  background: var(--acid);
+  background: linear-gradient(90deg, var(--acid), var(--cyan));
   color: var(--acid-ink);
   overflow: hidden;
   padding: 0.85rem 0;
   white-space: nowrap;
   transform: rotate(-1deg) scale(1.02);
+  box-shadow: 0 0 44px rgba(255, 45, 149, 0.3), inset 0 0 0 1px rgba(13, 10, 31, 0.25);
 }
 
 .marquee__track { display: inline-block; animation: marquee 30s linear infinite; }
@@ -349,7 +495,13 @@ html.js .cursor { display: block; }
   text-transform: uppercase;
 }
 
-.section__title .acid { color: var(--acid); }
+.section__title .acid,
+.ok-panel__title .acid {
+  background: linear-gradient(90deg, var(--acid), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 .section__note {
   font-family: var(--mono);
@@ -373,11 +525,11 @@ html.js .cursor { display: block; }
 .card {
   position: relative;
   border-radius: 14px;
-  background: linear-gradient(155deg, rgba(240, 241, 238, 0.09), rgba(240, 241, 238, 0.03) 45%);
-  border: 1px solid rgba(240, 241, 238, 0.14);
+  background: linear-gradient(155deg, rgba(122, 90, 255, 0.16), rgba(42, 245, 224, 0.05) 45%, rgba(255, 45, 149, 0.07));
+  border: 1px solid rgba(245, 240, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(240, 241, 238, 0.18),
-    0 24px 60px rgba(0, 0, 0, 0.35);
+    inset 0 1px 0 rgba(245, 240, 255, 0.18),
+    0 24px 60px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   overflow: hidden;
@@ -387,16 +539,17 @@ html.js .cursor { display: block; }
 }
 
 .card:hover {
-  border-color: rgba(217, 255, 61, 0.45);
+  border-color: rgba(42, 245, 224, 0.55);
   box-shadow:
-    inset 0 1px 0 rgba(240, 241, 238, 0.22),
-    0 32px 70px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(245, 240, 255, 0.22),
+    0 32px 70px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(255, 45, 149, 0.22);
 }
 
 .card__pic {
   aspect-ratio: 16 / 11;
   overflow: hidden;
-  border-bottom: 1px solid rgba(240, 241, 238, 0.1);
+  border-bottom: 1px solid rgba(245, 240, 255, 0.1);
 }
 
 .card__pic img {
@@ -413,7 +566,7 @@ html.js .cursor { display: block; }
 .card__glare {
   position: absolute;
   inset: 0;
-  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(240, 241, 238, 0.14), transparent 42%);
+  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(42, 245, 224, 0.16), transparent 42%);
   opacity: 0;
   transition: opacity 0.4s;
   pointer-events: none;
@@ -572,7 +725,7 @@ html.js .cursor { display: block; }
   gap: clamp(2rem, 5vw, 5rem);
 }
 
-@media (max-width: 860px) { .brief__panel { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .brief__panel { grid-template-columns: minmax(0, 1fr); } }
 
 .brief__lead {
   font-family: var(--mono);
@@ -582,9 +735,13 @@ html.js .cursor { display: block; }
   margin-top: 1.2rem;
 }
 
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem; }
+/* minmax(0, …) — иначе textarea/select с их внутренней шириной распирают
+   сетку и вылезают за экран на телефоне */
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.6rem; }
 
-.field { display: flex; flex-direction: column; gap: 0.5rem; }
+@media (max-width: 560px) { .form { grid-template-columns: minmax(0, 1fr); } }
+
+.field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
 
 .field--wide { grid-column: 1 / -1; }
 
@@ -606,6 +763,8 @@ html.js .cursor { display: block; }
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 0.8rem 0.9rem;
+  width: 100%;
+  min-width: 0;
   transition: border-color 0.3s, background-color 0.5s;
 }
 
@@ -613,7 +772,11 @@ html.js .cursor { display: block; }
 
 .field input:focus,
 .field select:focus,
-.field textarea:focus { outline: none; border-color: var(--acid); }
+.field textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: -2px 0 0 var(--acid), 2px 0 0 var(--cyan), 0 0 22px rgba(42, 245, 224, 0.18);
+}
 
 .form__foot {
   grid-column: 1 / -1;
@@ -630,19 +793,38 @@ html.js .cursor { display: block; }
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: var(--acid);
+  background: linear-gradient(90deg, var(--acid), var(--cyan));
   color: var(--acid-ink);
-  border: 1px solid var(--acid);
+  border: 1px solid transparent;
   padding: 1.05rem 2.4rem;
   border-radius: 3px;
   cursor: pointer;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), filter 0.3s;
 }
 
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(217, 255, 61, 0.22); }
+.btn:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.15) brightness(1.05);
+  box-shadow: 0 14px 34px rgba(255, 45, 149, 0.34), 0 0 26px rgba(42, 245, 224, 0.22);
+}
 .btn:active { transform: translateY(0); }
 
 .form__note { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-faint); max-width: 30ch; }
+
+.form__error {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: #ff6b6b;
+  margin-top: -0.5rem;
+}
+
+.form__error[hidden] { display: none; }
+
+.field.is-invalid input {
+  border-color: #ff6b6b;
+  box-shadow: -2px 0 0 var(--acid), 2px 0 0 #ff6b6b;
+}
 
 .ok-panel { display: none; }
 .ok-panel.is-visible { display: block; animation: fade-up 0.5s var(--ease); }
@@ -660,8 +842,6 @@ html.js .cursor { display: block; }
   text-transform: uppercase;
   line-height: 1.1;
 }
-
-.ok-panel__title .acid { color: var(--acid); }
 
 .ok-panel__rows { margin: 1.6rem 0 1.8rem; border-top: 1px solid var(--line); }
 

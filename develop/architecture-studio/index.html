@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ФОРМА — архитектурное бюро. Здания, интерьеры, город</title>
-  <meta name="description" content="Демо-кейс: архитектурное бюро «ФОРМА». Проекты, услуги, процесс работы, бриф. Смелый дизайн, глитч, стекло.">
-  <meta name="theme-color" content="#17191c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' fill='%2317191c'/%3E%3Crect x='14' y='14' width='24' height='24' fill='%23d9ff3d'/%3E%3C/svg%3E">
+  <title>NEON LAB — архитектурная студия. Здания, интерьеры, город</title>
+  <meta name="description" content="Демо-кейс: архитектурная студия «NEON LAB». Проекты, услуги, процесс работы, бриф. Глитч, стекло, неон.">
+  <meta name="theme-color" content="#0d0a1f">
+  <!-- Относительные пути работают, потому что демо живёт по адресу со слэшем на конце
+       (/develop/architecture-studio/): его отдаёт воркер, см. DEMO_ROUTES в src/worker/index.js. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2d95'/%3E%3Cstop offset='1' stop-color='%232af5e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%230d0a1f'/%3E%3Crect x='15' y='15' width='22' height='22' rx='3' fill='url(%23g)'/%3E%3Crect x='39' y='39' width='10' height='10' rx='2' fill='%232af5e0'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="public/fonts/fonts.css">
   <link rel="stylesheet" href="public/css/main.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -18,8 +20,11 @@
   <div class="cursor cursor--ring" data-cursor-ring aria-hidden="true"></div>
 
   <header class="header">
-    <a class="header__logo" href="#top">Форма</a>
-    <nav class="header__nav" aria-label="Разделы">
+    <a class="header__logo" href="#top">NEON LAB</a>
+    <button class="header__burger" type="button" data-burger aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header__nav" id="site-nav" aria-label="Разделы">
       <a href="#projects">Проекты</a>
       <a href="#studio">Студия</a>
       <a href="#services">Услуги</a>
@@ -32,16 +37,18 @@
 
     <!-- Герой с глитч-титулом -->
     <section class="hero">
+      <div class="hero__sun" aria-hidden="true"></div>
+      <div class="hero__horizon" aria-hidden="true"></div>
       <div class="hero__inner wrap">
-        <p class="hero__label tag tag--acid">Архитектурное бюро · основано в 2014</p>
-        <h1 class="hero__title" data-text="ФОРМА" data-glitch>ФОРМА</h1>
+        <p class="hero__label tag tag--acid">Архитектурная студия · основана в 2018</p>
+        <h1 class="hero__title" data-text="NEON LAB" data-glitch>NEON LAB</h1>
         <div class="hero__sub">
           <p class="hero__desc">// здания, интерьеры и городские объекты — от первого эскиза до авторского надзора. Любим бетон, свет сверху и честные материалы.</p>
           <p class="hero__desc" style="max-width:24ch">// подсказка: наведите курсор на заголовок</p>
         </div>
         <div class="hero__facts">
           <div class="hero__fact" data-reveal>
-            <span class="hero__fact-num">12<sup>лет</sup></span>
+            <span class="hero__fact-num">8<sup>лет</sup></span>
             <span class="hero__fact-cap tag">практики</span>
           </div>
           <div class="hero__fact" data-reveal style="--d:.08s">
@@ -56,11 +63,13 @@
       </div>
     </section>
 
-    <!-- Кислотная бегущая строка -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span class="marquee__text">Форма решает<span class="sep">/</span>свет решает<span class="sep">/</span>материал решает<span class="sep">/</span>мы решаем вместе с вами<span class="sep">/</span></span>
-        <span class="marquee__text">Форма решает<span class="sep">/</span>свет решает<span class="sep">/</span>материал решает<span class="sep">/</span>мы решаем вместе с вами<span class="sep">/</span></span>
+    <!-- Градиентная бегущая строка -->
+    <div class="marquee-band">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__text">Форма решает<span class="sep">/</span>свет решает<span class="sep">/</span>материал решает<span class="sep">/</span>мы решаем вместе с вами<span class="sep">/</span></span>
+          <span class="marquee__text">Форма решает<span class="sep">/</span>свет решает<span class="sep">/</span>материал решает<span class="sep">/</span>мы решаем вместе с вами<span class="sep">/</span></span>
+        </div>
       </div>
     </div>
 
@@ -69,7 +78,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="section__title" data-reveal>Проекты <span class="acid">/</span> выбранное</h2>
-          <p class="section__note" data-reveal style="--d:.1s">// 48 проектов за 12 лет. Здесь — шесть, которые нам самим приятно перечитывать.</p>
+          <p class="section__note" data-reveal style="--d:.1s">// 48 проектов за 8 лет. Здесь — шесть, которые нам самим приятно перечитывать.</p>
         </div>
 
         <div class="projects__grid">
@@ -286,7 +295,7 @@
           <form class="form" data-brief-form novalidate>
             <div class="field">
               <label class="field__label" for="bf-name">Имя</label>
-              <input id="bf-name" name="name" type="text" autocomplete="name" placeholder="Мария" required>
+              <input id="bf-name" name="name" type="text" autocomplete="name" placeholder="Мария" minlength="2" required>
             </div>
             <div class="field">
               <label class="field__label" for="bf-contact">Телефон или e-mail</label>
@@ -303,18 +312,19 @@
             </div>
             <div class="field field--wide">
               <label class="field__label" for="bf-about">Пара слов о задаче</label>
-              <textarea id="bf-about" name="about" placeholder="Участок 12 соток под Псковом, хотим дом 180 м² и мастерскую…" required></textarea>
+              <textarea id="bf-about" name="about" placeholder="Участок 12 соток под Псковом, хотим дом 180 м² и мастерскую…" minlength="12" required></textarea>
             </div>
             <div class="form__foot">
               <button class="btn" type="submit">Отправить бриф</button>
               <span class="form__note">// демо: форма никуда не отправляется.</span>
             </div>
+            <p class="form__error" data-contact-error role="alert" hidden></p>
           </form>
 
           <div class="ok-panel" data-ok-panel aria-live="polite">
             <h3 class="ok-panel__title">Бриф составлен. <span class="acid">Вживую он бы упал нам на почту</span></h3>
             <dl class="ok-panel__rows" data-ok-rows></dl>
-            <p class="ok-panel__note">// «ФОРМА» — вымышленное бюро из демо-кейса: данные остались в вашем браузере, ничего не отправлялось.</p>
+            <p class="ok-panel__note">// NEON LAB — вымышленное бюро из демо-кейса: данные остались в вашем браузере, ничего не отправлялось.</p>
             <button class="ok-panel__again" type="button" data-ok-again>← Заполнить ещё раз</button>
           </div>
         </div>
@@ -326,11 +336,11 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer__row">
-        <span class="footer__brand">Форма</span>
-        <span class="tag">архитектурное бюро · вымышленный кейс · 2014—2026</span>
+        <span class="footer__brand">NEON LAB</span>
+        <span class="tag">архитектурная студия · вымышленный кейс · 2018—2026</span>
       </div>
       <p class="footer__legal">
-        Демо-кейс №03 для витрины студии Admatic: бюро, проекты, цифры и заявки — вымышлены,
+        Демо-кейс №03 для витрины студии Admatic: студия, проекты, цифры и заявки — вымышлены,
         форма работает только на стороне браузера. Фотографии — свободные кадры
         <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (лицензия Unsplash),
         использованы как иллюстрации и не связаны с реальными объектами бюро.

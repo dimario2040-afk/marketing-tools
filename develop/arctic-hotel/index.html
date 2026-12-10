@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>69° — бутик-отель в Териберке. Дорога заканчивается здесь</title>
-  <meta name="description" content="Демо-кейс: бутик-отель на берегу Северного Ледовитого океана. Номера, маршруты, полярный день и ночь, бронирование.">
-  <meta name="theme-color" content="#14161a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314161a'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' fill='%23f4efe6' text-anchor='middle'%3E69%3C/text%3E%3C/svg%3E">
+  <title>БЕРЕГ — морской глампинг на Кольском. Дорога заканчивается здесь</title>
+  <meta name="description" content="Демо-кейс: морской глампинг на берегу Баренцева моря. Юрт-кемп, маршруты, северное сияние, бронирование.">
+  <meta name="theme-color" content="#1a1a1a">
+  <!-- Относительные пути работают, потому что демо живёт по адресу со слэшем на конце
+       (/develop/arctic-hotel/): его отдаёт воркер, см. DEMO_ROUTES в src/worker/index.js. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff8f0' stroke='%23d9643a' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' fill='%231a1a1a' text-anchor='middle'%3EБ%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="public/img/aurora-4.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="public/fonts/fonts.css">
   <link rel="stylesheet" href="public/css/main.css">
@@ -15,8 +17,11 @@
 <body>
 
   <header class="header">
-    <a class="header__logo" href="#top" aria-label="69° — на главную">69°</a>
-    <nav class="header__nav" aria-label="Разделы">
+    <a class="header__logo" href="#top" aria-label="БЕРЕГ — на главную">БЕРЕГ</a>
+    <button class="header__burger" type="button" data-burger aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header__nav" id="site-nav" aria-label="Разделы">
       <a href="#routes">Маршруты</a>
       <a href="#rooms">Номера</a>
       <a href="#seasons">Сезоны</a>
@@ -31,12 +36,13 @@
     <section class="hero">
       <div class="hero__bg">
         <img src="public/img/aurora-4.jpg" alt="Северное сияние над зимним океаном" fetchpriority="high">
+        <div class="hero__aurora" aria-hidden="true"></div>
       </div>
       <div class="hero__inner wrap">
-        <p class="hero__kicker label">Бутик-отель · Териберка · 69° с.ш.</p>
-        <h1 class="hero__title">Дорога заканчивается здесь. <em>Начинается&nbsp;Арктика</em></h1>
+        <p class="hero__kicker label">Морской глампинг · Кольский · Баренцево море</p>
+        <h1 class="hero__title">Дорога заканчивается здесь. <em>Начинается&nbsp;Тишина</em></h1>
         <div class="hero__foot">
-          <p class="hero__geo">Двенадцать номеров на берегу Северного Ледовитого океана. Сияние — прямо из окна, без «вышки с матросами» и очередей.</p>
+          <p class="hero__geo">Двенадцать юрт на берегу Баренцева моря. Сияние — прямо с террасы, без «вышки с матросами» и очередей.</p>
           <a class="hero__scroll" href="#facts">Листайте вниз</a>
         </div>
       </div>
@@ -126,7 +132,7 @@
         </div>
 
         <!-- фото, следующее за курсором -->
-        <div class="routes__photo" aria-hidden="true"><img src="" alt=""></div>
+        <div class="routes__photo" aria-hidden="true"><img alt="" decoding="async"></div>
       </div>
     </section>
 
@@ -285,11 +291,11 @@
           <form class="form" data-booking-form novalidate>
             <div class="field">
               <label class="field__label" for="bk-name">Имя</label>
-              <input id="bk-name" name="name" type="text" autocomplete="name" placeholder="Анна" required>
+              <input id="bk-name" name="name" type="text" autocomplete="name" placeholder="Анна" minlength="2" required>
             </div>
             <div class="field">
               <label class="field__label" for="bk-phone">Телефон</label>
-              <input id="bk-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+              <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[\d\s+\(\)\-]{10,20}" title="Телефон: цифры, пробелы, +, скобки и дефис" required>
             </div>
             <div class="field">
               <label class="field__label" for="bk-in">Заезд</label>
@@ -311,12 +317,13 @@
               <button class="btn" type="submit">Отправить заявку</button>
               <span class="form__note">Это демо: заявка никуда не отправляется.</span>
             </div>
+            <p class="form__error" data-date-error role="alert" hidden></p>
           </form>
 
           <div class="ok-panel" data-ok-panel aria-live="polite">
             <h3 class="ok-panel__title">Заявка составлена. <em>Вживую она бы улетела нам на почту</em></h3>
             <dl class="ok-panel__rows" data-ok-rows></dl>
-            <p class="ok-panel__note">«69°» — вымышленный отель из демо-кейса: форма ничего никуда не отправляет, данные остались в вашем браузере.</p>
+            <p class="ok-panel__note">«БЕРЕГ» — вымышленный отель из демо-кейса: форма ничего никуда не отправляет, данные остались в вашем браузере.</p>
             <button class="ok-panel__again" type="button" data-ok-again>← Заполнить ещё раз</button>
           </div>
         </div>
@@ -328,15 +335,15 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer__row">
-        <span class="footer__brand">69°</span>
-        <span class="label">Териберка · Мурманская область · вымышленный отель</span>
+        <span class="footer__brand">БЕРЕГ</span>
+        <span class="label">Кольский полуостров · вымышленный глампинг</span>
       </div>
       <p class="footer__legal">
-        Демо-кейс №02 для витрины студии Admatic: отель, цены, факты и заявки — вымышлены,
+        Демо-кейс №02 для витрины студии Admatic: глампинг, цены, факты и заявки — вымышлены,
         форма работает только на стороне браузера. Фотографии — свободные кадры
         <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (лицензия Unsplash),
-        использованы как иллюстрации и сняты не в Териберке. География маршрутов
-        (Мурманск, 130 км, океан) — настоящая.
+        использованы как иллюстрации и сняты не в этом месте. География маршрутов
+        (Мурманск, 130 км, море) — настоящая.
       </p>
     </div>
   </footer>

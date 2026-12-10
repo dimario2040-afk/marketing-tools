@@ -41,5 +41,5 @@ http.createServer((req, res) => {
     res.end(buf);
   });
 }).listen(PORT, () => {
-  console.log('ФОРМА demo → http://localhost:' + PORT);
+  console.log('NEON LAB demo → http://localhost:' + PORT);
 });

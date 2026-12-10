@@ -1,0 +1,10 @@
+{
+  "name": "animal-shelter-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демо-кейс 10: «ТИХИЙ ДВОР» — приют, контактный зоопарк и чайная в Подмосковье. Статика: HTML + CSS + vanilla JS, без сборки.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

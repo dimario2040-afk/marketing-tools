@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЗДОРОВО ЖИТЬ — еда, движение и привычки без культа тела</title>
+  <meta name="description" content="Личный опыт о белке, ЖБУ, движении и привычках: калькулятор калорий, разбор еды, приложения для подсчёта, недельное среднее и трекер привычек. Без культа тела и медицинских обещаний.">
+  <meta name="theme-color" content="#F3F1E8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312140F'/%3E%3Cpath d='M32 10v44M10 32h44M17 17l30 30M47 17L17 47' stroke='%23D9FF43' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="public/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="public/fonts/JetBrainsMono-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="public/fonts/fonts.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="top" id="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="#top" aria-label="Здорово жить — на главную">
+        <span class="brand__mark" aria-hidden="true">✳</span>
+        <span class="brand__text">
+          <strong>ЗДОРОВО ЖИТЬ</strong>
+          <small>еда · движение · привычки</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#start">Старт</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#food">Еда</a>
+        <a href="#apps">Приложения</a>
+        <a href="#movement">Движение</a>
+        <a href="#habits">Привычки</a>
+        <a class="nav__cta" href="#calculator">Посчитать <span>→</span></a>
+      </nav>
+
+      <a class="btn btn--lime btn--header" href="#calculator">Посчитать <span class="btn__arrow">→</span></a>
+
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-scrim" id="navScrim" hidden></div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__mark">07</span> демо-кейс · личный опыт</p>
+          <h1 class="hero__title" id="hero-title">Есть. Двигаться. Спать.<br><mark>Без культа тела.</mark></h1>
+          <p class="hero__lead">
+            Я не врач и не тренер. Два года собирал рутину по кусочкам: белок, ЖБУ, шаги,
+            оливковое масло перед сном и приложение, которое считает всё за меня.
+            Здесь — то, что реально работает, и грабли, на которые я наступал.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--ink" href="#calculator">Посчитать свои нормы <span class="btn__arrow">→</span></a>
+            <a class="btn btn--line" href="#start">С чего начать <span class="btn__arrow">→</span></a>
+          </div>
+          <p class="hero__note">Не медицинская рекомендация. Просто личный опыт.</p>
+        </div>
+
+        <aside class="label-card reveal" aria-label="Средние показатели за неделю: пример">
+          <div class="label-card__head">
+            <span>ДНЕВНИК</span>
+            <span>СРЕДНЕЕ / НЕДЕЛЯ</span>
+          </div>
+          <div class="label-card__rows">
+            <div><span>Белок</span><b>1.7</b><small>г/кг</small></div>
+            <div><span>Жиры</span><b>0.9</b><small>г/кг</small></div>
+            <div><span>Углеводы</span><b>3.4</b><small>г/кг</small></div>
+            <div><span>Сон</span><b>7:24</b><small>часов</small></div>
+            <div><span>Шаги</span><b>8 214</b><small>в день</small></div>
+            <div><span>Вес</span><b>+0.1</b><small>кг / нед</small></div>
+          </div>
+          <div class="label-card__barcode" aria-hidden="true"></div>
+          <div class="label-card__foot">
+            <span>НЕ МЕДИЦИНСКАЯ РЕКОМЕНДАЦИЯ</span>
+            <span>ДЕМО</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>БЕЛОК · ЖИРЫ · УГЛЕВОДЫ · СОН · ШАГИ · ОЛИВКОВОЕ МАСЛО · БЕЗ ЧУВСТВА ВИНЫ ·</span>
+          <span>БЕЛОК · ЖИРЫ · УГЛЕВОДЫ · СОН · ШАГИ · ОЛИВКОВОЕ МАСЛО · БЕЗ ЧУВСТВА ВИНЫ ·</span>
+          <span>БЕЛОК · ЖИРЫ · УГЛЕВОДЫ · СОН · ШАГИ · ОЛИВКОВОЕ МАСЛО · БЕЗ ЧУВСТВА ВИНЫ ·</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">01</span>
+          <div>
+            <p class="kicker">с чего начать</p>
+            <h2 class="h2" id="start-title">Три вещи, которые решают 80%</h2>
+            <p class="lead">
+              Не про идеальное тело. Про энергию, которая остаётся на жизнь.
+              Всё остальное — детали, которые можно докручивать годами.
+            </p>
+          </div>
+        </header>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Считай, а не угадывай</h3>
+            <p>
+              Ощущения врут. Организм не просит лишний белок, если вы не знаете норму.
+              Приложение убирает рутину — остаётся немного мозгов и дисциплина.
+            </p>
+            <blockquote>«Одними ощущениями эти знания не добыть».</blockquote>
+          </article>
+          <article class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Собери белок</h3>
+            <p>
+              1.6–2.0 г/кг веса. Это 95% усилий по питанию: если не добрать 30–50 г,
+              профицит просто не начнётся, даже если калорий формально хватает.
+            </p>
+            <blockquote>«Белок — самая скучная и самая рабочая часть».</blockquote>
+          </article>
+          <article class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Двигайся и спи</h3>
+            <p>
+              Две силовые в неделю, 7–8 тысяч шагов, 7–9 часов сна.
+              Без героизма, без ежедневного подвига и без культа тела.
+            </p>
+            <blockquote>«Прогресс — это повторяемость, а не рекорд».</blockquote>
+          </article>
+        </div>
+
+        <p class="start__note reveal">
+          Если запомнить только одну мысль: <strong>рутину должна делать система, а не сила воли.</strong>
+          Приложение, чек-лист, калькулятор — что угодно, что снимает ежедневное решение.
+        </p>
+      </div>
+    </section>
+
+    <section class="diary" aria-labelledby="diary-title">
+      <div class="wrap diary__grid">
+        <div>
+          <p class="kicker kicker--light">из заметок</p>
+          <h2 class="h2 h2--light" id="diary-title">Ощущения<br>не работают</h2>
+          <p class="diary__lead">
+            Фрагменты личного дневника. Без имён, без мотивации и без обещаний.
+            Только то, что осталось после двух лет наблюдений.
+          </p>
+        </div>
+        <div class="diary__quotes">
+          <blockquote>
+            <span>«</span>Приложение берёт рутину на себя. Остаётся немного мозгов и дисциплина.
+          </blockquote>
+          <blockquote>
+            <span>«</span>Организм не хочет лишний приём пищи. Если не знать норму, профицит пролетает мимо.
+          </blockquote>
+          <blockquote>
+            <span>«</span>Смотреть среднее по неделе, а не результат в воскресенье. В воскресенье — вода, по средней — прогресс.
+          </blockquote>
+          <p class="diary__note">Личный опыт. Имена и детали изменены. Это не медицинская рекомендация.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calculator" id="calculator" aria-labelledby="calc-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">02</span>
+          <div>
+            <p class="kicker">калькулятор</p>
+            <h2 class="h2" id="calc-title">Сколько тебе нужно?</h2>
+            <p class="lead">
+              Ориентир по калориям и БЖУ. Не истина в последней инстанции и не медицинская
+              рекомендация: цифры стоит проверять на себе две-три недели.
+            </p>
+          </div>
+        </header>
+
+        <div class="calc">
+          <form class="calc__form" id="calcForm" novalidate>
+            <fieldset class="fieldset">
+              <legend>Пол <span>(для формулы)</span></legend>
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="sex" value="female" checked><span>Ж</span></label>
+                <label class="radio"><input type="radio" name="sex" value="male"><span>М</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Возраст, лет</span>
+                <input id="calcAge" type="number" min="14" max="90" value="30" required>
+              </label>
+              <label class="field">
+                <span>Рост, см</span>
+                <input id="calcHeight" type="number" min="120" max="220" value="170" required>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Вес, кг</span>
+                <input id="calcWeight" type="number" min="35" max="200" step="0.1" value="65" required>
+              </label>
+              <label class="field">
+                <span>Активность</span>
+                <select id="calcActivity">
+                  <option value="1.2">Сидячая, мало движения</option>
+                  <option value="1.375" selected>Лёгкая, 1–2 тренировки</option>
+                  <option value="1.55">Средняя, 3–4 тренировки</option>
+                  <option value="1.725">Высокая, 5+ тренировок</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Цель</span>
+              <select id="calcGoal">
+                <option value="maintain" selected>Держать вес</option>
+                <option value="lose">Снижать</option>
+                <option value="gain">Набирать</option>
+              </select>
+            </label>
+
+            <button class="btn btn--lime btn--wide" type="submit">Рассчитать <span class="btn__arrow">→</span></button>
+            <p class="calc__error" id="calcError" role="alert"></p>
+            <p class="calc__hint">Формула Mifflin–St Jeor. Белок 1.8 г/кг, жиры 0.9 г/кг, углеводы — остаток.</p>
+          </form>
+
+          <div class="calc__result reveal" id="calcResult" aria-live="polite">
+            <div class="result__head">
+              <span>ТВОЙ ДЕНЬ</span>
+              <span>ОРИЕНТИР</span>
+            </div>
+            <div class="result__kcal">
+              <b id="outKcal">—</b>
+              <span>ккал / день</span>
+            </div>
+            <div class="macro-bars">
+              <div class="macro-bar">
+                <div class="macro-bar__top"><span>Белок</span><b id="outProtein">— г</b></div>
+                <div class="macro-bar__track"><span id="barProtein"></span></div>
+              </div>
+              <div class="macro-bar">
+                <div class="macro-bar__top"><span>Жиры</span><b id="outFat">— г</b></div>
+                <div class="macro-bar__track"><span id="barFat"></span></div>
+              </div>
+              <div class="macro-bar">
+                <div class="macro-bar__top"><span>Углеводы</span><b id="outCarbs">— г</b></div>
+                <div class="macro-bar__track"><span id="barCarbs"></span></div>
+              </div>
+            </div>
+            <p class="result__note" id="outNote">Заполните поля и нажмите «Рассчитать».</p>
+            <div class="result__foot">
+              <span>НЕ МЕДИЦИНСКАЯ РЕКОМЕНДАЦИЯ</span>
+              <span>Mifflin–St Jeor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section food" id="food" aria-labelledby="food-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">03</span>
+          <div>
+            <p class="kicker">еда</p>
+            <h2 class="h2" id="food-title">Белок, жиры, углеводы — без магии</h2>
+            <p class="lead">
+              Три макроса, три роли. Не «плохие» и «хорошие», а топливо и стройматериал.
+              Всё, что дальше, — про то, как набрать их без ежедневного подвига.
+            </p>
+          </div>
+        </header>
+
+        <div class="macros">
+          <article class="macro-card macro-card--protein reveal">
+            <div class="macro-card__tag">01 · белок</div>
+            <h3>Стройматериал</h3>
+            <p>Мышцы, сытость, восстановление. Самая скучная и самая рабочая часть рациона.</p>
+            <dl>
+              <div><dt>Сколько</dt><dd>1.6–2.0 г/кг</dd></div>
+              <div><dt>Откуда</dt><dd>курица, рыба, творог, яйца, чечевица, тофу</dd></div>
+              <div><dt>Костыль</dt><dd>30–50 г дополнительного белка, если не добрали</dd></div>
+            </dl>
+          </article>
+
+          <article class="macro-card macro-card--fat reveal">
+            <div class="macro-card__tag">02 · жиры</div>
+            <h3>Гормоны и сытость</h3>
+            <p>Не бояться. Жиры нужны для гормонов, витаминов и нормального ощущения еды.</p>
+            <dl>
+              <div><dt>Сколько</dt><dd>0.8–1.0 г/кг</dd></div>
+              <div><dt>Откуда</dt><dd>оливковое масло, орехи, авокадо, жирная рыба</dd></div>
+              <div><dt>Ритуал</dt><dd>2 ч.л. оливкового масла перед сном ≈ 5 г жиров</dd></div>
+            </dl>
+          </article>
+
+          <article class="macro-card macro-card--carbs reveal">
+            <div class="macro-card__tag">03 · углеводы</div>
+            <h3>Топливо</h3>
+            <p>Остаток калорий. Не враг, если рядом есть белок, клетчатка и движение.</p>
+            <dl>
+              <div><dt>Сколько</dt><dd>остаток; 3–5 г/кг при активности</dd></div>
+              <div><dt>Откуда</dt><dd>овсянка, рис, картофель, хлеб, фрукты, овощи</dd></div>
+              <div><dt>Клетчатка</dt><dd>25–30 г в день</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="food__bottom">
+          <figure class="plate reveal">
+            <svg viewBox="0 0 360 300" role="img" aria-label="Тарелка: половина овощей, четверть белка, четверть углеводов">
+              <circle cx="160" cy="150" r="112" fill="#FBF9F0" stroke="#12140F" stroke-width="2"/>
+              <path d="M160 38 A112 112 0 0 0 160 262 Z" fill="#D9FF43"/>
+              <path d="M160 38 A112 112 0 0 1 272 150 L160 150 Z" fill="#FF5B3D"/>
+              <path d="M272 150 A112 112 0 0 1 160 262 L160 150 Z" fill="#F2C94C"/>
+              <circle cx="160" cy="150" r="112" fill="none" stroke="#12140F" stroke-width="2"/>
+              <text x="160" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#12140F">ТАРЕЛКА</text>
+              <text x="160" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#12140F">без фанатизма</text>
+              <g font-family="JetBrains Mono, monospace" font-size="9" fill="#12140F">
+                <text x="30" y="140" text-anchor="end">овощи</text>
+                <text x="30" y="153" text-anchor="end">1/2</text>
+                <path d="M38 136 h12" stroke="#12140F"/>
+                <text x="290" y="100">белок</text>
+                <text x="290" y="113">1/4</text>
+                <path d="M282 96 h-16" stroke="#12140F"/>
+                <text x="290" y="212">углеводы</text>
+                <text x="290" y="225">1/4</text>
+                <path d="M282 208 h-16" stroke="#12140F"/>
+              </g>
+            </svg>
+            <figcaption>Половина овощей, четверть белка, четверть углеводов. Жиры — сверху, по вкусу.</figcaption>
+          </figure>
+
+          <div class="protein-table reveal">
+            <h3>Белок на 100 г</h3>
+            <table>
+              <thead><tr><th>Продукт</th><th>Белок</th><th>Ккал</th></tr></thead>
+              <tbody>
+                <tr><td>Куриная грудка</td><td>31 г</td><td>165</td></tr>
+                <tr><td>Тунец</td><td>23 г</td><td>130</td></tr>
+                <tr><td>Творог 5%</td><td>18 г</td><td>121</td></tr>
+                <tr><td>Яйца</td><td>13 г</td><td>143</td></tr>
+                <tr><td>Чечевица (варёная)</td><td>9 г</td><td>116</td></tr>
+                <tr><td>Тофу</td><td>8 г</td><td>76</td></tr>
+              </tbody>
+            </table>
+            <p class="protein-table__note">Белок — не только курица. Растительный тоже считается.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--lime reveal">
+          <span class="callout__label">важно</span>
+          <p>
+            Если не знать норму, профицит пролетает мимо. Организм не хочет лишний приём пищи —
+            его нужно запланировать. Дополнительные 30–50 г белка часто решают всё.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section apps" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <header class="section__head section__head--light">
+          <span class="section__num">04</span>
+          <div>
+            <p class="kicker kicker--light">приложения</p>
+            <h2 class="h2 h2--light" id="apps-title">Рутину отдай приложению</h2>
+            <p class="lead lead--light">
+              Считать в голове — плохая идея. Трекер не делает вас дисциплинированным,
+              но убирает ежедневную возню: база, штрихкод, дневник, среднее по неделе.
+            </p>
+          </div>
+        </header>
+
+        <blockquote class="apps__quote reveal">
+          <span>«</span>Не будь приложения, я бы не получил и 30% профита. Оно берёт рутину на себя.
+        </blockquote>
+
+        <div class="apps__grid">
+          <article class="app-card reveal">
+            <div class="app-card__top"><span class="app-card__mark">MFP</span><span class="app-card__badge">база</span></div>
+            <h3>MyFitnessPal</h3>
+            <p>Огромная база и штрихкоды. Интерфейс тяжеловат, но рутину закрывает.</p>
+            <div class="app-card__meta">iOS · Android · бесплатно / Premium</div>
+            <button class="app-card__link" type="button" data-app="MyFitnessPal">Ссылка скоро <span>→</span></button>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-card__top"><span class="app-card__mark">YZ</span><span class="app-card__badge">скорость</span></div>
+            <h3>Yazio</h3>
+            <p>Быстрый ввод и готовые блюда. Приятный дневник, легко вести каждый день.</p>
+            <div class="app-card__meta">iOS · Android · бесплатно / Premium</div>
+            <button class="app-card__link" type="button" data-app="Yazio">Ссылка скоро <span>→</span></button>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-card__top"><span class="app-card__mark">FS</span><span class="app-card__badge">бесплатно</span></div>
+            <h3>FatSecret</h3>
+            <p>Простой бесплатный трекер. Хорошая база, минимум лишнего и рекламы.</p>
+            <div class="app-card__meta">iOS · Android · бесплатно</div>
+            <button class="app-card__link" type="button" data-app="FatSecret">Ссылка скоро <span>→</span></button>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-card__top"><span class="app-card__mark">CR</span><span class="app-card__badge">точность</span></div>
+            <h3>Cronometer</h3>
+            <p>Самый точный по микронутриентам. Для тех, кому мало калорий и БЖУ.</p>
+            <div class="app-card__meta">iOS · Android · web · бесплатно / Gold</div>
+            <button class="app-card__link" type="button" data-app="Cronometer">Ссылка скоро <span>→</span></button>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-card__top"><span class="app-card__mark">LS</span><span class="app-card__badge">вид</span></div>
+            <h3>Lifesum</h3>
+            <p>Красивый и с привычками. База меньше, зато приятно открывать каждый день.</p>
+            <div class="app-card__meta">iOS · Android · бесплатно / Premium</div>
+            <button class="app-card__link" type="button" data-app="Lifesum">Ссылка скоро <span>→</span></button>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-card__top"><span class="app-card__mark">LI</span><span class="app-card__badge">дефицит</span></div>
+            <h3>Lose It!</h3>
+            <p>Понятный дефицит калорий и простой старт. Хорош, если не хочется разбираться.</p>
+            <div class="app-card__meta">iOS · Android · бесплатно / Premium</div>
+            <button class="app-card__link" type="button" data-app="Lose It!">Ссылка скоро <span>→</span></button>
+          </article>
+        </div>
+        <p class="apps__note">
+          Не спонсоры. Ссылки пока не работают — это демо. Названия и товарные знаки
+          принадлежат их владельцам.
+        </p>
+      </div>
+    </section>
+
+    <section class="section movement" id="movement" aria-labelledby="movement-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">05</span>
+          <div>
+            <p class="kicker">движение</p>
+            <h2 class="h2" id="movement-title">Не спорт, а движение</h2>
+            <p class="lead">
+              Не обязательно становиться атлетом. Достаточно не сидеть сутками и два раза
+              в неделю давать мышцам нагрузку. Всё остальное — бонус.
+            </p>
+          </div>
+        </header>
+
+        <div class="stats">
+          <div class="stat reveal"><b>2</b><span>силовые в неделю</span></div>
+          <div class="stat reveal"><b>7–8k</b><span>шагов в день</span></div>
+          <div class="stat reveal"><b>150</b><span>минут zone 2</span></div>
+          <div class="stat reveal"><b>7–9</b><span>часов сна</span></div>
+        </div>
+
+        <div class="week-plan">
+          <div class="day reveal"><span>Пн</span><b>Силовая A</b><small>присед · жим · тяга</small></div>
+          <div class="day reveal"><span>Вт</span><b>Прогулка</b><small>zone 2 · 30–40 мин</small></div>
+          <div class="day reveal"><span>Ср</span><b>Мобилити</b><small>отдых · растяжка</small></div>
+          <div class="day reveal"><span>Чт</span><b>Силовая B</b><small>выпад · тяга · жим</small></div>
+          <div class="day reveal"><span>Пт</span><b>Прогулка</b><small>шаги · свежий воздух</small></div>
+          <div class="day reveal"><span>Сб</span><b>Долгая</b><small>прогулка · 60–90 мин</small></div>
+          <div class="day reveal"><span>Вс</span><b>Отдых</b><small>сон · еда · жизнь</small></div>
+        </div>
+
+        <div class="movement__grid">
+          <article class="movement__card reveal">
+            <h3>Как начать</h3>
+            <ol>
+              <li>Одна тренировка. Три упражнения. Два подхода.</li>
+              <li>Оставляй 2–3 повторения в запасе — не до отказа.</li>
+              <li>Когда легко: +1 повтор или +2.5 кг. Не больше.</li>
+            </ol>
+          </article>
+          <article class="movement__card reveal">
+            <h3>Что не делать</h3>
+            <ul>
+              <li>Не начинать с семи тренировок в неделю.</li>
+              <li>Не сравнивать себя с чужими формами.</li>
+              <li>Не тренироваться вместо сна и еды.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section habits" id="habits" aria-labelledby="habits-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">06</span>
+          <div>
+            <p class="kicker">привычки</p>
+            <h2 class="h2" id="habits-title">Что не делать</h2>
+            <p class="lead">
+              Не морализируем. Просто напоминаем, что ломает сон, аппетит и восстановление.
+              Сокращать — не значит запрещать.
+            </p>
+          </div>
+        </header>
+
+        <div class="habit-cards">
+          <article class="habit-card reveal"><span class="habit-card__num">01</span><h3>Алкоголь</h3><p>Ломает сон и контроль аппетита. Не запрет, а осознанный выбор: реже и меньше.</p></article>
+          <article class="habit-card reveal"><span class="habit-card__num">02</span><h3>Курение и вейп</h3><p>Это не привычка, а зависимость. Бросать — с помощью врача или проверенных программ, не на силе воли.</p></article>
+          <article class="habit-card reveal"><span class="habit-card__num">03</span><h3>Недосып</h3><p>Меньше 7 часов — больше голода и меньше силы воли. Сон важнее ещё одной тренировки.</p></article>
+          <article class="habit-card reveal"><span class="habit-card__num">04</span><h3>Экраны и кофеин</h3><p>Кофеин — за 8–10 часов до сна. Экран — за час. Не идеально, но лучше, чем никак.</p></article>
+        </div>
+
+        <div class="tracker reveal">
+          <div class="tracker__head">
+            <div>
+              <h3>Неделя без</h3>
+              <p>Отмечай, что получилось. Без чувства вины и без идеальных недель.</p>
+            </div>
+            <div class="tracker__score">
+              <b id="habitProgress">0 / 28</b>
+              <span>выполнено</span>
+            </div>
+          </div>
+          <div class="tracker__grid" id="habitTracker" aria-label="Трекер привычек на неделю"></div>
+          <div class="tracker__foot">
+            <div class="tracker__bar"><span id="habitBar"></span></div>
+            <button class="btn btn--line btn--small" type="button" id="habitReset">Сбросить</button>
+          </div>
+          <p class="tracker__note">Сохраняется только в вашем браузере. Это демо, не медицинский дневник.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section week" id="week" aria-labelledby="week-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">07</span>
+          <div>
+            <p class="kicker">неделя</p>
+            <h2 class="h2" id="week-title">Среднее важнее воскресенья</h2>
+            <p class="lead">
+              Вес в конкретный день — это вода, соль, туалет и вчерашняя еда.
+              Смотреть на среднее по неделе честнее, чем на одно взвешивание.
+            </p>
+          </div>
+        </header>
+
+        <div class="week__grid">
+          <figure class="chart reveal">
+            <svg viewBox="0 0 640 300" role="img" aria-label="График: среднее по неделе растёт на 0.1 кг, воскресные взвешивания скачут">
+              <rect width="640" height="300" fill="#FBF9F0"/>
+              <g stroke="#D9D6C8" stroke-width="1">
+                <path d="M50 40 H610 M50 100 H610 M50 160 H610 M50 220 H610 M50 280 H610"/>
+                <path d="M50 40 V280 M162 40 V280 M274 40 V280 M386 40 V280 M498 40 V280 M610 40 V280"/>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6B6F63">
+                <text x="12" y="44">71.2</text>
+                <text x="12" y="104">71.0</text>
+                <text x="12" y="164">70.8</text>
+                <text x="12" y="224">70.6</text>
+                <text x="12" y="284">70.4</text>
+                <text x="52" y="296">1</text>
+                <text x="164" y="296">2</text>
+                <text x="276" y="296">3</text>
+                <text x="388" y="296">4</text>
+                <text x="500" y="296">5</text>
+                <text x="606" y="296">6</text>
+              </g>
+              <polyline points="50,240 162,210 274,250 386,160 498,230 610,120" fill="none" stroke="#FF5B3D" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <polyline points="50,250 162,235 274,220 386,205 498,190 610,175" fill="none" stroke="#12140F" stroke-width="3"/>
+              <g fill="#FF5B3D">
+                <circle cx="50" cy="240" r="4"/><circle cx="162" cy="210" r="4"/><circle cx="274" cy="250" r="4"/><circle cx="386" cy="160" r="4"/><circle cx="498" cy="230" r="4"/><circle cx="610" cy="120" r="4"/>
+              </g>
+              <g fill="#12140F">
+                <circle cx="50" cy="250" r="4"/><circle cx="162" cy="235" r="4"/><circle cx="274" cy="220" r="4"/><circle cx="386" cy="205" r="4"/><circle cx="498" cy="190" r="4"/><circle cx="610" cy="175" r="4"/>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="10" fill="#12140F">
+                <rect x="60" y="18" width="12" height="3" fill="#12140F"/>
+                <text x="78" y="24">среднее по неделе</text>
+                <rect x="230" y="18" width="12" height="3" fill="#FF5B3D"/>
+                <text x="248" y="24">воскресенье</text>
+              </g>
+            </svg>
+            <figcaption>Пример данных. Не твои цифры и не прогноз.</figcaption>
+          </figure>
+
+          <div class="week-table reveal">
+            <table>
+              <thead><tr><th>Неделя</th><th>Среднее</th><th>Δ</th><th>План</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>70.2</td><td>—</td><td>0.2–0.4</td></tr>
+                <tr><td>2</td><td>70.3</td><td>+0.1</td><td>0.2–0.4</td></tr>
+                <tr><td>3</td><td>70.4</td><td>+0.1</td><td>0.2–0.4</td></tr>
+                <tr><td>4</td><td>70.5</td><td>+0.1</td><td>0.2–0.4</td></tr>
+                <tr><td>5</td><td>70.6</td><td>+0.1</td><td>0.2–0.4</td></tr>
+                <tr><td>6</td><td>70.7</td><td>+0.1</td><td>0.2–0.4</td></tr>
+              </tbody>
+            </table>
+            <p class="week-table__note">
+              Воскресенье-к-воскресенью дало бы +0.8. Среднее — +0.1.
+              Смотри на среднее: жир так быстро не растёт, а вода — запросто.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout--ink reveal">
+          <span class="callout__label">вывод</span>
+          <p>
+            План 0.2–0.4 кг в неделю. Если среднее стоит на месте две-три недели —
+            меняй не всё сразу, а одну переменную: калории, шаги или сон.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <header class="section__head">
+          <span class="section__num">08</span>
+          <div>
+            <p class="kicker">вопросы</p>
+            <h2 class="h2" id="faq-title">Коротко<br>о важном</h2>
+          </div>
+        </header>
+
+        <div class="faq__list">
+          <details><summary>Это медицинская рекомендация?</summary><p>Нет. Это личный опыт и калькулятор-ориентир. При заболеваниях, беременности, расстройствах пищевого поведения и приёме лекарств — сначала к врачу.</p></details>
+          <details><summary>Нужно ли считать всю жизнь?</summary><p>Не обязательно. Считают на этапе обучения и настройки, потом можно жить по привычкам и возвращаться к трекеру на пару недель, когда что-то меняется.</p></details>
+          <details><summary>А если я не люблю готовить?</summary><p>Белок не требует ресторана: творог, яйца, консервированный тунец, курица из магазина, бобовые, тофу. Приложение поможет понять, чего не хватает, а не заставит полюбить готовку.</p></details>
+          <details><summary>Почему ссылки на приложения не работают?</summary><p>Это демо-витрина. Кнопки показывают, куда будут вести ссылки, но специально оставлены заглушками. Названия приложений принадлежат их владельцам, мы не спонсоры.</p></details>
+          <details><summary>Почему без имён?</summary><p>Текст вдохновлён личной перепиской, но имена, даты и детали изменены. Здесь важен опыт, а не кто именно его рассказал.</p></details>
+          <details><summary>Обязателен ли спортзал?</summary><p>Нет. Две силовые можно делать дома с телом и резинкой, а шаги и прогулки дают больше, чем кажется. Главное — повторяемость.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta__inner">
+        <div>
+          <p class="kicker">начни с одной недели</p>
+          <h2 class="h2" id="cta-title">Посчитай. Запиши. Повтори.</h2>
+        </div>
+        <a class="btn btn--ink btn--big" href="#calculator">К калькулятору <span class="btn__arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <a class="brand brand--foot" href="#top">
+          <span class="brand__mark" aria-hidden="true">✳</span>
+          <span class="brand__text"><strong>ЗДОРОВО ЖИТЬ</strong><small>еда · движение · привычки</small></span>
+        </a>
+        <p class="foot__note">Демо-кейс 07. Не медицинская рекомендация. Приложения — не спонсоры; товарные знаки принадлежат владельцам. Текст вдохновлён личной перепиской, имена и детали изменены.</p>
+      </div>
+      <div class="foot__cols">
+        <div>
+          <span>Разделы</span>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#food">Еда</a>
+          <a href="#apps">Приложения</a>
+          <a href="#habits">Привычки</a>
+        </div>
+        <div>
+          <span>Демо</span>
+          <a href="../">Все кейсы</a>
+          <a href="#top">Наверх ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Для калькулятора и трекера нужен JavaScript. Текст и таблицы работают и без него.</p></noscript>
+
+  <script src="public/js/app.js" defer></script>
+</body>
+</html>

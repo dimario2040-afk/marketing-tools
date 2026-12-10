@@ -8,6 +8,12 @@
  *   dist/develop/dental-network/        → demo-6, Express rendered route by route
  *   dist/develop/arctic-hotel/          → demo-2, plain static copy
  *   dist/develop/architecture-studio/   → demo-3, plain static copy
+ *   dist/develop/lead-signal/           → demo-4, plain static copy
+ *   dist/develop/cartridge/             → demo-5, plain static copy
+ *   dist/develop/animal-shelter/        → demo-10, plain static copy
+ *   dist/develop/healthy-living/        → demo-7, plain static copy
+ *   dist/develop/mostostroy-19/         → demo-8, plain static copy
+ *   dist/develop/obzhig/                → demo-9, plain static copy
  *
  * demo-6 keeps its Express server for local development; for the static
  * snapshot its booking forms are flipped from POST to GET (static hosting has
@@ -33,12 +39,19 @@ const DENTAL_BASE = '/develop/dental-network/';
 const DENTAL_PORT = 4399;
 const DENTAL_BASE_URL = 'http://127.0.0.1:' + DENTAL_PORT;
 
-/* demo-2 and demo-3 are zero-dependency one-pagers (HTML/CSS/vanilla JS).
+/* demo-2 … demo-4 are zero-dependency one-pagers (HTML/CSS/vanilla JS).
    No build step: a plain directory copy ships them. server.js is the local
    dev server only — static hosting serves index.html directly. */
 const STATIC_DEMOS = [
-  { dir: path.join(ROOT, 'develop', 'arctic-hotel'), target: path.join(DIST, 'develop', 'arctic-hotel'), label: 'demo-2 «69°»' },
-  { dir: path.join(ROOT, 'develop', 'architecture-studio'), target: path.join(DIST, 'develop', 'architecture-studio'), label: 'demo-3 «ФОРМА»' },
+  { dir: path.join(ROOT, 'develop', 'arctic-hotel'), target: path.join(DIST, 'develop', 'arctic-hotel'), label: 'demo-2 «БЕРЕГ»' },
+  { dir: path.join(ROOT, 'develop', 'architecture-studio'), target: path.join(DIST, 'develop', 'architecture-studio'), label: 'demo-3 NEON LAB' },
+  { dir: path.join(ROOT, 'develop', 'lead-signal'), target: path.join(DIST, 'develop', 'lead-signal'), label: 'demo-4 «СИГНАЛ»' },
+  { dir: path.join(ROOT, 'develop', 'cartridge'), target: path.join(DIST, 'develop', 'cartridge'), label: 'demo-5 «КАРТРИДЖ»' },
+  { dir: path.join(ROOT, 'develop', 'animal-shelter'), target: path.join(DIST, 'develop', 'animal-shelter'), label: 'demo-10 «ТИХИЙ ДВОР»' },
+  { dir: path.join(ROOT, 'develop', 'healthy-living'), target: path.join(DIST, 'develop', 'healthy-living'), label: 'demo-7 «ЗДОРОВО ЖИТЬ»' },
+  { dir: path.join(ROOT, 'develop', 'mostostroy-19'), target: path.join(DIST, 'develop', 'mostostroy-19'), label: 'demo-8 «МОСТОСТРОЙ-19»' },
+  { dir: path.join(ROOT, 'develop', 'obzhig'), target: path.join(DIST, 'develop', 'obzhig'), label: 'demo-9 «ОБЖИГ»' },
+  { dir: path.join(ROOT, 'develop', 'cat01'), target: path.join(DIST, 'dev', 'cat01'), label: 'КотоМатч 4.0' },
 ];
 
 /* Pages in the static snapshot. booking-ok is POST-only, so it never appears
@@ -127,7 +140,12 @@ async function renderDental() {
 /** demo-2 / demo-3: plain static copies, no build. */
 function copyStaticDemos() {
   for (const demo of STATIC_DEMOS) {
-    copyDir(demo.dir, demo.target, [path.join(demo.dir, 'node_modules'), path.join(demo.dir, 'server.js')]);
+    copyDir(demo.dir, demo.target, [
+      path.join(demo.dir, 'node_modules'),
+      path.join(demo.dir, 'server.js'),
+      path.join(demo.dir, 'test'),
+      path.join(demo.dir, 'README.md'),
+    ]);
     console.log(demo.label + ' → ' + path.relative(DIST, demo.target));
   }
 }

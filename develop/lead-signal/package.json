@@ -1,0 +1,10 @@
+{
+  "name": "lead-signal-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демо-кейс 04: лендинг AI-платформы лидогенерации «СИГНАЛ». Статика: HTML + CSS + vanilla JS, ноль зависимостей.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

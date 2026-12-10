@@ -1,0 +1,11 @@
+{
+  "name": "cartridge-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демо-кейс 05: «КАРТРИДЖ» — генератор 8-битных игр по текстовому описанию. Статика: HTML + CSS + vanilla JS, без сборки.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/cartridge.test.js"
+  }
+}

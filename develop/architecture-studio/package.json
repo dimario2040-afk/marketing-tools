@@ -2,7 +2,7 @@
   "name": "architecture-studio-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Демо-кейс 03: архитектурное бюро «ФОРМА». Статика: HTML + CSS + vanilla JS, ноль зависимостей.",
+  "description": "Демо-кейс 03: архитектурная студия NEON LAB. Ретрофутуризм, стекло, глитч. Статика: HTML + CSS + vanilla JS, ноль зависимостей.",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"

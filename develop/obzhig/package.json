@@ -1,0 +1,10 @@
+{
+  "name": "obzhig-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демо-кейс 09: «ОБЖИГ» — керамическая мастерская, статический e-commerce без сборки.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
