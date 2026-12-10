@@ -116,9 +116,5 @@
   status = 200
   force = true
 
-# Seven-character short links. Static files win when they exist; otherwise the
-# function resolves the code or returns 404.
-[[redirects]]
-  from = "/:code"
-  to = "/.netlify/functions/short?code=:code"
-  status = 200
+# Seven-character short links are handled by the short function's in-source
+# config (preferStatic), so /privacy and /develop still win over /:code.

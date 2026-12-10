@@ -14,3 +14,9 @@ export default async (request) => {
     return json({ error: 'redirect_unavailable' }, 500);
   }
 };
+
+export const config = {
+  path: '/:code',
+  excludedPath: ['/api/*', '/.netlify/*'],
+  preferStatic: true,
+};
