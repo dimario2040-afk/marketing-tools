@@ -40,14 +40,21 @@ they use `SITE_URL`.
 - `admatic-budget` — Netlify Blobs, daily LLM counters.
 
 Blobs are provisioned automatically by the Netlify runtime; no token is needed
-inside functions. Existing D1 links from the Cloudflare Worker are **not**
-automatically migrated yet.
+inside functions. The three existing D1 links (`7b20d71`, `3e2acca`, `f904d50`)
+were migrated to `admatic-links` with `netlify blobs:set`; new links are written
+by the functions.
 
 ## Domains
 
 For the v2 test, add `v2.admatic.pro` in Netlify and create a **DNS-only**
 CNAME in Cloudflare (grey cloud). Do not proxy it through Cloudflare, otherwise
 Russian ISP throttling applies again.
+
+When the subdomain is added through the API instead of the UI, Netlify also
+requires ownership verification: create a TXT record at
+`netlify-challenge.admatic.pro` with any value and PATCH the site with the same
+`custom_domain` plus `txt_record_value`. Without it the domain serves content
+over HTTP but no certificate is issued.
 
 After the smoke test, move `admatic.pro` and `www` to Netlify with the Cloudflare
 proxy disabled. Keep the old Worker deployment untouched until the cutover is

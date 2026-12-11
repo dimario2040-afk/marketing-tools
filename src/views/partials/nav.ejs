@@ -49,4 +49,18 @@ body.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)
   body.menu-open .menu{display:flex}
 }
 @media(min-width:961px){.menu{display:flex}}
+@media(max-width:480px){
+  .nav{gap:10px}
+  .logo{font-size:13px;gap:8px}
+  .mark{width:30px;height:30px;font-size:13px}
+  .nav-right{gap:10px}
+  .lang a{padding:6px 9px;gap:0}
+  .lang a .fl{display:none}
+}
+@media(max-width:380px){
+  .logo{font-size:12px}
+  .mark{width:26px;height:26px;border-radius:7px}
+  .nav-right{gap:8px}
+  .lang a{padding:5px 8px}
+}
 </style>
