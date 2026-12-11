@@ -19,7 +19,11 @@ export default async (request) => {
 
   try {
     const { code } = await createShortCode(url);
-    return json({ id: code, shortUrl: `${siteUrl()}/${code}` });
+    const host = new URL(request.url).hostname;
+    const canonical = host === 'admatic.pro' || host === 'www.admatic.pro'
+      ? siteUrl()
+      : new URL(request.url).origin;
+    return json({ id: code, shortUrl: `${canonical}/${code}` });
   } catch (error) {
     console.error('[shorten]', error);
     return json({ error: 'short_link_failed' }, 500);

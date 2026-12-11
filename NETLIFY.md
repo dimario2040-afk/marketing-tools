@@ -30,8 +30,9 @@ GEMINI_API_KEY=...
 GEMINI_BASE_URL=...
 ```
 
-`SITE_URL` must stay on the apex domain: short links created on v2 still point
-to `https://admatic.pro/<code>`.
+`SITE_URL` is the canonical apex URL. On v2 and preview hosts, short
+links use that host's own origin so they stay testable; after the apex cutover
+they use `SITE_URL`.
 
 ## Storage
 
