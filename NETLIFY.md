@@ -59,3 +59,20 @@ over HTTP but no certificate is issued.
 After the smoke test, move `admatic.pro` and `www` to Netlify with the Cloudflare
 proxy disabled. Keep the old Worker deployment untouched until the cutover is
 confirmed.
+
+### Apex cutover
+
+1. In Netlify, register `admatic.pro` and `www.admatic.pro` for the site while
+   keeping `v2.admatic.pro` as a fallback. Reuse the
+   `netlify-challenge.admatic.pro` TXT value for API verification.
+2. In Cloudflare, switch both records to **DNS only** (grey cloud):
+   - `admatic.pro` — A `75.2.60.5` (or a flattened CNAME to
+     `apex-loadbalancer.netlify.com`);
+   - `www.admatic.pro` — CNAME to `astonishing-torte-ee1f26.netlify.app`.
+3. Wait for Netlify to issue the apex/`www` certificate, then make
+   `admatic.pro` the primary domain.
+4. Run the smoke test from Russia again. The edge function enables indexing only
+   for `admatic.pro` and `www.admatic.pro`.
+
+Rollback is DNS-only: restore the apex and `www` A records to `192.0.2.1` with
+the Cloudflare proxy on. The Worker routes and D1 database are left untouched.
